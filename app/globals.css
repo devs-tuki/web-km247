@@ -593,7 +593,7 @@ body {
   pointer-events: none;
 }
 .hero--interior .hero__interior {
-  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(5rem, 10vw, 7rem);
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(7rem, 13vw, 10rem);
 }
 .hero .boton--borde {
   border-color: var(--crema);
