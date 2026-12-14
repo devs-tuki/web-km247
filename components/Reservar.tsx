@@ -1,0 +1,33 @@
+import { reservas } from "@/content/sitio";
+
+/** Botón Reservar con tres opciones. Funciona sin JavaScript (details/summary). */
+export function Reservar({ arriba = false, clase = "" }: { arriba?: boolean; clase?: string }) {
+  const opciones = [
+    { tipo: "mesa", ...reservas.mesa },
+    { tipo: "tour", ...reservas.tour },
+    { tipo: "actividad", ...reservas.actividad },
+  ];
+  return (
+    <details className={`reservar ${arriba ? "reservar--arriba" : ""} ${clase}`}>
+      <summary className="boton boton--ambar">Reservar</summary>
+      <ul className="reservar__menu">
+        {opciones.map((o) => {
+          const externo = o.href.startsWith("http");
+          return (
+            <li key={o.tipo}>
+              <a
+                href={o.href}
+                data-evento="reservar"
+                data-tipo={o.tipo}
+                {...(externo ? { target: "_blank", rel: "noopener" } : {})}
+              >
+                <strong>{o.texto}</strong>
+                <span>{o.detalle}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}

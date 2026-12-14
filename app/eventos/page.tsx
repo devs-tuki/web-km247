@@ -1,0 +1,57 @@
+import { eventos, lugar, mensajesWhatsapp, paginas } from "@/content/sitio";
+import { metadatos } from "@/lib/seo";
+import { schemaMigas } from "@/lib/schema";
+import { waLink } from "@/lib/formato";
+import { JsonLd } from "@/components/JsonLd";
+import { HeroInterior } from "@/components/Hero";
+import { Pendiente } from "@/components/Pendiente";
+import { Acciones } from "@/components/Acciones";
+
+export const metadata = metadatos("eventos");
+
+export default function PaginaEventos() {
+  const p = paginas.eventos;
+  const wa = waLink(lugar.whatsapp.numero, mensajesWhatsapp.eventos);
+  return (
+    <>
+      <JsonLd datos={schemaMigas("eventos")} />
+      <HeroInterior miga={p.menu} antetitulo="Propuestas a medida" titulo={p.h1} bajada={eventos.intro}>
+        <div className="acciones">
+          <a className="boton boton--ambar" href={wa} data-evento="whatsapp" data-tipo="eventos">
+            Pedir una propuesta
+          </a>
+        </div>
+      </HeroInterior>
+      <section className="seccion">
+        <div className="contenedor dos-columnas">
+          <div>
+            <h2>Para qué tipo de evento</h2>
+            <ul className="lista-check">
+              {eventos.tipos.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <dl className="datos" style={{ marginTop: "1.5rem" }}>
+              <dt>Capacidad</dt>
+              <dd>{eventos.capacidad ?? <Pendiente />}</dd>
+              <dt>Qué incluye</dt>
+              <dd>{eventos.incluye ?? <Pendiente />}</dd>
+            </dl>
+          </div>
+          <div>
+            <h2>Cómo pedirla</h2>
+            <ol className="pasos">
+              {eventos.pasos.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ol>
+            <a className="boton boton--bosque" href={wa} data-evento="whatsapp" data-tipo="eventos">
+              Escribinos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+      <Acciones mensaje="eventos" />
+    </>
+  );
+}
