@@ -15,6 +15,8 @@
 
 import type {
   Aviso,
+  Nota,
+  PaginaPropia,
   Beneficio,
   Experiencia,
   FormatoTour,
@@ -176,6 +178,14 @@ export const paginas: Record<string, Pagina> = {
     descripcion:
       "Recorrido virtual en 3D de KM 24.7 Cervecería Patagonia: el salón principal, la planta alta, la terraza, la fábrica y el jardín cervecero, antes de tu visita.",
     h1: "Recorrido virtual",
+  },
+  novedades: {
+    ruta: "/novedades/",
+    menu: "Novedades",
+    titulo: "Novedades del parador y del Jardín",
+    descripcion:
+      "Novedades de KM 24.7 Cervecería Patagonia en Bariloche: lanzamientos de cerveza, cosechas y proyectos del Jardín Botánico, eventos y cambios en el parador.",
+    h1: "Novedades",
   },
   trabajo: {
     ruta: "/trabajo/",
@@ -850,4 +860,120 @@ export const redirecciones: { desde: string; hacia: string }[] = [
   { desde: "/jardinbotanico/evolucion/", hacia: "/jardin-botanico/" },
   { desde: "/jardinbotanico/novedades/", hacia: "/jardin-botanico/" },
   { desde: "/recorridovirtual/", hacia: "/recorrido-virtual/" },
+];
+
+// ---------------------------------------------------------------------------
+// Novedades (notas). En la etapa 2 se crean, editan y apagan desde el backoffice.
+// Las tres primeras salen de las páginas del Jardín de la web vieja.
+// ---------------------------------------------------------------------------
+
+export const notas: Nota[] = [
+  {
+    slug: "red-argentina-de-jardines-botanicos",
+    categoria: "jardin",
+    fecha: "2024-09",
+    fechaTexto: "Septiembre de 2024",
+    titulo: "Nuestro jardín ya es parte de la Red Argentina de Jardines Botánicos",
+    descripcion:
+      "El Jardín Botánico de plantas nativas de KM 24.7, en el Circuito Chico de Bariloche, es miembro activo de la Red Argentina de Jardines Botánicos desde 2024.",
+    resumen: "Desde septiembre de 2024 somos miembro activo de la Red, en la categoría Jardín Botánico.",
+    bloques: [
+      {
+        parrafos: [
+          "Desde septiembre de 2024, el Jardín Botánico de KM 24.7 es miembro activo de la Red Argentina de Jardines Botánicos, en la categoría Jardín Botánico.",
+          "El jardín recrea el bosque andinopatagónico con plantas nativas para darlas a conocer: su valor cultural, medicinal, alimenticio y ornamental, y su papel en la biodiversidad de la zona.",
+        ],
+        boton: { texto: "Conocé el Jardín", href: "/jardin-botanico/" },
+      },
+    ],
+    publicado: true,
+  },
+  {
+    slug: "primera-cosecha-de-uni",
+    categoria: "jardin",
+    fecha: "2024-04",
+    fechaTexto: "Abril de 2024",
+    titulo: "Primera cosecha experimental de uñi en el Jardín Botánico",
+    descripcion:
+      "Primera cosecha del único cultivo experimental de uñi o murta en un jardín botánico del país, en KM 24.7, con investigadores de UNRN-IRNAD y CONICET.",
+    resumen: "El único cultivo experimental de uñi en un jardín botánico del país dio su primera cosecha.",
+    bloques: [
+      {
+        parrafos: [
+          "En abril de 2024 hicimos la primera cosecha del cultivo experimental de uñi, o murta, el único en un micropaisaje productivo dentro de un jardín botánico del país. Participaron investigadores, maestros cerveceros, cocineros y el equipo del parador.",
+          "El CONICET analizó el contenido de azúcares de los frutos y en el parador se elaboraron un destilado y un chutney.",
+          "El proyecto es parte de un convenio con UNRN-IRNAD y CONICET, con el Dr. Javier Puntieri y Santiago Naón.",
+        ],
+        boton: { texto: "Ver todos los proyectos del Jardín", href: "/jardin-botanico/" },
+      },
+    ],
+    publicado: true,
+  },
+  {
+    slug: "el-camino-de-las-orquideas",
+    categoria: "jardin",
+    fecha: "2024-11-23",
+    fechaTexto: "23 de noviembre de 2024",
+    titulo: "Lanzamos El Camino de las Orquídeas",
+    descripcion:
+      "El Camino de las Orquídeas, proyecto del Jardín Botánico de KM 24.7 para conocer, conservar y difundir las orquídeas nativas de Bariloche con la comunidad.",
+    resumen: "Un proyecto para conocer y cuidar las orquídeas nativas de Bariloche, junto con la comunidad.",
+    bloques: [
+      {
+        parrafos: [
+          "El 23 de noviembre de 2024 lanzamos El Camino de las Orquídeas con el encuentro \"Guardianes de las orquídeas\".",
+          "El proyecto busca conocer, conservar y difundir las orquídeas nativas del ejido de Bariloche junto con la comunidad. Son terrestres y perennes, dependen de hongos y polinizadores específicos, y las amenazan el movimiento de suelo, el pastoreo, el corte de césped y el pisoteo.",
+          "Trabajamos con la Dra. Adriana Rovere (INIBIOMA-UNCOMA), Patricia Martínez y el Dr. Javier Grosfeld (CCT Patagonia Norte-CONICET).",
+        ],
+      },
+    ],
+    publicado: true,
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Páginas propias (las crea 24/7 desde una plantilla fija).
+// Reglas: la dirección queda fija al publicar; hasta 2 van al menú; las promociones
+// llevan fecha de fin y se apagan solas. Ver `npm run check`.
+// ---------------------------------------------------------------------------
+
+export const MAXIMO_PESTANAS_PROPIAS = 2;
+
+/** Direcciones que usa el sitio: una página propia no puede usarlas. */
+export const SLUGS_RESERVADOS = [
+  "carta", "tour-cervecero", "actividades", "eventos", "jardin-botanico", "pasaporte",
+  "como-llegar", "preguntas-frecuentes", "recorrido-virtual", "trabajo", "novedades",
+  "api", "admin", "backoffice", "reservar", "sitemap.xml", "robots.txt",
+];
+
+export const paginasPropias: PaginaPropia[] = [
+  {
+    // Ejemplo para mostrarle a 24/7 cómo se ve una promoción. Nunca se publica.
+    slug: "ejemplo-promocion",
+    tipo: "promocion",
+    enMenu: true,
+    menu: "Promoción",
+    titulo: "Ejemplo de página de promoción",
+    descripcion:
+      "Ejemplo de página de promoción de KM 24.7 Cervecería Patagonia en Bariloche: así se ve una página que crea el equipo del parador, con fecha de fin y botones.",
+    h1: "Así se ve una página de promoción",
+    bajada:
+      "Este es un ejemplo de la plantilla. El equipo del parador escribe el título, los textos y elige las fotos y el botón; el diseño, el menú y los datos para Google los pone el sitio.",
+    bloques: [
+      {
+        titulo: "Un bloque con texto y botón",
+        parrafos: [
+          "Cada bloque tiene un título opcional, uno o más párrafos, una foto con su texto alternativo y un botón.",
+          "La página lleva una fecha de fin: ese día se apaga sola y deja de aparecer en el menú y en el buscador.",
+        ],
+        boton: { texto: "Ver la carta", href: "/carta/" },
+      },
+      {
+        titulo: "Otro bloque",
+        parrafos: ["Se pueden sumar los bloques que hagan falta, siempre con la misma plantilla."],
+      },
+    ],
+    ejemplo: true,
+    publicado: false,
+  },
 ];

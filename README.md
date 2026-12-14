@@ -11,6 +11,13 @@ Sitio nuevo de patagoniabariloche.com, hecho por Tuki. Next.js con todas las pá
 
 En la etapa 2 los datos pasan al protocolo y se editan desde la pestaña Web del backoffice de Tuki. La carta y los precios salen de Kicket; las actividades, del protocolo.
 
+## Páginas propias y novedades
+
+- **Novedades** (`notas` en `content/sitio.ts`): cada nota tiene su dirección en `/novedades/<slug>/`, con título, descripción y fecha. Las del Jardín también aparecen en `/jardin-botanico/`.
+- **Páginas propias** (`paginasPropias`): las crea 24/7 desde una plantilla fija (título, bajada y bloques de texto, foto y botón) en `/<slug>/`. Hasta 2 pueden ir al menú (`MAXIMO_PESTANAS_PROPIAS`); las demás van al pie. Una promoción lleva fecha de fin y se apaga sola. La dirección no puede repetir una que usa el sitio (`SLUGS_RESERVADOS`).
+- `ejemplo-promocion` es una página de muestra: solo existe en la versión de prueba.
+- `npm run check` controla largos, direcciones, fotos con texto alternativo y el máximo de pestañas.
+
 ## Variables de entorno (Vercel)
 
 | Variable | Valor | Para qué |

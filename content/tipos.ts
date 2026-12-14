@@ -133,3 +133,40 @@ export type Beneficio = Publicable & {
   vigencia: string;
   revisar?: string;
 };
+
+/** Bloque de una página propia o de una nota. */
+export type Bloque = {
+  titulo?: string;
+  parrafos: string[];
+  foto?: { src: string; alt: string } | null;
+  boton?: Enlace | null;
+};
+
+/**
+ * Página que crea 24/7 desde la plantilla fija (etapa 2: desde el backoffice).
+ * La dirección queda fija al publicar. Hasta 2 pueden ir al menú.
+ */
+export type PaginaPropia = Publicable & {
+  slug: string;
+  tipo: "pagina" | "promocion";
+  enMenu: boolean;
+  menu: string;
+  titulo: string;
+  descripcion: string; // 140 a 160 caracteres
+  h1: string;
+  bajada?: string;
+  bloques: Bloque[];
+  /** Solo para mostrar en la versión de prueba (no se publica nunca). */
+  ejemplo?: boolean;
+};
+
+export type Nota = Publicable & {
+  slug: string;
+  categoria: "jardin" | "cerveceria" | "parador";
+  fecha: string; // ISO: AAAA-MM o AAAA-MM-DD
+  fechaTexto: string;
+  titulo: string;
+  descripcion: string; // 140 a 160 caracteres
+  resumen: string;
+  bloques: Bloque[];
+};

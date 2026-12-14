@@ -5,6 +5,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { HeroInterior } from "@/components/Hero";
 import { Revisar } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
+import { ListaNotas } from "@/components/ListaNotas";
+import { notasVisibles } from "@/lib/propias";
+import Link from "next/link";
 
 export const metadata = metadatos("jardin");
 
@@ -67,6 +70,19 @@ export default function PaginaJardin() {
           <p style={{ marginTop: "1.5rem", color: "var(--gris)" }}>{jardin.vivero}</p>
         </div>
       </section>
+
+      {notasVisibles().some((n) => n.categoria === "jardin") && (
+        <section className="seccion seccion--crema" aria-labelledby="t-novedades">
+          <div className="contenedor">
+            <p className="antetitulo">Novedades</p>
+            <h2 id="t-novedades">Lo último del Jardín</h2>
+            <ListaNotas lista={notasVisibles().filter((n) => n.categoria === "jardin").slice(0, 3)} />
+            <p style={{ marginTop: "1.5rem" }}>
+              <Link href="/novedades/">Ver todas las novedades →</Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className="seccion seccion--bosque">
         <div className="contenedor">

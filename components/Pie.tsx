@@ -3,6 +3,7 @@ import { lugar, mensajesWhatsapp, paginas } from "@/content/sitio";
 import { telVisible, waLink, DIAS } from "@/lib/formato";
 import { Logo } from "./Logo";
 import { Pendiente } from "./Pendiente";
+import { propiasVisibles } from "@/lib/propias";
 
 export function Pie() {
   const mapa = `https://www.google.com/maps/dir/?api=1&destination=${lugar.geo.lat},${lugar.geo.lng}`;
@@ -79,6 +80,11 @@ export function Pie() {
                   <Link href={p.ruta}>{p.menu}</Link>
                 </li>
               ))}
+            {propiasVisibles().map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}/`}>{p.menu}</Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

@@ -1,0 +1,66 @@
+import { notFound } from "next/navigation";
+import { metadatosDe } from "@/lib/seo";
+import { propiasVisibles } from "@/lib/propias";
+import { SITIO_URL } from "@/lib/config";
+import { JsonLd } from "@/components/JsonLd";
+import { HeroInterior } from "@/components/Hero";
+import { Bloques } from "@/components/Bloques";
+import { Acciones } from "@/components/Acciones";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return propiasVisibles().map((p) => ({ slug: p.slug }));
+}
+
+type Props = { params: Promise<{ slug: string }> };
+
+function buscar(slug: string) {
+  return propiasVisibles().find((p) => p.slug === slug);
+}
+
+export async function generateMetadata({ params }: Props) {
+  const p = buscar((await params).slug);
+  if (!p) return {};
+  return metadatosDe({ titulo: p.titulo, descripcion: p.descripcion, ruta: `/${p.slug}/`, indexable: !p.ejemplo });
+}
+
+export default async function PaginaPropia({ params }: Props) {
+  const p = buscar((await params).slug);
+  if (!p) notFound();
+  return (
+    <>
+      <JsonLd
+        datos={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: p.titulo,
+          description: p.descripcion,
+          url: `${SITIO_URL}/${p.slug}/`,
+          isPartOf: { "@id": `${SITIO_URL}/#web` },
+          ...(p.hasta ? { expires: p.hasta } : {}),
+        }}
+      />
+      {p.ejemplo && (
+        <div className="contenedor">
+          <p className="revisar">
+            Para revisar con 24/7: esta es una página de ejemplo. Muestra la plantilla con la que el equipo del parador va
+            a crear sus propias páginas y promociones. No se publica.
+          </p>
+        </div>
+      )}
+      <HeroInterior
+        miga={p.menu}
+        antetitulo={p.tipo === "promocion" ? (p.hasta ? `Promoción hasta el ${p.hasta.split("-").reverse().join("/")}` : "Promoción") : undefined}
+        titulo={p.h1}
+        bajada={p.bajada}
+      />
+      <div className="seccion">
+        <div className="contenedor prosa">
+          <Bloques bloques={p.bloques} />
+        </div>
+      </div>
+      <Acciones />
+    </>
+  );
+}

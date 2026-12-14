@@ -2,30 +2,43 @@ import type { Metadata } from "next";
 import { lugar, paginas } from "@/content/sitio";
 import { INDEXAR, SITIO_URL, SUFIJO_TITULO } from "./config";
 
-export function metadatos(clave: keyof typeof paginas): Metadata {
-  const p = paginas[clave];
-  const esInicio = p.ruta === "/";
-  const titulo = esInicio ? p.titulo : `${p.titulo} · ${SUFIJO_TITULO}`;
-  const url = `${SITIO_URL}${p.ruta}`;
+export function metadatosDe({
+  titulo,
+  descripcion,
+  ruta,
+  absoluto = false,
+  indexable = true,
+  tipo = "website",
+}: {
+  titulo: string;
+  descripcion: string;
+  ruta: string;
+  absoluto?: boolean;
+  indexable?: boolean;
+  tipo?: "website" | "article";
+}): Metadata {
+  const t = absoluto ? titulo : `${titulo} · ${SUFIJO_TITULO}`;
+  const url = `${SITIO_URL}${ruta}`;
+  const indexar = INDEXAR && indexable;
   return {
-    title: { absolute: titulo },
-    description: p.descripcion,
+    title: { absolute: t },
+    description: descripcion,
     alternates: { canonical: url },
-    robots: INDEXAR ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
+    robots: indexar ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
     openGraph: {
-      type: "website",
+      type: tipo,
       locale: "es_AR",
       siteName: lugar.nombre,
-      title: titulo,
-      description: p.descripcion,
+      title: t,
+      description: descripcion,
       url,
       images: [{ url: `${SITIO_URL}/og.png`, width: 1200, height: 630, alt: lugar.nombre }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: titulo,
-      description: p.descripcion,
-      images: [`${SITIO_URL}/og.png`],
-    },
+    twitter: { card: "summary_large_image", title: t, description: descripcion, images: [`${SITIO_URL}/og.png`] },
   };
+}
+
+export function metadatos(clave: keyof typeof paginas): Metadata {
+  const p = paginas[clave];
+  return metadatosDe({ titulo: p.titulo, descripcion: p.descripcion, ruta: p.ruta, absoluto: p.ruta === "/" });
 }

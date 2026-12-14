@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { Reservar } from "./Reservar";
+import { pestanasPropias } from "@/lib/propias";
 
 const experiencias = [
   { texto: "Salón principal", href: "/#salon" },
@@ -16,6 +17,8 @@ const principales = [
 ];
 
 export function Encabezado() {
+  const propias = pestanasPropias().map((p) => ({ texto: p.menu, href: `/${p.slug}/` }));
+  const menu = [...principales, ...propias];
   return (
     <header className="encabezado">
       <a className="saltar" href="#contenido">
@@ -41,7 +44,7 @@ export function Encabezado() {
                 ))}
               </ul>
             </li>
-            {principales.map((e) => (
+            {menu.map((e) => (
               <li key={e.href}>
                 <Link href={e.href}>{e.texto}</Link>
               </li>
@@ -66,11 +69,14 @@ export function Encabezado() {
               ))}
             </ul>
             <ul className="nav-movil__principales">
-              {principales.map((e) => (
+              {menu.map((e) => (
                 <li key={e.href}>
                   <Link href={e.href}>{e.texto}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/novedades/">Novedades</Link>
+              </li>
               <li>
                 <Link href="/preguntas-frecuentes/">Preguntas frecuentes</Link>
               </li>

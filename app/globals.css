@@ -1131,3 +1131,18 @@ body {
     margin-bottom: 0.15em;
   }
 }
+
+/* Páginas propias y notas */
+.bloque {
+  margin-bottom: 2.5rem;
+}
+.bloque__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radio);
+  margin-bottom: 1rem;
+}
+.bloque .boton {
+  margin-top: 0.5rem;
+}
