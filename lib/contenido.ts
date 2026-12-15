@@ -28,6 +28,16 @@ function sinNulos<T>(valor: T): T {
   return valor;
 }
 
+/**
+ * Si el sitio estrena una página antes que el protocolo (o el contenido se guardó antes de que
+ * existiera), esa parte sale del archivo hasta que la cuenta la edite. Nunca se rompe el sitio.
+ */
+function completar(c: Contenido): Contenido {
+  const out = { ...contenidoLocal, ...c } as Contenido;
+  out.paginas = { ...contenidoLocal.paginas, ...c.paginas };
+  return out;
+}
+
 export const contenido = cache(async (): Promise<Contenido> => {
   if (!CONECTADO) return contenidoLocal;
   const res = await fetch(`${API}/v1/content`, {
@@ -39,7 +49,7 @@ export const contenido = cache(async (): Promise<Contenido> => {
   const cuerpo = (await res.json()) as { content?: Contenido };
   const c = cuerpo.content;
   if (!c || typeof c !== "object" || !c.lugar || !c.paginas) throw new Error("contenido: llegó vacío");
-  return sinNulos(c);
+  return completar(sinNulos(c));
 });
 
 /** La dirección de una foto de la cuenta en el protocolo (solo la usa el servidor del sitio). */
