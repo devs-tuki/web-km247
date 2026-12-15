@@ -1,4 +1,4 @@
-import { eventos, lugar, mensajesWhatsapp, paginas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { waLink } from "@/lib/formato";
@@ -7,14 +7,18 @@ import { HeroInterior } from "@/components/Hero";
 import { Pendiente } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 
-export const metadata = metadatos("eventos");
+export async function generateMetadata() {
+  return metadatos("eventos");
+}
 
-export default function PaginaEventos() {
+export default async function PaginaEventos() {
+  const c = await contenido();
+  const { eventos, lugar, mensajesWhatsapp, paginas } = c;
   const p = paginas.eventos;
   const wa = waLink(lugar.whatsapp.numero, mensajesWhatsapp.eventos);
   return (
     <>
-      <JsonLd datos={schemaMigas("eventos")} />
+      <JsonLd datos={schemaMigas(c, "eventos")} />
       <HeroInterior miga={p.menu} antetitulo="Propuestas a medida" titulo={p.h1} bajada={eventos.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={wa} data-evento="whatsapp" data-tipo="eventos">

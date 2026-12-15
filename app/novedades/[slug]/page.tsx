@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { lugar } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { metadatosDe } from "@/lib/seo";
 import { notasVisibles } from "@/lib/propias";
 import { SITIO_URL } from "@/lib/config";
@@ -9,24 +9,26 @@ import { HeroInterior } from "@/components/Hero";
 import { Bloques } from "@/components/Bloques";
 import { Acciones } from "@/components/Acciones";
 
-export const dynamicParams = false;
+// Una novedad que la cuenta publica en el backoffice existe sin volver a publicar el sitio.
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return notasVisibles().map((n) => ({ slug: n.slug }));
+export async function generateStaticParams() {
+  return notasVisibles(await contenido()).map((n) => ({ slug: n.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
-const buscar = (slug: string) => notasVisibles().find((n) => n.slug === slug);
+const buscar = async (slug: string) => notasVisibles(await contenido()).find((n) => n.slug === slug);
 
 export async function generateMetadata({ params }: Props) {
-  const n = buscar((await params).slug);
+  const n = await buscar((await params).slug);
   if (!n) return {};
   return metadatosDe({ titulo: n.titulo, descripcion: n.descripcion, ruta: `/novedades/${n.slug}/`, tipo: "article" });
 }
 
 export default async function PaginaNota({ params }: Props) {
-  const n = buscar((await params).slug);
+  const n = await buscar((await params).slug);
   if (!n) notFound();
+  const { lugar } = await contenido();
   const url = `${SITIO_URL}/novedades/${n.slug}/`;
   return (
     <>

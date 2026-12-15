@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Bloque } from "@/content/tipos";
+import { srcFoto } from "@/lib/formato";
 
 export function Bloques({ bloques }: { bloques: Bloque[] }) {
   return (
@@ -9,10 +10,10 @@ export function Bloques({ bloques }: { bloques: Bloque[] }) {
           {b.titulo && <h2>{b.titulo}</h2>}
           {b.foto && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="bloque__foto" src={b.foto.src} alt={b.foto.alt} loading="lazy" />
+            <img className="bloque__foto" src={srcFoto(b.foto.src)} alt={b.foto.alt} loading="lazy" decoding="async" />
           )}
-          {b.parrafos.map((t) => (
-            <p key={t}>{t}</p>
+          {b.parrafos.map((t, n) => (
+            <p key={n}>{t}</p>
           ))}
           {b.boton &&
             (b.boton.href.startsWith("/") ? (

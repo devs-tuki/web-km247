@@ -1,11 +1,13 @@
-import { lugar, mensajesWhatsapp } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { waLink } from "@/lib/formato";
 
-export function WhatsAppFlotante({ mensaje = "general" }: { mensaje?: keyof typeof mensajesWhatsapp }) {
+export async function WhatsAppFlotante({ mensaje = "general" }: { mensaje?: string }) {
+  const c = await contenido();
+  const { lugar, mensajesWhatsapp } = c;
   return (
     <a
       className="wa-flotante"
-      href={waLink(lugar.whatsapp.numero, mensajesWhatsapp[mensaje])}
+      href={waLink(lugar.whatsapp.numero, mensajesWhatsapp[mensaje] ?? mensajesWhatsapp.general)}
       data-evento="whatsapp"
       data-tipo="flotante"
       aria-label="Escribinos por WhatsApp"

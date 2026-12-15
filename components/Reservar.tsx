@@ -1,7 +1,9 @@
-import { reservas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 
 /** Botón Reservar con tres opciones. Funciona sin JavaScript (details/summary). */
-export function Reservar({ arriba = false, clase = "" }: { arriba?: boolean; clase?: string }) {
+export async function Reservar({ arriba = false, clase = "" }: { arriba?: boolean; clase?: string }) {
+  const c = await contenido();
+  const { reservas } = c;
   const opciones = [
     { tipo: "mesa", ...reservas.mesa },
     { tipo: "tour", ...reservas.tour },

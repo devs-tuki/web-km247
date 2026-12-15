@@ -1,4 +1,4 @@
-import { comoLlegar, lugar, paginas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { DIAS } from "@/lib/formato";
@@ -7,16 +7,20 @@ import { HeroInterior } from "@/components/Hero";
 import { Pendiente } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 
-export const metadata = metadatos("comoLlegar");
+export async function generateMetadata() {
+  return metadatos("comoLlegar");
+}
 
-export default function PaginaComoLlegar() {
+export default async function PaginaComoLlegar() {
+  const c = await contenido();
+  const { comoLlegar, lugar, paginas } = c;
   const p = paginas.comoLlegar;
   const { lat, lng } = lugar.geo;
   const navegar = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
   const embebido = `https://www.google.com/maps?q=${lat},${lng}&z=13&hl=es&output=embed`;
   return (
     <>
-      <JsonLd datos={schemaMigas("comoLlegar")} />
+      <JsonLd datos={schemaMigas(c, "comoLlegar")} />
       <HeroInterior miga={p.menu} antetitulo="Circuito Chico · Bariloche" titulo={p.h1} bajada={comoLlegar.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={navegar} target="_blank" rel="noopener" data-evento="como_llegar" data-tipo="pagina">

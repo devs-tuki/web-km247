@@ -248,7 +248,8 @@ export const inicio = {
 };
 
 // ---------------------------------------------------------------------------
-// Carta (Carta verano 2026). En la etapa 2 sale del catálogo de Kicket.
+// Carta (Carta verano 2026). Es de KM 24.7, precios incluidos: desde la etapa 2
+// la carga el local en el backoffice (a mano o leyendo un PDF o una foto).
 // Alérgenos: lista oficial "Alérgenos - carta primavera" del local.
 // ---------------------------------------------------------------------------
 
@@ -257,6 +258,7 @@ export const ALERGENOS = [
   "huevo",
   "leche",
   "pescado",
+  "crustáceos",
   "soja",
   "maní",
   "frutos secos",
@@ -483,7 +485,7 @@ export const tour = {
       horarios: null,
       publicado: true,
     },
-  ] satisfies FormatoTour[],
+  ] as FormatoTour[],
   idiomas: null as string | null,
   cupo: null as string | null,
 };
@@ -665,7 +667,7 @@ export const jardin = {
     { comun: "Corcolén", cientifico: "Azara lanceolata", descripcion: "Arbusto de los bosques húmedos de Neuquén, Río Negro y Chubut, con flores amarillas que huelen a vainilla." },
     { comun: "Amancay o lliwtu", cientifico: "Alstroemeria aurea", descripcion: "La flor más característica de los bosques de la zona. Se seca en invierno y rebrota en primavera." },
     { comun: "Natre", cientifico: "Solanum crispum", descripcion: "Arbusto de hasta 3 metros con flores azul violáceas, de la misma familia que la papa y el tomate." },
-  ] satisfies Planta[],
+  ] as Planta[],
   proyectos: [
     {
       nombre: "Uñi o murta",

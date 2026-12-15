@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { avisos, experiencias, inicio, lugar, paginas, reservas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { metadatos } from "@/lib/seo";
 import { schemaLugar } from "@/lib/schema";
 import { pesos, vigente } from "@/lib/formato";
@@ -10,9 +10,13 @@ import { Pendiente, Revisar } from "@/components/Pendiente";
 import { Reservar } from "@/components/Reservar";
 import { Acciones } from "@/components/Acciones";
 
-export const metadata = metadatos("inicio");
+export async function generateMetadata() {
+  return metadatos("inicio");
+}
 
-export default function Inicio() {
+export default async function Inicio() {
+  const c = await contenido();
+  const { avisos, experiencias, inicio, lugar, paginas, reservas } = c;
   const p = paginas.inicio;
   const avisosVigentes = avisos.filter((a) => vigente(a));
   const destacadas = experiencias.filter((e) => vigente(e) && e.destacada);
@@ -20,7 +24,7 @@ export default function Inicio() {
 
   return (
     <>
-      <JsonLd datos={schemaLugar()} />
+      <JsonLd datos={schemaLugar(c)} />
 
       <section className="hero">
         <div className="contenedor hero__interior">

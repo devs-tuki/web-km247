@@ -1,32 +1,34 @@
 import { notFound } from "next/navigation";
 import { metadatosDe } from "@/lib/seo";
 import { propiasVisibles } from "@/lib/propias";
+import { contenido } from "@/lib/contenido";
 import { SITIO_URL } from "@/lib/config";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterior } from "@/components/Hero";
 import { Bloques } from "@/components/Bloques";
 import { Acciones } from "@/components/Acciones";
 
-export const dynamicParams = false;
+// Una página que la cuenta crea en el backoffice existe sin volver a publicar el sitio.
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return propiasVisibles().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return propiasVisibles(await contenido()).map((p) => ({ slug: p.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
-function buscar(slug: string) {
-  return propiasVisibles().find((p) => p.slug === slug);
+async function buscar(slug: string) {
+  return propiasVisibles(await contenido()).find((p) => p.slug === slug);
 }
 
 export async function generateMetadata({ params }: Props) {
-  const p = buscar((await params).slug);
+  const p = await buscar((await params).slug);
   if (!p) return {};
   return metadatosDe({ titulo: p.titulo, descripcion: p.descripcion, ruta: `/${p.slug}/`, indexable: !p.ejemplo });
 }
 
 export default async function PaginaPropia({ params }: Props) {
-  const p = buscar((await params).slug);
+  const p = await buscar((await params).slug);
   if (!p) notFound();
   return (
     <>

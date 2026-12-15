@@ -1,4 +1,5 @@
-import { actividadesComun, experiencias, lugar, mensajesWhatsapp, paginas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
+import { Foto } from "@/components/Foto";
 import { metadatos } from "@/lib/seo";
 import { schemaActividades, schemaMigas } from "@/lib/schema";
 import { pesos, vigente, waLink } from "@/lib/formato";
@@ -7,17 +8,21 @@ import { HeroInterior } from "@/components/Hero";
 import { Revisar } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 
-export const metadata = metadatos("actividades");
+export async function generateMetadata() {
+  return metadatos("actividades");
+}
 
 const CATEGORIAS = { bici: "E-bike", navegacion: "Navegación", combinada: "Día completo" } as const;
 
-export default function PaginaActividades() {
+export default async function PaginaActividades() {
+  const c = await contenido();
+  const { actividadesComun, experiencias, lugar, mensajesWhatsapp, paginas } = c;
   const p = paginas.actividades;
   const lista = experiencias.filter((e) => vigente(e));
   return (
     <>
-      <JsonLd datos={schemaActividades()} />
-      <JsonLd datos={schemaMigas("actividades")} />
+      <JsonLd datos={schemaActividades(c)} />
+      <JsonLd datos={schemaMigas(c, "actividades")} />
       <HeroInterior
         miga={p.menu}
         antetitulo={`${actividadesComun.prestador} · Temporada 2026-27`}
@@ -41,6 +46,7 @@ export default function PaginaActividades() {
             {lista.map((e) => (
               <article key={e.id} id={e.id} className="experiencia">
                 <div className="experiencia__cabeza">
+                  <Foto foto={e.foto} />
                   <p style={{ margin: "0 0 0.5rem" }}>
                     <span className="etiqueta">{CATEGORIAS[e.categoria]}</span>
                     {e.destacada && <span className="etiqueta etiqueta--ambar">Destacada</span>}

@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { lugar, mensajesWhatsapp, paginas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { telVisible, waLink, DIAS } from "@/lib/formato";
 import { Logo } from "./Logo";
 import { Pendiente } from "./Pendiente";
 import { propiasVisibles } from "@/lib/propias";
 
-export function Pie() {
+export async function Pie() {
+  const c = await contenido();
+  const { lugar, mensajesWhatsapp, paginas } = c;
   const mapa = `https://www.google.com/maps/dir/?api=1&destination=${lugar.geo.lat},${lugar.geo.lng}`;
   return (
     <footer className="pie">
@@ -80,7 +82,7 @@ export function Pie() {
                   <Link href={p.ruta}>{p.menu}</Link>
                 </li>
               ))}
-            {propiasVisibles().map((p) => (
+            {propiasVisibles(c).map((p) => (
               <li key={p.slug}>
                 <Link href={`/${p.slug}/`}>{p.menu}</Link>
               </li>

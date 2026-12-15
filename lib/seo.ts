@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { lugar, paginas } from "@/content/sitio";
+import { contenido } from "./contenido";
 import { INDEXAR, SITIO_URL, SUFIJO_TITULO } from "./config";
 
-export function metadatosDe({
+export async function metadatosDe({
   titulo,
   descripcion,
   ruta,
@@ -16,7 +16,8 @@ export function metadatosDe({
   absoluto?: boolean;
   indexable?: boolean;
   tipo?: "website" | "article";
-}): Metadata {
+}): Promise<Metadata> {
+  const { lugar } = await contenido();
   const t = absoluto ? titulo : `${titulo} · ${SUFIJO_TITULO}`;
   const url = `${SITIO_URL}${ruta}`;
   const indexar = INDEXAR && indexable;
@@ -38,7 +39,7 @@ export function metadatosDe({
   };
 }
 
-export function metadatos(clave: keyof typeof paginas): Metadata {
-  const p = paginas[clave];
+export async function metadatos(clave: string): Promise<Metadata> {
+  const p = (await contenido()).paginas[clave];
   return metadatosDe({ titulo: p.titulo, descripcion: p.descripcion, ruta: p.ruta, absoluto: p.ruta === "/" });
 }

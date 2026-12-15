@@ -1,4 +1,5 @@
-import { jardin, paginas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
+import { Foto } from "@/components/Foto";
 import { metadatos } from "@/lib/seo";
 import { schemaJardin, schemaMigas } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -9,14 +10,18 @@ import { ListaNotas } from "@/components/ListaNotas";
 import { notasVisibles } from "@/lib/propias";
 import Link from "next/link";
 
-export const metadata = metadatos("jardin");
+export async function generateMetadata() {
+  return metadatos("jardin");
+}
 
-export default function PaginaJardin() {
+export default async function PaginaJardin() {
+  const c = await contenido();
+  const { jardin, paginas } = c;
   const p = paginas.jardin;
   return (
     <>
-      <JsonLd datos={schemaJardin()} />
-      <JsonLd datos={schemaMigas("jardin")} />
+      <JsonLd datos={schemaJardin(c)} />
+      <JsonLd datos={schemaMigas(c, "jardin")} />
       <HeroInterior miga={p.menu} antetitulo="Bosque andinopatagónico" titulo={p.h1} bajada={jardin.mision}>
         <div className="acciones">
           <a className="boton boton--borde" href={jardin.video} target="_blank" rel="noopener">
@@ -42,6 +47,7 @@ export default function PaginaJardin() {
           <div className="grilla grilla--3" style={{ marginTop: "1.5rem" }}>
             {jardin.plantas.map((pl) => (
               <article key={pl.cientifico} className="planta">
+                <Foto foto={pl.foto} />
                 <h3>{pl.comun}</h3>
                 <p className="planta__cientifico">{pl.cientifico}</p>
                 <p>{pl.descripcion}</p>
@@ -71,12 +77,12 @@ export default function PaginaJardin() {
         </div>
       </section>
 
-      {notasVisibles().some((n) => n.categoria === "jardin") && (
+      {notasVisibles(c).some((n) => n.categoria === "jardin") && (
         <section className="seccion seccion--crema" aria-labelledby="t-novedades">
           <div className="contenedor">
             <p className="antetitulo">Novedades</p>
             <h2 id="t-novedades">Lo último del Jardín</h2>
-            <ListaNotas lista={notasVisibles().filter((n) => n.categoria === "jardin").slice(0, 3)} />
+            <ListaNotas lista={notasVisibles(c).filter((n) => n.categoria === "jardin").slice(0, 3)} />
             <p style={{ marginTop: "1.5rem" }}>
               <Link href="/novedades/">Ver todas las novedades →</Link>
             </p>

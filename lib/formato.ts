@@ -20,3 +20,8 @@ export function vigente(item: { publicado: boolean; desde?: string; hasta?: stri
 }
 
 export const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+
+/** Dirección de una foto de la cuenta, ya con la barra final (el sitio usa trailingSlash: así no hay redirección). */
+export function srcFoto(src: string): string {
+  return src.startsWith("/fotos/") && !src.endsWith("/") ? `${src}/` : src;
+}

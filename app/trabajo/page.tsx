@@ -1,4 +1,4 @@
-import { paginas, trabajo } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -6,14 +6,18 @@ import { HeroInterior } from "@/components/Hero";
 import { Revisar } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 
-export const metadata = metadatos("trabajo");
+export async function generateMetadata() {
+  return metadatos("trabajo");
+}
 
-export default function PaginaTrabajo() {
+export default async function PaginaTrabajo() {
+  const c = await contenido();
+  const { paginas, trabajo } = c;
   const p = paginas.trabajo;
   const asunto = encodeURIComponent("Postulación KM 24.7");
   return (
     <>
-      <JsonLd datos={schemaMigas("trabajo")} />
+      <JsonLd datos={schemaMigas(c, "trabajo")} />
       <HeroInterior miga={p.menu} antetitulo="Sumate al equipo" titulo={p.h1} bajada={trabajo.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={`mailto:${trabajo.email}?subject=${asunto}`}>

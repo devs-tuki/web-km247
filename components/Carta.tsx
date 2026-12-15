@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { SeccionCarta } from "@/content/tipos";
+import { srcFoto } from "@/lib/formato";
 
 const FILTROS = [
   { id: "gluten", texto: "Sin gluten" },
@@ -57,8 +58,12 @@ export function Carta({ secciones, pendiente }: { secciones: SeccionCarta[]; pen
               </summary>
               {s.intro && <p className="carta-item__detalle">{s.intro}</p>}
               <ul className="carta-items">
-                {visibles.map((i) => (
-                  <li key={i.nombre} className="carta-item" hidden={!pasa(i.alergenos)}>
+                {visibles.map((i, n) => (
+                  <li key={`${s.id}-${n}`} className="carta-item" hidden={!pasa(i.alergenos)}>
+                    {i.foto && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="carta-item__foto" src={srcFoto(i.foto.src)} alt={i.foto.alt} loading="lazy" decoding="async" />
+                    )}
                     <div className="carta-item__fila">
                       <span className="carta-item__nombre">
                         {i.nombre}

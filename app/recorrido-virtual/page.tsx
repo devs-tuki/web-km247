@@ -1,17 +1,21 @@
-import { paginas, recorrido } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterior } from "@/components/Hero";
 import { Acciones } from "@/components/Acciones";
 
-export const metadata = metadatos("recorrido");
+export async function generateMetadata() {
+  return metadatos("recorrido");
+}
 
-export default function PaginaRecorrido() {
+export default async function PaginaRecorrido() {
+  const c = await contenido();
+  const { paginas, recorrido } = c;
   const p = paginas.recorrido;
   return (
     <>
-      <JsonLd datos={schemaMigas("recorrido")} />
+      <JsonLd datos={schemaMigas(c, "recorrido")} />
       <HeroInterior miga={p.menu} antetitulo="Conocé el parador en 3D" titulo={p.h1} bajada={recorrido.texto} />
       <section className="seccion">
         <div className="contenedor">

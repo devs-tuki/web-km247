@@ -1,4 +1,4 @@
-import { pasaporte, paginas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { vigente } from "@/lib/formato";
@@ -8,7 +8,9 @@ import { Revisar } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 import type { Beneficio } from "@/content/tipos";
 
-export const metadata = metadatos("pasaporte");
+export async function generateMetadata() {
+  return metadatos("pasaporte");
+}
 
 function Beneficios({ lista }: { lista: Beneficio[] }) {
   return (
@@ -27,11 +29,13 @@ function Beneficios({ lista }: { lista: Beneficio[] }) {
   );
 }
 
-export default function PaginaPasaporte() {
+export default async function PaginaPasaporte() {
+  const c = await contenido();
+  const { pasaporte, paginas } = c;
   const p = paginas.pasaporte;
   return (
     <>
-      <JsonLd datos={schemaMigas("pasaporte")} />
+      <JsonLd datos={schemaMigas(c, "pasaporte")} />
       <HeroInterior miga={p.menu} antetitulo="Billetera virtual" titulo={p.h1} bajada={pasaporte.enUnaLinea}>
         <div className="acciones">
           <a className="boton boton--ambar" href={pasaporte.billetera} target="_blank" rel="noopener">

@@ -1,8 +1,7 @@
-import type { mensajesWhatsapp } from "@/content/sitio";
 import { BarraMovil } from "./BarraMovil";
 import { WhatsAppFlotante } from "./WhatsAppFlotante";
 
-export function Acciones({ mensaje = "general" }: { mensaje?: keyof typeof mensajesWhatsapp }) {
+export function Acciones({ mensaje = "general" }: { mensaje?: string }) {
   return (
     <>
       <BarraMovil mensaje={mensaje} />

@@ -1146,3 +1146,42 @@ body {
 .bloque .boton {
   margin-top: 0.5rem;
 }
+
+/* Carta: la abre el QR de la mesa, arranca directo en las secciones */
+.carta-cabeza {
+  padding: 1.25rem 0 0.5rem;
+}
+.carta-cabeza h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin: 0.25rem 0 0.25rem;
+}
+.carta-cabeza__aviso {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.95rem;
+}
+.migas--oscuras,
+.migas--oscuras a {
+  color: var(--gris);
+}
+.carta-aviso {
+  font-size: 0.95rem;
+}
+.carta-item__foto {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: var(--radio);
+  margin-bottom: 0.6rem;
+}
+
+/* Fotos que carga la cuenta (actividades, tour, plantas) */
+.foto-tarjeta {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radio);
+  margin-bottom: 1rem;
+}

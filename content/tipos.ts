@@ -13,6 +13,9 @@ export type Publicable = {
 
 export type Enlace = { texto: string; href: string };
 
+/** Una foto de la cuenta: la sirve el sitio en /fotos/<id> (la guarda el protocolo, §50). */
+export type Foto = { src: string; alt: string };
+
 export type HorarioDia = {
   /** 0 = domingo ... 6 = sábado */
   dia: number;
@@ -69,6 +72,7 @@ export type ItemCarta = {
   alergenos?: string[] | null;
   sinTacc?: boolean;
   publicado: boolean;
+  foto?: Foto | null;
 };
 
 export type SeccionCarta = {
@@ -100,6 +104,9 @@ export type Experiencia = Publicable & {
   requisitos: string;
   clima: string;
   linkCompra: string | null;
+  /** El producto del protocolo cuando está vinculado: nombre y precio salen de ahí. */
+  productId?: string | null;
+  foto?: Foto | null;
 };
 
 export type FormatoTour = Publicable & {
@@ -110,6 +117,7 @@ export type FormatoTour = Publicable & {
   duracion: string | null;
   precio: string | null;
   horarios: string | null;
+  foto?: Foto | null;
 };
 
 export type Pregunta = Publicable & { pregunta: string; respuesta: string | null };
@@ -119,6 +127,7 @@ export type Planta = {
   cientifico: string;
   descripcion: string | null;
   revisar?: boolean;
+  foto?: Foto | null;
 };
 
 export type Proyecto = {
@@ -138,7 +147,7 @@ export type Beneficio = Publicable & {
 export type Bloque = {
   titulo?: string;
   parrafos: string[];
-  foto?: { src: string; alt: string } | null;
+  foto?: Foto | null;
   boton?: Enlace | null;
 };
 

@@ -1,21 +1,13 @@
 // Datos estructurados (JSON-LD) generados a partir del contenido.
 // Regla: nunca se carga a mano; si cambia un dato, cambia acá solo.
-import {
-  carta,
-  experiencias,
-  jardin,
-  lugar,
-  paginas,
-  preguntas,
-  tour,
-} from "@/content/sitio";
+import type { Contenido } from "./contenido";
 import { SITIO_URL } from "./config";
 import { vigente } from "./formato";
 
 const ID_LUGAR = `${SITIO_URL}/#lugar`;
 const ID_WEB = `${SITIO_URL}/#web`;
 
-function direccion() {
+function direccion(lugar: Contenido["lugar"]) {
   return {
     "@type": "PostalAddress",
     streetAddress: lugar.direccion.calle,
@@ -26,7 +18,7 @@ function direccion() {
   };
 }
 
-function horarios() {
+function horarios(lugar: Contenido["lugar"]) {
   if (!lugar.horarios) return undefined;
   const dias = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   return lugar.horarios.flatMap((t) =>
@@ -39,7 +31,8 @@ function horarios() {
   );
 }
 
-export function schemaLugar() {
+export function schemaLugar(c: Contenido) {
+  const { lugar } = c;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -50,12 +43,12 @@ export function schemaLugar() {
         description: lugar.frase,
         url: `${SITIO_URL}/`,
         image: `${SITIO_URL}/og.png`,
-        address: direccion(),
+        address: direccion(lugar),
         geo: { "@type": "GeoCoordinates", latitude: lugar.geo.lat, longitude: lugar.geo.lng },
         hasMap: `https://www.google.com/maps/search/?api=1&query=${lugar.geo.lat},${lugar.geo.lng}`,
         ...(lugar.telefono ? { telephone: lugar.telefono } : {}),
         ...(lugar.email ? { email: lugar.email } : {}),
-        ...(horarios() ? { openingHoursSpecification: horarios() } : {}),
+        ...(horarios(lugar) ? { openingHoursSpecification: horarios(lugar) } : {}),
         servesCuisine: lugar.cocina,
         priceRange: lugar.rangoPrecios,
         hasMenu: `${SITIO_URL}/carta/`,
@@ -76,20 +69,21 @@ export function schemaLugar() {
   };
 }
 
-function precioNumero(p: string | null) {
+function precioNumero(p?: string | null) {
   if (!p) return undefined;
   const m = p.match(/\$\s?([\d.]+)/);
   return m ? m[1].replace(/\./g, "") : undefined;
 }
 
-export function schemaCarta() {
+export function schemaCarta(c: Contenido) {
+  const { carta, lugar } = c;
   return {
     "@context": "https://schema.org",
     "@type": "Menu",
     "@id": `${SITIO_URL}/carta/#carta`,
     name: `Carta de ${lugar.nombre}`,
     inLanguage: "es-AR",
-    hasMenuSection: carta
+    hasMenuSection: carta.secciones
       .filter((s) => s.publicado)
       .map((s) => ({
         "@type": "MenuSection",
@@ -112,7 +106,8 @@ export function schemaCarta() {
   };
 }
 
-export function schemaTour() {
+export function schemaTour(c: Contenido) {
+  const { tour } = c;
   return {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
@@ -135,7 +130,8 @@ export function schemaTour() {
   };
 }
 
-export function schemaActividades() {
+export function schemaActividades(c: Contenido) {
+  const { experiencias } = c;
   return {
     "@context": "https://schema.org",
     "@graph": experiencias
@@ -165,7 +161,8 @@ export function schemaActividades() {
   };
 }
 
-export function schemaJardin() {
+export function schemaJardin(c: Contenido) {
+  const { jardin, lugar } = c;
   return {
     "@context": "https://schema.org",
     "@type": ["TouristAttraction", "Park"],
@@ -174,14 +171,15 @@ export function schemaJardin() {
     description: `${jardin.credencial} ${jardin.mision}`,
     url: `${SITIO_URL}/jardin-botanico/`,
     email: jardin.email,
-    address: direccion(),
+    address: direccion(lugar),
     geo: { "@type": "GeoCoordinates", latitude: lugar.geo.lat, longitude: lugar.geo.lng },
     containedInPlace: { "@id": ID_LUGAR },
     memberOf: { "@type": "Organization", name: "Red Argentina de Jardines Botánicos" },
   };
 }
 
-export function schemaPreguntas() {
+export function schemaPreguntas(c: Contenido) {
+  const { preguntas } = c;
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -195,8 +193,8 @@ export function schemaPreguntas() {
   };
 }
 
-export function schemaMigas(clave: keyof typeof paginas) {
-  const p = paginas[clave];
+export function schemaMigas(c: Contenido, clave: string) {
+  const p = c.paginas[clave];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

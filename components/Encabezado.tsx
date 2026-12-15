@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { Reservar } from "./Reservar";
 import { pestanasPropias } from "@/lib/propias";
+import { contenido } from "@/lib/contenido";
 
 const experiencias = [
   { texto: "Salón principal", href: "/#salon" },
@@ -16,8 +17,8 @@ const principales = [
   { texto: "Pasaporte", href: "/pasaporte/" },
 ];
 
-export function Encabezado() {
-  const propias = pestanasPropias().map((p) => ({ texto: p.menu, href: `/${p.slug}/` }));
+export async function Encabezado() {
+  const propias = pestanasPropias(await contenido()).map((p) => ({ texto: p.menu, href: `/${p.slug}/` }));
   const menu = [...principales, ...propias];
   return (
     <header className="encabezado">

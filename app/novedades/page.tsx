@@ -1,4 +1,4 @@
-import { paginas } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { notasVisibles } from "@/lib/propias";
@@ -7,14 +7,18 @@ import { HeroInterior } from "@/components/Hero";
 import { Acciones } from "@/components/Acciones";
 import { ListaNotas } from "@/components/ListaNotas";
 
-export const metadata = metadatos("novedades");
+export async function generateMetadata() {
+  return metadatos("novedades");
+}
 
-export default function PaginaNovedades() {
+export default async function PaginaNovedades() {
+  const c = await contenido();
+  const { paginas } = c;
   const p = paginas.novedades;
-  const lista = notasVisibles();
+  const lista = notasVisibles(c);
   return (
     <>
-      <JsonLd datos={schemaMigas("novedades")} />
+      <JsonLd datos={schemaMigas(c, "novedades")} />
       <HeroInterior miga={p.menu} antetitulo="Qué pasa en el km 24,7" titulo={p.h1} />
       <section className="seccion">
         <div className="contenedor">

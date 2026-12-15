@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { paginas, reservas, tour } from "@/content/sitio";
+import { contenido } from "@/lib/contenido";
+import { Foto } from "@/components/Foto";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas, schemaTour } from "@/lib/schema";
 import { vigente } from "@/lib/formato";
@@ -8,15 +9,19 @@ import { HeroInterior } from "@/components/Hero";
 import { Pendiente, Revisar } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 
-export const metadata = metadatos("tour");
+export async function generateMetadata() {
+  return metadatos("tour");
+}
 
-export default function PaginaTour() {
+export default async function PaginaTour() {
+  const c = await contenido();
+  const { paginas, reservas, tour } = c;
   const p = paginas.tour;
   const formatos = tour.formatos.filter((f) => vigente(f));
   return (
     <>
-      <JsonLd datos={schemaTour()} />
-      <JsonLd datos={schemaMigas("tour")} />
+      <JsonLd datos={schemaTour(c)} />
+      <JsonLd datos={schemaMigas(c, "tour")} />
       <HeroInterior miga={p.menu} antetitulo="La cervecería del km 24,7" titulo={p.h1} bajada={tour.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={reservas.tour.href} target="_blank" rel="noopener" data-evento="reservar" data-tipo="tour">
@@ -31,6 +36,7 @@ export default function PaginaTour() {
           <div className="grilla grilla--3">
             {formatos.map((f) => (
               <article key={f.id} className="tarjeta">
+                <Foto foto={f.foto} />
                 <h3>{f.nombre}</h3>
                 <p>{f.descripcion}</p>
                 <dl className="datos" style={{ marginBottom: "1rem" }}>

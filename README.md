@@ -2,14 +2,22 @@
 
 Sitio nuevo de patagoniabariloche.com, hecho por Tuki. Next.js con todas las páginas generadas en el servidor: el texto viene dentro del HTML, que es lo que leen Google y los asistentes.
 
-## Etapa 1 (esta)
+## De dónde sale el contenido
+
+- **Conectado** (`TUKI_SITE_API` y `TUKI_SITE_KEY` cargadas en Vercel): del protocolo de Tuki. 24/7 lo edita en el backoffice, pestaña **Sitio web**, y cada publicación es una versión nueva. El sitio vuelve a leer el contenido cada 30 segundos como máximo (`lib/contenido.ts`): lo publicado se ve en menos de un minuto, sin volver a desplegar. Una novedad o página propia nueva existe apenas se publica. Si el protocolo no responde, se sigue mostrando la última versión buena.
+- **Sin conexión** (desarrollo, o antes de cargar las variables): del archivo `content/sitio.ts`.
+- Las fotos que sube la cuenta se sirven en `/fotos/<id>/`: el sitio las pide al protocolo con su clave (el navegador nunca la ve) y se guardan un año.
+- `npm run exportar > contenido.json` arma desde el archivo la versión 1 que el equipo de Tuki carga en el backoffice.
+- La **carta** (`/carta/`, la que abre el QR de las mesas) es de 24/7, precios incluidos: la carga en el backoffice a mano o subiendo el PDF o una foto (la lectura propone, 24/7 revisa y publica). Arranca directo en las secciones y el filtro de alérgenos.
+
+## Etapa 1
 
 - Las 11 páginas del mapa del sitio, con el contenido de la web actual corregido según el análisis de SEO, GEO y UX/UI.
 - Todo el contenido está en un solo archivo: `content/sitio.ts`. Un valor `null` es un dato que falta: en la versión de prueba se ve como "a confirmar".
 - Cada nota, beneficio, actividad o plato tiene `publicado` (y fechas opcionales). Apagar no borra.
 - Publicado en Vercel sin indexar.
 
-En la etapa 2 los datos pasan al protocolo y se editan desde la pestaña Web del backoffice de Tuki. La carta y los precios salen de Kicket; las actividades, del protocolo.
+Desde la etapa 2 los datos viven en el protocolo y se editan desde la pestaña Sitio web del backoffice (ver arriba). El nombre y el precio de las actividades y del tour los pone Tuki.
 
 ## Páginas propias y novedades
 
@@ -23,6 +31,8 @@ En la etapa 2 los datos pasan al protocolo y se editan desde la pestaña Web del
 | Variable | Valor | Para qué |
 |---|---|---|
 | `SITIO_URL` | `https://patagoniabariloche.com` | Dirección canónica, sitemap y datos estructurados |
+| `TUKI_SITE_API` | `https://<api del protocolo>/site` | Desde dónde lee el contenido. Sin cargar: usa el archivo |
+| `TUKI_SITE_KEY` | la clave `sk_...` (backoffice → Sitio web → Resumen, solo equipo Tuki; o `manage_stores.py show-site`) | La clave del sitio. Secreta: solo en Vercel, nunca en el código |
 | `SITIO_INDEXAR` | sin cargar | Mientras no esté cargada en `si`: `noindex` en todas las páginas, `robots.txt` bloquea todo y se ven los datos a confirmar. Se pone en `si` solo el día del lanzamiento, con el dominio definitivo |
 
 ## Qué maneja Tuki (fijo)
