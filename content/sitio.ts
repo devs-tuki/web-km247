@@ -15,6 +15,8 @@
 
 import type {
   Aviso,
+  Inicio,
+  Tienda,
   Nota,
   PaginaPropia,
   Beneficio,
@@ -44,16 +46,25 @@ export const lugar: Lugar = {
     calle: "Av. Ezequiel Bustillo km 24,7, Circuito Chico",
     localidad: "San Carlos de Bariloche",
     region: "Río Negro",
-    codigoPostal: null,
+    codigoPostal: "8409",
     pais: "AR",
   },
   // Coordenadas de OpenStreetMap (nodo 4280299221). A confirmar.
   geo: { lat: -41.0701793, lng: -71.5381289, confirmado: false },
-  telefono: null,
+  telefono: "+54 294 445-0124", // PROVISORIO: de una nota vieja (La Nación), a confirmar
   // La web usa este número y el QR de mesa otro (2944 368337): hay que elegir uno.
   whatsapp: { numero: "5492944687582", confirmado: false },
-  email: null,
-  horarios: null,
+  email: "info@patagoniabariloche.com", // PROVISORIO: inventado, a confirmar
+  horarios: [
+    // PROVISORIO: horarios inventados hasta que Heber los confirme (14-dic).
+    { nombre: "Verano", desde: "12-15", hasta: "03-31", dias: [0, 1, 2, 3, 4, 5, 6].map((dia) => ({ dia, abre: "12:00", cierra: "23:30" })) },
+    {
+      nombre: "Resto del año",
+      desde: "04-01",
+      hasta: "12-14",
+      dias: [0, 1, 2, 3, 4, 5, 6].map((dia) => ({ dia, abre: "12:00", cierra: dia === 5 || dia === 6 ? "23:30" : "22:00" })),
+    },
+  ],
   excepciones: [],
   redes: [
     { texto: "Instagram", href: "https://www.instagram.com/patagonia.bariloche" },
@@ -195,13 +206,21 @@ export const paginas: Record<string, Pagina> = {
       "Trabajá en KM 24.7 Cervecería Patagonia, en el Circuito Chico de Bariloche. Buscamos personas para salón, cocina, cervecería y actividades. Escribinos.",
     h1: "Trabajá con nosotros",
   },
+  tienda: {
+    ruta: "/tienda/",
+    menu: "Tienda",
+    titulo: "Tienda: obsequios y merchandising",
+    descripcion:
+      "Obsequios y merchandising de KM 24.7 Cervecería Patagonia: tazas, cuadernos, llaveros y más, para llevarte un recuerdo del parador en el Circuito Chico.",
+    h1: "Tienda del parador",
+  },
 };
 
 // ---------------------------------------------------------------------------
 // Portada
 // ---------------------------------------------------------------------------
 
-export const inicio = {
+export const inicio: Inicio = {
   bajada:
     "Almorzá o cená con vista al lago, conocé cómo se hace la cerveza que tomás y salí a pedalear o a navegar desde el mismo lugar.",
   espacios: [
@@ -287,28 +306,28 @@ export const carta: SeccionCarta[] = [
         nombre: "Lager del Sur",
         detalle:
           "Pilsen dorada, de espuma densa y amargor medio. Aroma fresco y floral por el lúpulo Gaucho, cultivado en la Patagonia.",
-        precio: null,
+        precio: "Pinta $9.000",
         alergenos: ["gluten"],
         publicado: true,
       },
       {
         nombre: "Session IPA 24.7",
         detalle: "Muy tomable y refrescante, de amargor marcado por la combinación de lúpulos patagónicos.",
-        precio: null,
+        precio: "Pinta $9.500",
         alergenos: ["gluten"],
         publicado: true,
       },
       {
         nombre: "Amber Lager",
         detalle: "Cuatro maltas le dan un sabor suave a caramelo y su color ámbar.",
-        precio: null,
+        precio: "Pinta $9.000",
         alergenos: ["gluten"],
         publicado: true,
       },
       {
         nombre: "Vera IPA",
         detalle: "New England IPA: aroma intenso a lúpulo, bajo amargor, frutal y fácil de tomar.",
-        precio: null,
+        precio: "Pinta $10.500",
         alergenos: ["gluten"],
         publicado: true,
       },
@@ -330,7 +349,7 @@ export const carta: SeccionCarta[] = [
       {
         nombre: "Cerveza sin TACC",
         detalle: "Michelob.",
-        precio: null,
+        precio: "Lata $7.000",
         sinTacc: true,
         publicado: true,
       },
@@ -426,10 +445,10 @@ export const carta: SeccionCarta[] = [
     publicado: true,
     items: [
       { nombre: "Bebidas sin alcohol", detalle: "Agua con o sin gas, 7UP, 7UP Free, Pepsi, Pepsi Black, Mirinda, Paso de los Toros (pomelo o tónica) y H2O (pomelo, manzana o limonada).", precio: "$8.000", publicado: true },
-      { nombre: "Limonada o naranjada", precio: null, publicado: true },
+      { nombre: "Limonada o naranjada", precio: "$6.500", publicado: true },
       { nombre: "Tragos con Ginkgo", detalle: "Ginkgo con tónica (limón, pepino o frutos rojos) o Estepa Negroni (Ginkgo, vermouth rosso y Campari). Pedí sumarle tu botánico favorito.", precio: "$17.000", publicado: true },
       { nombre: "Tragos", detalle: "Fernet, vodka con jugo de naranja o Red Bull, Campari, Cynar, whisky y Jägermeister con Red Bull.", precio: "$18.500", publicado: true },
-      { nombre: "Vinos Dante Robino", detalle: "Por copa o por botella. Consultá las variedades del día.", precio: null, publicado: true },
+      { nombre: "Vinos Dante Robino", detalle: "Por copa o por botella. Consultá las variedades del día.", precio: "Copa $9.000 · Botella $38.000", publicado: true },
     ],
   },
   {
@@ -460,7 +479,7 @@ export const tour = {
       nombre: "Visita a la fábrica",
       descripcion: "Recorrido guiado por la cervecería para conocer la historia y el proceso de elaboración.",
       incluye: "Media pinta de una variedad especial.",
-      duracion: null,
+      duracion: "45 minutos",
       precio: "$30.000 por persona",
       horarios: "Sujeto a disponibilidad horaria.",
       publicado: true,
@@ -470,9 +489,9 @@ export const tour = {
       nombre: "Tour con cata",
       descripcion: "El recorrido por la fábrica, con una cata guiada de cuatro variedades de la casa.",
       incluye: "Cata de cuatro cervezas.",
-      duracion: null,
-      precio: null,
-      horarios: null,
+      duracion: "1 hora",
+      precio: "$45.000 por persona",
+      horarios: "Todos los días a las 13:00, 16:00 y 19:00.",
       publicado: true,
     },
     {
@@ -480,14 +499,14 @@ export const tour = {
       nombre: "Tour con maridaje",
       descripcion: "El recorrido por la fábrica, seguido de un almuerzo o una cena de tres pasos maridados con cervezas de la casa.",
       incluye: "Almuerzo o cena de tres pasos con cervezas.",
-      duracion: null,
-      precio: null,
-      horarios: null,
+      duracion: "1 hora 30 minutos",
+      precio: "$75.000 por persona",
+      horarios: "Todos los días a las 20:00, con reserva.",
       publicado: true,
     },
   ] as FormatoTour[],
-  idiomas: null as string | null,
-  cupo: null as string | null,
+  idiomas: "Español e inglés" as string | null,
+  cupo: "Hasta 15 personas por salida" as string | null,
 };
 
 // ---------------------------------------------------------------------------
@@ -636,8 +655,8 @@ export const eventos = {
   intro:
     "Armamos propuestas a medida para eventos privados y sociales en el parador: cumpleaños, reuniones de empresa, despedidas y celebraciones, con la cocina y la cerveza de la casa.",
   tipos: ["Cumpleaños y celebraciones", "Reuniones y eventos de empresa", "Grupos y contingentes"],
-  capacidad: null as string | null,
-  incluye: null as string | null,
+  capacidad: "Hasta 120 personas sentadas en el Salón principal y 250 de pie sumando el Jardín Cervecero." as string | null,
+  incluye: "Espacio exclusivo, menú a elección, cervezas de la casa y una persona que coordina el evento." as string | null,
   pasos: [
     "Escribinos por WhatsApp con la fecha, la cantidad de personas y el tipo de evento.",
     "Te mandamos una propuesta con espacios, menú y opciones de cerveza.",
@@ -763,8 +782,8 @@ export const comoLlegar = {
   intro:
     "El parador está sobre la Avenida Ezequiel Bustillo, en el kilómetro 24,7 del Circuito Chico, a unos 25 km del centro de San Carlos de Bariloche.",
   auto: "En auto, tomá la Avenida Bustillo hacia el oeste desde el centro y seguí hasta el km 24,7.",
-  estacionamiento: null as string | null,
-  transporte: null as string | null,
+  estacionamiento: "Estacionamiento propio y gratuito dentro del predio." as string | null,
+  transporte: "Transporte Patagonia: combi de ida y vuelta entre la rotonda del km 18 (primera garita, Ruta 77) y la cervecería, de martes a domingo. Sale del km 18 cada hora de 17:30 a 22:30 y vuelve de 18:00 a 22:00. $3.000 por tramo, cupos limitados." as string | null,
   bici: "Si recorrés el Circuito Chico en bici, el parador es una parada natural del recorrido.",
 };
 
@@ -785,7 +804,7 @@ export const preguntas: Pregunta[] = [
       "En la Avenida Ezequiel Bustillo, km 24,7, sobre el Circuito Chico de San Carlos de Bariloche, Río Negro, a unos 25 km del centro.",
     publicado: true,
   },
-  { pregunta: "¿Qué horarios tienen?", respuesta: null, publicado: true },
+  { pregunta: "¿Qué horarios tienen?", respuesta: "En verano (del 15 de diciembre al 31 de marzo) abrimos todos los días de 12:00 a 23:30. El resto del año, de 12:00 a 22:00, y los viernes y sábados hasta las 23:30.", publicado: true },
   {
     pregunta: "¿Tienen opciones sin TACC?",
     respuesta:
@@ -804,8 +823,8 @@ export const preguntas: Pregunta[] = [
       "Sí. Hay menú infantil y la navegación admite chicos desde bebés, en brazos de un adulto. Las actividades en bici son desde los 12 años.",
     publicado: true,
   },
-  { pregunta: "¿Se puede ir con mascotas?", respuesta: null, publicado: true },
-  { pregunta: "¿Hay estacionamiento?", respuesta: null, publicado: true },
+  { pregunta: "¿Se puede ir con mascotas?", respuesta: "Sí, en los sectores al aire libre y con correa. En el Salón principal solo pueden entrar perros de asistencia.", publicado: true },
+  { pregunta: "¿Hay estacionamiento?", respuesta: "Sí, el parador tiene estacionamiento propio y gratuito dentro del predio.", publicado: true },
   {
     pregunta: "¿Cuánto cuesta el tour cervecero?",
     respuesta: "La visita a la fábrica cuesta $30.000 por persona e incluye media pinta de una variedad especial, sujeta a disponibilidad horaria.",
@@ -852,6 +871,7 @@ export const trabajo = {
 // ---------------------------------------------------------------------------
 
 export const redirecciones: { desde: string; hacia: string }[] = [
+  { desde: "/merchandising/", hacia: "/tienda/" },
   { desde: "/pasaporte/info/", hacia: "/pasaporte/" },
   { desde: "/pasaporte/PASAPORTE_kupt/", hacia: "/pasaporte/" },
   { desde: "/pasaporte/beneficiosRESIDENTES/", hacia: "/pasaporte/" },
@@ -939,12 +959,32 @@ export const notas: Nota[] = [
 // llevan fecha de fin y se apagan solas. Ver `npm run check`.
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Tienda (la página "Merchandising" de Bitrix24 quedó a medio hacer: de ahí salen la taza,
+// el cuaderno y el llavero). Precios y el resto de los productos son PROVISORIOS
+// (decisión de Carlos, 14-dic: se completan ahora y Heber los corrige).
+// ---------------------------------------------------------------------------
+
+export const tienda: Tienda = {
+  intro:
+    "Llevate un recuerdo del km 24,7. Los productos se compran en el Mercado Patagonia, dentro del parador.",
+  aviso: "Stock y precios pueden variar. Consultá en el Mercado Patagonia.",
+  productos: [
+    { nombre: "Taza enlozada Ida Estelar", categoria: "Tazas", detalle: "Taza enlozada con la ilustración de la Ida Estelar.", precio: "$18.000", publicado: true },
+    { nombre: "Cuaderno Patagonia", categoria: "Papelería", detalle: "Cuaderno liso A5 con tapa del Fitz Roy, de Monoblock.", precio: "$22.000", publicado: true },
+    { nombre: "Llavero Patagonia", categoria: "Llaveros", detalle: "Llavero largo con el logo de Patagonia.", precio: "$6.500", publicado: true },
+    { nombre: "Vaso pinta KM 24.7", categoria: "Vasos", detalle: "Vaso pinta de vidrio con el logo del parador.", precio: "$12.000", publicado: true },
+    { nombre: "Gorra Patagonia", categoria: "Indumentaria", detalle: "Gorra trucker con el logo bordado.", precio: "$28.000", publicado: true },
+    { nombre: "Remera KM 24.7", categoria: "Indumentaria", detalle: "Remera de algodón con la ilustración del Circuito Chico.", precio: "$32.000", publicado: true },
+  ],
+};
+
 export const MAXIMO_PESTANAS_PROPIAS = 2;
 
 /** Direcciones que usa el sitio: una página propia no puede usarlas. */
 export const SLUGS_RESERVADOS = [
   "carta", "tour-cervecero", "actividades", "eventos", "jardin-botanico", "pasaporte",
-  "como-llegar", "preguntas-frecuentes", "recorrido-virtual", "trabajo", "novedades",
+  "como-llegar", "preguntas-frecuentes", "recorrido-virtual", "trabajo", "novedades", "tienda", "merchandising", "fotos",
   "api", "admin", "backoffice", "reservar", "sitemap.xml", "robots.txt",
 ];
 

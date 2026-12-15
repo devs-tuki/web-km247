@@ -1,7 +1,7 @@
 // Revisa las reglas del contenido antes de publicar. En la etapa 2 estas mismas
 // reglas las aplica el backoffice al guardar.
 import { readFileSync } from "node:fs";
-import { MAXIMO_PESTANAS_PROPIAS, SLUGS_RESERVADOS, carta, notas, paginas, paginasPropias } from "../content/sitio";
+import { MAXIMO_PESTANAS_PROPIAS, SLUGS_RESERVADOS, carta, notas, paginas, paginasPropias, tienda } from "../content/sitio";
 
 let errores = 0;
 const error = (m: string) => {
@@ -53,6 +53,8 @@ for (const n of notas) {
 for (const s of carta)
   for (const i of s.items)
     if (i.precio && !/\$\d/.test(i.precio)) error(`carta, "${i.nombre}": el precio va con $ (por ejemplo $12.000)`);
+for (const x of tienda.productos)
+  if (x.precio && !/\$\d/.test(x.precio)) error(`tienda, "${x.nombre}": el precio va con $ (por ejemplo $12.000)`);
 
 const texto = readFileSync(new URL("../content/sitio.ts", import.meta.url), "utf8");
 if (texto.includes("—")) error("hay rayas (—) en el contenido: usar coma");

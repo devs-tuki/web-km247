@@ -1,21 +1,26 @@
 import Link from "next/link";
 import { Paisaje } from "./Paisaje";
+import type { Foto } from "@/content/tipos";
+import { srcFoto } from "@/lib/formato";
 
 export function HeroInterior({
   antetitulo,
   titulo,
   bajada,
   miga,
+  foto,
   children,
 }: {
   antetitulo?: string;
   titulo: string;
   bajada?: string;
   miga: string;
+  foto?: Foto | null;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="hero hero--interior">
+    <section className={`hero hero--interior${foto ? " hero--con-foto" : ""}`}>
+      <FotoHero foto={foto} />
       <div className="contenedor hero__interior">
         <nav className="migas" aria-label="Estás en">
           <ol>
@@ -33,4 +38,11 @@ export function HeroInterior({
       <Paisaje />
     </section>
   );
+}
+
+/** La foto de arriba de una página: la elige la cuenta en el backoffice; sin foto queda el dibujo. */
+export function FotoHero({ foto }: { foto?: Foto | null }) {
+  if (!foto) return null;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="hero__foto" src={srcFoto(foto.src)} alt={foto.alt} fetchPriority="high" decoding="async" />;
 }

@@ -21,7 +21,7 @@ export default async function PaginaComoLlegar() {
   return (
     <>
       <JsonLd datos={schemaMigas(c, "comoLlegar")} />
-      <HeroInterior miga={p.menu} antetitulo="Circuito Chico · Bariloche" titulo={p.h1} bajada={comoLlegar.intro}>
+      <HeroInterior miga={p.menu} antetitulo="Circuito Chico · Bariloche" titulo={p.h1} foto={p.foto} bajada={comoLlegar.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={navegar} target="_blank" rel="noopener" data-evento="como_llegar" data-tipo="pagina">
             Abrir en el GPS

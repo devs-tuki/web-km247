@@ -1,7 +1,9 @@
 import { contenido } from "@/lib/contenido";
 import { waLink } from "@/lib/formato";
+import { MALTA_ACTIVA } from "./Malta";
 
 export async function WhatsAppFlotante({ mensaje = "general" }: { mensaje?: string }) {
+  if (MALTA_ACTIVA) return null; // Malta ocupa la esquina; WhatsApp sigue en la barra y en el pie
   const c = await contenido();
   const { lugar, mensajesWhatsapp } = c;
   return (

@@ -8,6 +8,7 @@ import { Pie } from "@/components/Pie";
 import { AvisoPrueba } from "@/components/AvisoPrueba";
 import { Seguimiento } from "@/components/Seguimiento";
 import { CerrarMenus } from "@/components/CerrarMenus";
+import { Malta } from "@/components/Malta";
 import { SITIO_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Pie />
         <Seguimiento />
         <CerrarMenus />
+        <Malta />
         <Analytics />
       </body>
     </html>

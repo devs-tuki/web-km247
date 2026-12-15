@@ -1185,3 +1185,19 @@ body {
   border-radius: var(--radio);
   margin-bottom: 1rem;
 }
+
+/* Foto de arriba de una página (la elige la cuenta). El verde de fondo asegura el contraste del texto. */
+.hero__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+.hero--con-foto .hero__km {
+  opacity: 0.6;
+}
+.tarjeta--enlace .foto-tarjeta {
+  margin-bottom: 0.75rem;
+}

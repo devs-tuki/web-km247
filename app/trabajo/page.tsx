@@ -18,7 +18,7 @@ export default async function PaginaTrabajo() {
   return (
     <>
       <JsonLd datos={schemaMigas(c, "trabajo")} />
-      <HeroInterior miga={p.menu} antetitulo="Sumate al equipo" titulo={p.h1} bajada={trabajo.intro}>
+      <HeroInterior miga={p.menu} antetitulo="Sumate al equipo" titulo={p.h1} foto={p.foto} bajada={trabajo.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={`mailto:${trabajo.email}?subject=${asunto}`}>
             Mandar mi CV

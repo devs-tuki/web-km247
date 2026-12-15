@@ -36,7 +36,7 @@ export default async function PaginaPasaporte() {
   return (
     <>
       <JsonLd datos={schemaMigas(c, "pasaporte")} />
-      <HeroInterior miga={p.menu} antetitulo="Billetera virtual" titulo={p.h1} bajada={pasaporte.enUnaLinea}>
+      <HeroInterior miga={p.menu} antetitulo="Billetera virtual" titulo={p.h1} foto={p.foto} bajada={pasaporte.enUnaLinea}>
         <div className="acciones">
           <a className="boton boton--ambar" href={pasaporte.billetera} target="_blank" rel="noopener">
             Entrar a mi billetera

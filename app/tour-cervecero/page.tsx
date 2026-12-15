@@ -22,7 +22,7 @@ export default async function PaginaTour() {
     <>
       <JsonLd datos={schemaTour(c)} />
       <JsonLd datos={schemaMigas(c, "tour")} />
-      <HeroInterior miga={p.menu} antetitulo="La cervecería del km 24,7" titulo={p.h1} bajada={tour.intro}>
+      <HeroInterior miga={p.menu} antetitulo="La cervecería del km 24,7" titulo={p.h1} foto={p.foto} bajada={tour.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={reservas.tour.href} target="_blank" rel="noopener" data-evento="reservar" data-tipo="tour">
             Reservar el tour

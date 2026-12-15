@@ -9,6 +9,8 @@ import { AbiertoHoy } from "@/components/AbiertoHoy";
 import { Pendiente, Revisar } from "@/components/Pendiente";
 import { Reservar } from "@/components/Reservar";
 import { Acciones } from "@/components/Acciones";
+import { Foto } from "@/components/Foto";
+import { FotoHero } from "@/components/Hero";
 
 export async function generateMetadata() {
   return metadatos("inicio");
@@ -26,7 +28,8 @@ export default async function Inicio() {
     <>
       <JsonLd datos={schemaLugar(c)} />
 
-      <section className="hero">
+      <section className={`hero${p.foto ? " hero--con-foto" : ""}`}>
+        <FotoHero foto={p.foto} />
         <div className="contenedor hero__interior">
           {avisosVigentes.map((a) => (
             <p key={a.texto} className="revisar" role="status">
@@ -73,9 +76,10 @@ export default async function Inicio() {
           <div className="grilla grilla--2">
             {inicio.espacios.map((e) => (
               <article key={e.id} id={e.id} className="tarjeta">
+                <Foto foto={e.foto} />
                 <h3>{e.titulo}</h3>
                 <p>{e.texto}</p>
-                {"revisar" in e && e.revisar && <Revisar>{e.revisar}</Revisar>}
+                {e.revisar && <Revisar>{e.revisar}</Revisar>}
                 {(e.enlace || e.secundario) && (
                   <div className="acciones" style={{ marginTop: "auto" }}>
                     {e.enlace && (
@@ -103,7 +107,7 @@ export default async function Inicio() {
           <div className="grilla grilla--4">
             {inicio.destacados.map((d) => (
               <Link key={d.href} href={d.href} className="tarjeta tarjeta--enlace">
-                <p className="icono-km">km 24,7</p>
+                {d.foto ? <Foto foto={d.foto} /> : <p className="icono-km">km 24,7</p>}
                 <h3>{d.titulo}</h3>
                 <p>{d.texto}</p>
                 <span className="tarjeta__mas">Ver más →</span>
@@ -121,6 +125,7 @@ export default async function Inicio() {
             <div className="grilla grilla--2">
               {destacadas.map((e) => (
                 <article key={e.id} className="tarjeta" style={{ color: "var(--tinta)" }}>
+                  <Foto foto={e.foto} />
                   <h3>{e.nombre}</h3>
                   <p>{e.resumen}</p>
                   <p className="precio">

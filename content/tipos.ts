@@ -62,7 +62,34 @@ export type Pagina = {
   titulo: string; // <title>, sin el sufijo de marca
   descripcion: string; // 140 a 160 caracteres
   h1: string;
+  /** Foto de arriba de la página (sin foto, queda el dibujo). */
+  foto?: Foto | null;
 };
+
+export type Espacio = {
+  id: string;
+  titulo: string;
+  texto: string;
+  enlace?: Enlace | null;
+  secundario?: Enlace | null;
+  revisar?: string | null;
+  foto?: Foto | null;
+};
+
+export type Destacado = { titulo: string; texto: string; href: string; foto?: Foto | null };
+
+export type Inicio = { bajada: string; espacios: Espacio[]; destacados: Destacado[] };
+
+/** Algo que se vende en el parador (merchandising, obsequios): se muestra, no se vende online. */
+export type Producto = Publicable & {
+  nombre: string;
+  categoria?: string | null;
+  detalle?: string | null;
+  precio?: string | null;
+  foto?: Foto | null;
+};
+
+export type Tienda = { intro: string; aviso?: string | null; productos: Producto[] };
 
 export type ItemCarta = {
   nombre: string;

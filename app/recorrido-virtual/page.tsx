@@ -16,7 +16,7 @@ export default async function PaginaRecorrido() {
   return (
     <>
       <JsonLd datos={schemaMigas(c, "recorrido")} />
-      <HeroInterior miga={p.menu} antetitulo="Conocé el parador en 3D" titulo={p.h1} bajada={recorrido.texto} />
+      <HeroInterior miga={p.menu} antetitulo="Conocé el parador en 3D" titulo={p.h1} foto={p.foto} bajada={recorrido.texto} />
       <section className="seccion">
         <div className="contenedor">
           <div className="marco marco--3d">

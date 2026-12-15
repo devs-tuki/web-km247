@@ -22,7 +22,7 @@ export default async function PaginaJardin() {
     <>
       <JsonLd datos={schemaJardin(c)} />
       <JsonLd datos={schemaMigas(c, "jardin")} />
-      <HeroInterior miga={p.menu} antetitulo="Bosque andinopatagónico" titulo={p.h1} bajada={jardin.mision}>
+      <HeroInterior miga={p.menu} antetitulo="Bosque andinopatagónico" titulo={p.h1} foto={p.foto} bajada={jardin.mision}>
         <div className="acciones">
           <a className="boton boton--borde" href={jardin.video} target="_blank" rel="noopener">
             Ver el video

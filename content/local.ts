@@ -23,6 +23,7 @@ export const contenidoLocal = {
   trabajo: s.trabajo,
   notas: s.notas,
   paginasPropias: s.paginasPropias,
+  tienda: s.tienda,
 };
 
 export type Contenido = typeof contenidoLocal;

@@ -19,7 +19,7 @@ export default async function PaginaEventos() {
   return (
     <>
       <JsonLd datos={schemaMigas(c, "eventos")} />
-      <HeroInterior miga={p.menu} antetitulo="Propuestas a medida" titulo={p.h1} bajada={eventos.intro}>
+      <HeroInterior miga={p.menu} antetitulo="Propuestas a medida" titulo={p.h1} foto={p.foto} bajada={eventos.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={wa} data-evento="whatsapp" data-tipo="eventos">
             Pedir una propuesta

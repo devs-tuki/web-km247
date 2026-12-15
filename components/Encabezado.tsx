@@ -10,6 +10,7 @@ const experiencias = [
   { texto: "Actividades", href: "/actividades/" },
   { texto: "Eventos", href: "/eventos/" },
   { texto: "Jardín Botánico", href: "/jardin-botanico/" },
+  { texto: "Tienda", href: "/tienda/" },
 ];
 const principales = [
   { texto: "Carta", href: "/carta/" },

@@ -22,7 +22,7 @@ export default async function PaginaPreguntas() {
     <>
       <JsonLd datos={schemaPreguntas(c)} />
       <JsonLd datos={schemaMigas(c, "preguntas")} />
-      <HeroInterior miga={p.menu} antetitulo="Antes de venir" titulo={p.h1} />
+      <HeroInterior miga={p.menu} antetitulo="Antes de venir" titulo={p.h1} foto={p.foto} />
       <section className="seccion">
         <div className="contenedor faq">
           {lista.map((q, i) => (

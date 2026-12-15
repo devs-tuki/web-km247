@@ -25,3 +25,33 @@ export const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "vier
 export function srcFoto(src: string): string {
   return src.startsWith("/fotos/") && !src.endsWith("/") ? `${src}/` : src;
 }
+
+/**
+ * Los horarios de una temporada en pocas palabras: los días seguidos con el mismo horario van
+ * juntos ("todos los días de 12:00 a 23:30", "domingo a jueves de 12:00 a 22:00").
+ * Los días que no figuran están cerrados.
+ */
+export function resumenHorarios(dias: { dia: number; abre: string; cierra: string }[]): string {
+  const porDia = new Map<number, string[]>();
+  for (const d of dias) porDia.set(d.dia, [...(porDia.get(d.dia) ?? []), `${d.abre} a ${d.cierra}`]);
+  const horario = (dia: number) => (porDia.get(dia) ?? []).join(" y ");
+  const orden = [0, 1, 2, 3, 4, 5, 6];
+  if (orden.every((d) => horario(d) && horario(d) === horario(0))) return `todos los días de ${horario(0)}`;
+  const grupos: { desde: number; hasta: number; h: string }[] = [];
+  for (const d of orden) {
+    const h = horario(d);
+    if (!h) continue;
+    const ultimo = grupos[grupos.length - 1];
+    if (ultimo && ultimo.h === h && ultimo.hasta === d - 1) ultimo.hasta = d;
+    else grupos.push({ desde: d, hasta: d, h });
+  }
+  return grupos
+    .map((g) => {
+      const dias =
+        g.desde === g.hasta
+          ? DIAS[g.desde]
+          : `${DIAS[g.desde]} ${g.hasta === g.desde + 1 ? "y" : "a"} ${DIAS[g.hasta]}`;
+      return `${dias} de ${g.h}`;
+    })
+    .join("; ");
+}

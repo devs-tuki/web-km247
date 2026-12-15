@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { contenido } from "@/lib/contenido";
-import { telVisible, waLink, DIAS } from "@/lib/formato";
+import { telVisible, waLink, resumenHorarios } from "@/lib/formato";
 import { Logo } from "./Logo";
 import { Pendiente } from "./Pendiente";
 import { propiasVisibles } from "@/lib/propias";
@@ -36,7 +36,7 @@ export async function Pie() {
               {lugar.horarios.map((t) => (
                 <li key={t.nombre}>
                   <strong>{t.nombre}:</strong>{" "}
-                  {t.dias.map((d) => `${DIAS[d.dia]} ${d.abre} a ${d.cierra}`).join(", ")}
+                  {resumenHorarios(t.dias)}
                 </li>
               ))}
             </ul>

@@ -19,7 +19,7 @@ export default async function PaginaNovedades() {
   return (
     <>
       <JsonLd datos={schemaMigas(c, "novedades")} />
-      <HeroInterior miga={p.menu} antetitulo="Qué pasa en el km 24,7" titulo={p.h1} />
+      <HeroInterior miga={p.menu} antetitulo="Qué pasa en el km 24,7" titulo={p.h1} foto={p.foto} />
       <section className="seccion">
         <div className="contenedor">
           {lista.length ? <ListaNotas lista={lista} /> : <p>Pronto vamos a publicar novedades.</p>}

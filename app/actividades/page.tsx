@@ -26,7 +26,7 @@ export default async function PaginaActividades() {
       <HeroInterior
         miga={p.menu}
         antetitulo={`${actividadesComun.prestador} · Temporada 2026-27`}
-        titulo={p.h1}
+        titulo={p.h1} foto={p.foto}
         bajada="Salidas con guía desde el parador: en bicicleta eléctrica por el Circuito Chico, en semirrígido por el Lago Moreno, o las dos cosas en un día completo."
       >
         <ul className="hero__datos" style={{ marginTop: "1.25rem" }}>
