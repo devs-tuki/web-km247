@@ -1,7 +1,7 @@
 // Revisa las reglas del contenido antes de publicar. En la etapa 2 estas mismas
 // reglas las aplica el backoffice al guardar.
 import { readFileSync } from "node:fs";
-import { MAXIMO_PESTANAS_PROPIAS, SLUGS_RESERVADOS, notas, paginas, paginasPropias } from "../content/sitio";
+import { MAXIMO_PESTANAS_PROPIAS, SLUGS_RESERVADOS, carta, notas, paginas, paginasPropias } from "../content/sitio";
 
 let errores = 0;
 const error = (m: string) => {
@@ -48,6 +48,11 @@ for (const n of notas) {
   if (!/^\d{4}-\d{2}(-\d{2})?$/.test(n.fecha)) error(`${quien}: fecha inválida`);
   for (const b of n.bloques) if (b.foto && !b.foto.alt.trim()) error(`${quien}: foto sin texto alternativo`);
 }
+
+// La carta siempre muestra el signo $ (Carlos, 14-dic): un precio sin monto con $ no es un precio.
+for (const s of carta)
+  for (const i of s.items)
+    if (i.precio && !/\$\d/.test(i.precio)) error(`carta, "${i.nombre}": el precio va con $ (por ejemplo $12.000)`);
 
 const texto = readFileSync(new URL("../content/sitio.ts", import.meta.url), "utf8");
 if (texto.includes("—")) error("hay rayas (—) en el contenido: usar coma");
