@@ -35,7 +35,7 @@ export function HeroInterior({
         {bajada && <p className="bajada">{bajada}</p>}
         {children}
       </div>
-      <Paisaje />
+      {!foto && <Paisaje />}
     </section>
   );
 }

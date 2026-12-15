@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces";
+// PROVISORIO: Public Sans hace de fuente de la marca hasta tener las originales con permiso de uso web.
 import "@fontsource-variable/public-sans";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -8,6 +8,7 @@ import { Pie } from "@/components/Pie";
 import { AvisoPrueba } from "@/components/AvisoPrueba";
 import { Seguimiento } from "@/components/Seguimiento";
 import { CerrarMenus } from "@/components/CerrarMenus";
+import { BarraScroll } from "@/components/BarraScroll";
 import { Malta } from "@/components/Malta";
 import { SITIO_URL } from "@/lib/config";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#12352a",
+  themeColor: "#163d34",
   width: "device-width",
   initialScale: 1,
 };
@@ -31,6 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Pie />
         <Seguimiento />
         <CerrarMenus />
+        <BarraScroll />
         <Malta />
         <Analytics />
       </body>

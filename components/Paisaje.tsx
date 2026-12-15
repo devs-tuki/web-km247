@@ -1,18 +1,23 @@
-/** Silueta de cerros y lago del Circuito Chico (decorativa). */
+/** Línea de cerros (decorativa): se ve arriba de una página mientras no tenga foto. */
 export function Paisaje() {
   return (
-    <svg className="hero__paisaje" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <svg className="hero__paisaje" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path
-        d="M0 170 L120 120 L190 150 L300 70 L380 130 L470 95 L560 150 L660 60 L760 140 L850 105 L960 160 L1060 80 L1150 135 L1250 100 L1350 150 L1440 120 L1440 260 L0 260 Z"
-        fill="#24503f"
+        d="M0 150 L120 100 L190 130 L300 50 L380 110 L470 75 L560 130 L660 40 L760 120 L850 85 L960 140 L1060 60 L1150 115 L1250 80 L1350 130 L1440 100"
+        fill="none"
+        stroke="#fff"
+        strokeOpacity=".12"
+        strokeWidth="2"
+        vectorEffect="non-scaling-stroke"
       />
-      <path d="M300 70 L330 92 L312 96 L300 86 L288 98 L272 92 Z M660 60 L692 86 L672 90 L660 78 L646 92 L628 86 Z M1060 80 L1088 102 L1070 104 L1060 95 L1048 106 L1034 100 Z" fill="#f4eee2" opacity=".85" />
       <path
-        d="M0 200 L90 175 L170 195 L260 160 L360 190 L450 170 L560 198 L650 165 L760 195 L860 175 L960 200 L1080 168 L1180 196 L1290 172 L1440 194 L1440 260 L0 260 Z"
-        fill="#2a6149"
+        d="M0 180 L90 155 L170 175 L260 140 L360 170 L450 150 L560 178 L650 145 L760 175 L860 155 L960 180 L1080 148 L1180 176 L1290 152 L1440 174"
+        fill="none"
+        stroke="#fff"
+        strokeOpacity=".07"
+        strokeWidth="2"
+        vectorEffect="non-scaling-stroke"
       />
-      <rect x="0" y="214" width="1440" height="46" fill="#fbf8f1" />
-      <path d="M0 214 Q180 206 360 214 T720 214 T1080 214 T1440 214 L1440 222 L0 222 Z" fill="#c9d5bd" opacity=".6" />
     </svg>
   );
 }

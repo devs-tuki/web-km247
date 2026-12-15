@@ -11,9 +11,29 @@ import { Reservar } from "@/components/Reservar";
 import { Acciones } from "@/components/Acciones";
 import { Foto } from "@/components/Foto";
 import { FotoHero } from "@/components/Hero";
+import type { Foto as DatosFoto } from "@/content/tipos";
 
 export async function generateMetadata() {
   return metadatos("inicio");
+}
+
+/** Clase de una tarjeta-foto: con foto lleva el velo; sin foto queda el verde con textura. */
+const claseTarjeta = (foto?: DatosFoto | null) => `tarjeta-foto${foto ? " tarjeta-foto--con-foto" : ""}`;
+
+/** Reparte las tarjetas en filas de 3 o 4 (hasta 4 van en una sola), como el sitio actual: 7 quedan en 3 + 4. */
+function filas<T>(lista: T[]): T[][] {
+  const n = lista.length;
+  const cuantas = Math.max(1, Math.ceil(n / 4));
+  const base = Math.floor(n / cuantas);
+  const largas = n % cuantas;
+  const out: T[][] = [];
+  let i = 0;
+  for (let f = 0; f < cuantas; f++) {
+    const largo = base + (f >= cuantas - largas ? 1 : 0);
+    out.push(lista.slice(i, i + largo));
+    i += largo;
+  }
+  return out;
 }
 
 export default async function Inicio() {
@@ -22,6 +42,10 @@ export default async function Inicio() {
   const p = paginas.inicio;
   const avisosVigentes = avisos.filter((a) => vigente(a));
   const destacadas = experiencias.filter((e) => vigente(e) && e.destacada);
+  const tarjetas = [
+    ...inicio.espacios.map((e) => ({ tipo: "espacio" as const, e })),
+    ...inicio.destacados.map((d) => ({ tipo: "destacado" as const, d })),
+  ];
   const mapa = `https://www.google.com/maps/dir/?api=1&destination=${lugar.geo.lat},${lugar.geo.lng}`;
 
   return (
@@ -56,93 +80,87 @@ export default async function Inicio() {
             </a>
           </div>
         </div>
-        <div className="hero__km" aria-hidden="true">
-          <small>Circuito Chico</small>
-          24,7
-        </div>
-        <Paisaje />
+        {!p.foto && <Paisaje />}
       </section>
 
-      <section className="seccion">
+      <section className="seccion seccion--frase">
         <div className="contenedor">
           <p className="frase-lugar">{lugar.frase}</p>
         </div>
       </section>
 
-      <section className="seccion seccion--crema" aria-labelledby="t-espacios">
-        <div className="contenedor">
-          <p className="antetitulo">Comer y tomar</p>
-          <h2 id="t-espacios">Con reserva o sin reserva</h2>
-          <div className="grilla grilla--2">
-            {inicio.espacios.map((e) => (
-              <article key={e.id} id={e.id} className="tarjeta">
-                <Foto foto={e.foto} />
-                <h3>{e.titulo}</h3>
-                <p>{e.texto}</p>
-                {e.revisar && <Revisar>{e.revisar}</Revisar>}
-                {(e.enlace || e.secundario) && (
-                  <div className="acciones" style={{ marginTop: "auto" }}>
-                    {e.enlace && (
-                      <a className="boton boton--bosque" href={e.enlace.href} target="_blank" rel="noopener" data-evento="reservar" data-tipo="mesa">
-                        {e.enlace.texto}
-                      </a>
-                    )}
-                    {e.secundario && (
-                      <Link className="boton boton--borde" href={e.secundario.href}>
-                        {e.secundario.texto}
-                      </Link>
-                    )}
-                  </div>
-                )}
-              </article>
-            ))}
+      {/* Las tarjetas-foto del sitio actual: a todo el ancho, en filas de 3 o 4 */}
+      <section className="mosaico" aria-labelledby="t-experiencias">
+        <h2 id="t-experiencias" className="titulo-seccion">
+          Nuestras experiencias
+        </h2>
+        {filas(tarjetas).map((fila, n) => (
+          <div
+            key={n}
+            className={`mosaico__fila${n === 0 ? " mosaico__fila--alta" : ""}`}
+            style={{ "--columnas": fila.length } as React.CSSProperties}
+          >
+            {fila.map((t) =>
+              t.tipo === "espacio" ? (
+                <article key={t.e.id} id={t.e.id} className={claseTarjeta(t.e.foto)}>
+                  <Foto foto={t.e.foto} clase="tarjeta-foto__foto" />
+                  <h3>{t.e.titulo}</h3>
+                  <p>{t.e.texto}</p>
+                  {t.e.revisar && <Revisar>{t.e.revisar}</Revisar>}
+                  {(t.e.enlace || t.e.secundario) && (
+                    <div className="acciones">
+                      {t.e.enlace && (
+                        <a className="boton boton--borde" href={t.e.enlace.href} target="_blank" rel="noopener" data-evento="reservar" data-tipo="mesa">
+                          {t.e.enlace.texto}
+                        </a>
+                      )}
+                      {t.e.secundario && (
+                        <Link className="boton boton--borde" href={t.e.secundario.href}>
+                          {t.e.secundario.texto}
+                        </Link>
+                      )}
+                    </div>
+                  )}
+                </article>
+              ) : (
+                <Link key={t.d.href} href={t.d.href} className={claseTarjeta(t.d.foto)}>
+                  <Foto foto={t.d.foto} clase="tarjeta-foto__foto" />
+                  <h3>{t.d.titulo}</h3>
+                  <p>{t.d.texto}</p>
+                  <span className="boton boton--borde">Ver más</span>
+                </Link>
+              ),
+            )}
           </div>
-        </div>
-      </section>
-
-      <section className="seccion" aria-labelledby="t-experiencias">
-        <div className="contenedor">
-          <p className="antetitulo">Experiencias</p>
-          <h2 id="t-experiencias">Todo en el mismo lugar</h2>
-          <div className="grilla grilla--4">
-            {inicio.destacados.map((d) => (
-              <Link key={d.href} href={d.href} className="tarjeta tarjeta--enlace">
-                {d.foto ? <Foto foto={d.foto} /> : <p className="icono-km">km 24,7</p>}
-                <h3>{d.titulo}</h3>
-                <p>{d.texto}</p>
-                <span className="tarjeta__mas">Ver más →</span>
-              </Link>
-            ))}
-          </div>
-        </div>
+        ))}
       </section>
 
       {destacadas.length > 0 && (
-        <section className="seccion seccion--bosque" aria-labelledby="t-aventura">
-          <div className="contenedor">
-            <p className="antetitulo">24.7 Aventura · De diciembre a abril</p>
-            <h2 id="t-aventura">Pedaleá o navegá y volvé por una pinta</h2>
-            <div className="grilla grilla--2">
-              {destacadas.map((e) => (
-                <article key={e.id} className="tarjeta" style={{ color: "var(--tinta)" }}>
-                  <Foto foto={e.foto} />
+        <section className="seccion mosaico" aria-labelledby="t-aventura">
+          <h2 id="t-aventura" className="titulo-seccion">
+            Pedaleá o navegá y volvé por una pinta
+          </h2>
+          <p className="titulo-seccion__bajada">24.7 Aventura · De diciembre a abril</p>
+          {filas(destacadas).map((fila, n) => (
+            <div key={n} className="mosaico__fila" style={{ "--columnas": fila.length } as React.CSSProperties}>
+              {fila.map((e) => (
+                <article key={e.id} className={claseTarjeta(e.foto)}>
+                  <Foto foto={e.foto} clase="tarjeta-foto__foto" />
                   <h3>{e.nombre}</h3>
                   <p>{e.resumen}</p>
                   <p className="precio">
                     {pesos(e.precioAdulto)} <small>por persona · {e.duracion}</small>
                   </p>
-                  <div className="acciones">
-                    <Link className="boton boton--bosque" href={`/actividades/#${e.id}`}>
-                      Ver horarios y detalles
-                    </Link>
-                  </div>
+                  <Link className="boton boton--borde" href={`/actividades/#${e.id}`}>
+                    Ver horarios y detalles
+                  </Link>
                 </article>
               ))}
             </div>
-            <p style={{ marginTop: "1.5rem" }}>
-              <Link href="/actividades/">Ver todas las actividades →</Link>
-            </p>
-          </div>
+          ))}
+          <p className="mosaico__pie">
+            <Link href="/actividades/">Ver todas las actividades →</Link>
+          </p>
         </section>
       )}
 
