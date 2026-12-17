@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { contenido } from "@/lib/contenido";
+import { VERSION_PRUEBA } from "@/lib/config";
 import { Foto } from "@/components/Foto";
 import { metadatos } from "@/lib/seo";
 import { schemaActividades, schemaMigas } from "@/lib/schema";
@@ -99,16 +101,23 @@ export default async function PaginaActividades() {
                         <li key={h}>{h}</li>
                       ))}
                     </ul>
-                    <a
-                      className="boton boton--ambar"
-                      href={e.linkCompra ?? waLink(lugar.whatsapp.numero, `${mensajesWhatsapp.actividades} Me interesa ${e.nombre}.`)}
-                      target="_blank"
-                      rel="noopener"
-                      data-evento="reservar"
-                      data-tipo="actividad"
-                    >
-                      {e.linkCompra ? "Comprar" : "Consultar y reservar"}
-                    </a>
+                    {e.linkCompra || !VERSION_PRUEBA ? (
+                      <a
+                        className="boton boton--ambar"
+                        href={e.linkCompra ?? waLink(lugar.whatsapp.numero, `${mensajesWhatsapp.actividades} Me interesa ${e.nombre}.`)}
+                        target="_blank"
+                        rel="noopener"
+                        data-evento="reservar"
+                        data-tipo="actividad"
+                      >
+                        {e.linkCompra ? "Comprar" : "Consultar y reservar"}
+                      </a>
+                    ) : (
+                      // DEMOSTRACIÓN: en la versión de prueba el botón abre el formulario de compra de muestra.
+                      <Link className="boton boton--ambar" href={`/actividades/${e.id}/reservar/`} data-evento="reservar" data-tipo="actividad">
+                        Reservar
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>

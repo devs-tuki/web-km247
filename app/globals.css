@@ -1388,3 +1388,203 @@ a.tarjeta-foto:hover > .boton {
 .tarjeta--enlace .foto-tarjeta {
   margin-bottom: 0.75rem;
 }
+
+/* Formulario de compra de una actividad (DEMOSTRACIÓN, solo en la versión de prueba) */
+.compra h1 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+.compra__grilla {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .compra__grilla {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+  }
+  .compra__resumen {
+    position: sticky;
+    top: calc(var(--alto-barra) + 1.5rem);
+  }
+}
+.compra__pasos {
+  display: grid;
+  gap: 1.25rem;
+}
+.compra fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--linea);
+  background: var(--panel);
+}
+.compra legend {
+  padding: 0 0.5rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.compra label,
+.compra__etiqueta {
+  display: block;
+  font-weight: 700;
+  margin: 1rem 0 0.35rem;
+}
+.compra label small {
+  font-weight: 400;
+  color: var(--texto-2);
+  margin-left: 0.35rem;
+}
+.compra input[type="text"],
+.compra input[type="email"],
+.compra input[type="tel"],
+.compra input[type="date"],
+.compra textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 0;
+  background: rgba(4, 22, 18, 0.45);
+  color: var(--blanco);
+  font: inherit;
+  color-scheme: dark;
+}
+.compra input:focus-visible,
+.compra textarea:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 0;
+}
+.compra__ayuda {
+  font-size: 0.88rem;
+  color: var(--texto-2);
+  margin: 0.4rem 0 0;
+}
+.compra__dos {
+  display: grid;
+  gap: 0 1rem;
+}
+@media (min-width: 560px) {
+  .compra__dos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.compra__salidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip-radio {
+  margin: 0 !important;
+  cursor: pointer;
+}
+.chip-radio input {
+  position: absolute;
+  opacity: 0;
+}
+.chip-radio span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.chip-radio input:checked + span {
+  background: var(--blanco);
+  border-color: var(--blanco);
+  color: var(--verde-marca);
+}
+.chip-radio input:focus-visible + span {
+  outline: 3px solid var(--dorado);
+  outline-offset: 2px;
+}
+.compra__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--linea);
+}
+.compra__fila label {
+  margin: 0;
+}
+.compra__fila label small {
+  display: block;
+  margin: 0;
+}
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.cantidad button {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--blanco);
+  font: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.cantidad button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cantidad button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.cantidad output {
+  min-width: 2.5rem;
+  text-align: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.compra__resumen {
+  padding: 1.5rem;
+  border: 1px solid var(--dorado);
+  background: var(--sombra-panel);
+}
+.compra__resumen img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+.compra__resumen h2 {
+  font-size: 1.2rem;
+}
+.compra__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1.25rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linea);
+  font-weight: 700;
+}
+.compra__total strong {
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+.compra__resumen .boton {
+  width: 100%;
+}
+.compra__lista {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--dorado);
+  background: var(--sombra-panel);
+  max-width: 44rem;
+}
+.compra__lista h3 {
+  margin-top: 1.5rem;
+}
