@@ -1660,3 +1660,41 @@ a.tarjeta-foto:hover > .boton {
     font-size: 1.45rem;
   }
 }
+
+/* Ningún texto largo (un mail, un link, un nombre de plato) puede ensanchar la página */
+body {
+  overflow-wrap: break-word;
+}
+a {
+  overflow-wrap: anywhere;
+}
+.carta-items {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .carta-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.carta-item__fila {
+  flex-wrap: wrap;
+}
+.carta-item__nombre {
+  min-width: 0;
+}
+
+/* Celulares muy angostos (menos de 360 px): los botones de la barra pueden ir en dos renglones */
+@media (max-width: 359px) {
+  .barra-movil .boton,
+  .barra-movil .reservar > summary {
+    white-space: normal;
+    line-height: 1.15;
+    font-size: 0.7rem;
+  }
+  .hero h1 {
+    font-size: 1.3rem;
+  }
+  .hero .bajada {
+    font-size: 0.94rem;
+  }
+}
