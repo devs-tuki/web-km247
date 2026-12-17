@@ -1588,3 +1588,75 @@ a.tarjeta-foto:hover > .boton {
 .compra__lista h3 {
   margin-top: 1.5rem;
 }
+
+/* Celular: la barra de acciones le deja su lugar al chat de Malta (que flota abajo a la derecha)
+   y los tres botones quedan del mismo alto, en una sola línea. */
+.barra-movil {
+  align-items: stretch;
+  grid-template-columns: 1.1fr 1fr 1.25fr;
+  gap: 0.4rem;
+}
+.barra-movil--con-chat {
+  padding-right: 5.5rem;
+}
+.barra-movil .boton,
+.barra-movil .reservar > summary {
+  height: 100%;
+  min-height: 48px;
+  padding-inline: 0.25rem;
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.barra-movil .reservar {
+  display: block;
+}
+
+/* Celular: la portada entra en la primera pantalla, con los botones a la vista */
+@media (max-width: 719px) {
+  .aviso-prueba {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    padding: 0.35rem 0.75rem;
+  }
+  .hero {
+    min-height: 0;
+    margin-inline: 0.5rem;
+  }
+  .hero__interior {
+    padding-block: 1.5rem 1.75rem;
+  }
+  .hero h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .hero .bajada {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+  .hero__datos {
+    font-size: 0.82rem;
+    gap: 0.15rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .hero .antetitulo {
+    font-size: 0.68rem;
+    margin-bottom: 0.5rem;
+  }
+  .hero .acciones {
+    margin-top: 1.1rem;
+    gap: 0.5rem;
+  }
+  .hero .acciones .boton {
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
+  }
+  .hero--interior .hero__interior {
+    padding-block: 1.25rem 1.5rem;
+  }
+  .hero--interior h1 {
+    font-size: 1.45rem;
+  }
+}
