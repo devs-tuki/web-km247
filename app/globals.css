@@ -286,7 +286,6 @@ iframe {
   z-index: 40;
   background: rgba(22, 61, 52, 0.96);
   color: var(--blanco);
-  --logo-acento: var(--blanco);
   transition: background 0.3s, color 0.3s, box-shadow 0.3s;
 }
 html[data-barra="arriba"] .encabezado {
@@ -295,7 +294,6 @@ html[data-barra="arriba"] .encabezado {
 html[data-barra="abajo"] .encabezado {
   background: var(--blanco);
   color: var(--verde-marca);
-  --logo-acento: var(--dorado);
   box-shadow: 0 0 3px #b5b5b5;
 }
 .encabezado__barra {
@@ -315,12 +313,25 @@ html[data-barra="abajo"] .encabezado {
 }
 .logo {
   display: block;
+  position: relative;
   height: calc(var(--alto-barra) - 1.5rem);
-  width: auto;
+  aspect-ratio: 320 / 124;
 }
-.logo__cerveza {
-  fill: var(--logo-acento, currentColor);
-  transition: fill 0.3s;
+.logo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.3s;
+}
+.logo__img--verde {
+  opacity: 0;
+}
+html[data-barra="abajo"] .encabezado .logo__img--verde {
+  opacity: 1;
+}
+html[data-barra="abajo"] .encabezado .logo__img--blanco {
+  opacity: 0;
 }
 .nav-escritorio {
   display: none;
