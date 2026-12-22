@@ -984,7 +984,7 @@ export const MAXIMO_PESTANAS_PROPIAS = 2;
 /** Direcciones que usa el sitio: una página propia no puede usarlas. */
 export const SLUGS_RESERVADOS = [
   "carta", "tour-cervecero", "actividades", "eventos", "jardin-botanico", "pasaporte",
-  "como-llegar", "preguntas-frecuentes", "recorrido-virtual", "trabajo", "novedades", "tienda", "merchandising", "fotos",
+  "como-llegar", "preguntas-frecuentes", "recorrido-virtual", "trabajo", "novedades", "tienda", "merchandising", "fotos", "qr",
   "api", "admin", "backoffice", "reservar", "sitemap.xml", "robots.txt",
 ];
 

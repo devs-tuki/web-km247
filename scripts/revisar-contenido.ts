@@ -2,6 +2,7 @@
 // reglas las aplica el backoffice al guardar.
 import { readFileSync } from "node:fs";
 import { MAXIMO_PESTANAS_PROPIAS, SLUGS_RESERVADOS, carta, notas, paginas, paginasPropias, tienda } from "../content/sitio";
+import { puntosQr } from "../content/qr";
 
 let errores = 0;
 const error = (m: string) => {
@@ -20,6 +21,17 @@ for (const [clave, p] of Object.entries(paginas)) {
   if (t.length > 62) error(`${clave}: título de ${t.length} caracteres`);
   if (titulos.has(t)) error(`${clave}: título repetido`);
   titulos.add(t);
+}
+
+const puntos = new Set<string>();
+for (const p of puntosQr) {
+  const quien = `cartel QR "${p.punto}"`;
+  if (!SLUG.test(p.punto)) error(`${quien}: la dirección solo lleva minúsculas, números y guiones`);
+  if (puntos.has(p.punto)) error(`${quien}: dirección repetida`);
+  puntos.add(p.punto);
+  if (p.preguntas.length < 1 || p.preguntas.length > 4) error(`${quien}: van de 1 a 4 preguntas`);
+  if (new Set(p.preguntas).size !== p.preguntas.length) error(`${quien}: pregunta repetida`);
+  for (const q of p.preguntas) if (q.length > 60) error(`${quien}: pregunta de más de 60 caracteres`);
 }
 
 const slugs = new Set<string>();

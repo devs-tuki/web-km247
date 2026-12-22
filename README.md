@@ -26,6 +26,16 @@ Desde la etapa 2 los datos viven en el protocolo y se editan desde la pestaña S
 - `ejemplo-promocion` es una página de muestra: solo existe en la versión de prueba.
 - `npm run check` controla largos, direcciones, fotos con texto alternativo y el máximo de pestañas.
 
+## Carteles con QR
+
+Cada punto del parador tiene su página en `/qr/<punto>/` (`entrada`, `muelle`, `mesas`, `bicis`), con una frase y preguntas que abren a Malta ya enviadas. Se editan en `content/qr.ts`.
+
+- El QR solo lleva la dirección: los textos se cambian sin reimprimir. El `punto` no se cambia una vez impreso.
+- `components/PreguntasMalta.tsx` escribe en la caja del widget de Tuki y la envía, porque el widget todavía no tiene una función propia para eso. Si cambia el armado interno del widget (`.log .msg`, `.form textarea`), hay que revisarlo.
+- Si el chat no carga, la pregunta va por WhatsApp.
+- Las visitas se ven por página en Vercel Analytics, y cada toque como el evento `qr_pregunta`.
+- Etapa siguiente, en el protocolo: que 24/7 las edite en el backoffice, que Malta sepa en qué punto está la persona y que se midan las reservas por cartel.
+
 ## Variables de entorno (Vercel)
 
 | Variable | Valor | Para qué |
