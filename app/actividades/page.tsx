@@ -1,24 +1,21 @@
-import Link from "next/link";
 import { contenido } from "@/lib/contenido";
-import { VERSION_PRUEBA } from "@/lib/config";
 import { Foto } from "@/components/Foto";
 import { metadatos } from "@/lib/seo";
 import { schemaActividades, schemaMigas } from "@/lib/schema";
-import { pesos, vigente, waLink } from "@/lib/formato";
+import { pesos, vigente } from "@/lib/formato";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterior } from "@/components/Hero";
-import { Revisar } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 
 export async function generateMetadata() {
   return metadatos("actividades");
 }
 
-const CATEGORIAS = { bici: "E-bike", navegacion: "Navegación", combinada: "Día completo" } as const;
+const CATEGORIAS = { bici: "E-bike", navegacion: "Navegación", escalada: "Escalada", combinada: "Combinada" } as const;
 
 export default async function PaginaActividades() {
   const c = await contenido();
-  const { actividadesComun, experiencias, lugar, mensajesWhatsapp, paginas } = c;
+  const { actividadesComun, experiencias, paginas } = c;
   const p = paginas.actividades;
   const lista = experiencias.filter((e) => vigente(e));
   return (
@@ -27,23 +24,18 @@ export default async function PaginaActividades() {
       <JsonLd datos={schemaMigas(c, "actividades")} />
       <HeroInterior
         miga={p.menu}
-        antetitulo={`${actividadesComun.prestador} · Temporada 2026-27`}
+        antetitulo={`${actividadesComun.prestador}`}
         titulo={p.h1} foto={p.foto}
-        bajada="Salidas con guía desde el parador: en bicicleta eléctrica por el Circuito Chico, en semirrígido por el Lago Moreno, o las dos cosas en un día completo."
+        bajada="Salidas con guía desde el parador: en bicicleta eléctrica por el Circuito Chico, navegando el Lago Moreno, en la palestra, o combinando todo en un día."
       >
         <ul className="hero__datos" style={{ marginTop: "1.25rem" }}>
-          <li>Todos los días, del 15 de diciembre al 30 de abril</li>
-          <li>Guía en español e inglés</li>
-          <li>Cancelación gratis hasta 72 h antes</li>
+          <li>{actividadesComun.temporada}</li>
+          <li>Acceso al predio incluido con compra anticipada</li>
         </ul>
       </HeroInterior>
 
       <section className="seccion">
         <div className="contenedor">
-          <Revisar>
-            datos del catálogo de 24.7 Aventura cargado en Taakit. Confirmar actividades, precios y horarios, y los links de
-            compra de Kicket. Mientras no estén, el botón abre WhatsApp.
-          </Revisar>
           <div className="grilla" style={{ gap: "1.75rem" }}>
             {lista.map((e) => (
               <article key={e.id} id={e.id} className="experiencia">
@@ -93,30 +85,26 @@ export default async function PaginaActividades() {
                       <dt>Días</dt>
                       <dd>{e.dias}</dd>
                       <dt>Lugares</dt>
-                      <dd>Hasta {e.cupo} por salida</dd>
+                      <dd>Hasta {e.cupo} {e.categoria === "escalada" ? "a la vez" : "por salida"}</dd>
                     </dl>
-                    <p style={{ margin: "1rem 0 0", fontWeight: 700 }}>Salidas</p>
-                    <ul className="horarios-chips">
-                      {e.horarios.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
-                    {e.linkCompra || !VERSION_PRUEBA ? (
-                      <a
-                        className="boton boton--ambar"
-                        href={e.linkCompra ?? waLink(lugar.whatsapp.numero, `${mensajesWhatsapp.actividades} Me interesa ${e.nombre}.`)}
-                        target="_blank"
-                        rel="noopener"
-                        data-evento="reservar"
-                        data-tipo="actividad"
-                      >
-                        {e.linkCompra ? "Comprar" : "Consultar y reservar"}
+                    {e.horarios.length > 0 && (
+                      <>
+                        <p style={{ margin: "1rem 0 0", fontWeight: 700 }}>Salidas</p>
+                        <ul className="horarios-chips">
+                          {e.horarios.map((h) => (
+                            <li key={h}>{h}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {e.linkCompra ? (
+                      <a className="boton boton--ambar" style={{ marginTop: "1rem" }} href={e.linkCompra} target="_blank" rel="noopener" data-evento="reservar" data-tipo="actividad">
+                        Ver fechas y reservar
                       </a>
                     ) : (
-                      // DEMOSTRACIÓN: en la versión de prueba el botón abre el formulario de compra de muestra.
-                      <Link className="boton boton--ambar" href={`/actividades/${e.id}/reservar/`} data-evento="reservar" data-tipo="actividad">
-                        Reservar
-                      </Link>
+                      <p>
+                        <strong>Se coordina en el predio,</strong> en Informes o en la zona Aventura.
+                      </p>
                     )}
                   </div>
                 </div>
@@ -134,8 +122,12 @@ export default async function PaginaActividades() {
             <dd>{actividadesComun.encuentro}</dd>
             <dt>Cancelación</dt>
             <dd>{actividadesComun.cancelacion}</dd>
-            <dt>Idiomas</dt>
-            <dd>{actividadesComun.idiomas}</dd>
+            {actividadesComun.idiomas && (
+              <>
+                <dt>Idiomas</dt>
+                <dd>{actividadesComun.idiomas}</dd>
+              </>
+            )}
             <dt>No incluye</dt>
             <dd>{actividadesComun.noIncluye}</dd>
           </dl>

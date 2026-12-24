@@ -15,6 +15,9 @@ export function pestanasPropias(c: Contenido) {
     .slice(0, MAXIMO_PESTANAS_PROPIAS);
 }
 
+/** Sin productos publicados, la tienda no aparece en el menú, el pie ni el buscador. */
+export const tiendaVisible = (c: Contenido) => c.tienda.productos.some((x) => vigente(x));
+
 export function notasVisibles(c: Contenido) {
   return c.notas.filter((n) => vigente(n)).sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 }

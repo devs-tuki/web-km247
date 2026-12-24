@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { Reservar } from "./Reservar";
-import { pestanasPropias } from "@/lib/propias";
+import { pestanasPropias, tiendaVisible } from "@/lib/propias";
 import { contenido } from "@/lib/contenido";
 
-const experiencias = [
+const todas = [
   { texto: "Salón principal", href: "/#salon" },
   { texto: "Tour cervecero", href: "/tour-cervecero/" },
-  { texto: "Actividades", href: "/actividades/" },
+  { texto: "24.7 Aventura", href: "/actividades/" },
   { texto: "Eventos", href: "/eventos/" },
   { texto: "Jardín Botánico", href: "/jardin-botanico/" },
   { texto: "Tienda", href: "/tienda/" },
@@ -19,7 +19,9 @@ const principales = [
 ];
 
 export async function Encabezado() {
-  const propias = pestanasPropias(await contenido()).map((p) => ({ texto: p.menu, href: `/${p.slug}/` }));
+  const c = await contenido();
+  const experiencias = todas.filter((e) => e.href !== "/tienda/" || tiendaVisible(c));
+  const propias = pestanasPropias(c).map((p) => ({ texto: p.menu, href: `/${p.slug}/` }));
   const menu = [...principales, ...propias];
   return (
     <header className="encabezado">

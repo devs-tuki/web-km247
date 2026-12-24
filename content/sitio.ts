@@ -9,6 +9,9 @@
 //   recorrido virtual) y patagoniabariloche.bitrix24.site/landingQR/.
 // - "Carta verano 2026" y "Alérgenos - carta primavera" (PDFs de la landing del QR).
 // - Catálogo de experiencias de 24.7 Aventura, temporada 2026-27 (el cargado en Taakit).
+// - 24-dic-2026: planilla "Malta KM 24.7 - base de conocimiento para revisar", corregida por
+//   Heber y su equipo. Manda sobre todo lo anterior: horarios, dirección, actividades, visitas,
+//   carta de verano 2027, eventos, pasaporte. Lo que ellos no confirmaron queda en null o apagado.
 // - Doc "Web KM 24.7 · Qué mejorar en SEO, GEO y UX/UI" (25-nov-2026).
 //
 // `null` = falta el dato: en la versión de prueba se ve "a confirmar".
@@ -43,7 +46,7 @@ export const lugar: Lugar = {
   descripcionCorta:
     "Parador de Cervecería Patagonia en el Circuito Chico de Bariloche, con restaurante, tour cervecero, actividades y jardín botánico.",
   direccion: {
-    calle: "Av. Ezequiel Bustillo km 24,7, Circuito Chico",
+    calle: "Ruta Provincial 77, km 24,7, Circuito Chico",
     localidad: "San Carlos de Bariloche",
     region: "Río Negro",
     codigoPostal: "8409",
@@ -51,21 +54,21 @@ export const lugar: Lugar = {
   },
   // Coordenadas de OpenStreetMap (nodo 4280299221). A confirmar.
   geo: { lat: -41.0701793, lng: -71.5381289, confirmado: false },
-  telefono: "+54 294 445-0124", // PROVISORIO: de una nota vieja (La Nación), a confirmar
-  // La web usa este número y el QR de mesa otro (2944 368337): hay que elegir uno.
+  telefono: null, // Heber: no se publica un teléfono general, contesta Malta
+  // Es el WhatsApp de Eventos: el sitio lo muestra solo como contacto de eventos.
   whatsapp: { numero: "5492944687582", confirmado: false },
-  email: "info@patagoniabariloche.com", // PROVISORIO: inventado, a confirmar
+  email: null, // sin mail general; cada área tiene el suyo
+  // Horarios del Salón, confirmados por Heber. La cocina cierra antes: está en preguntas frecuentes.
   horarios: [
-    // PROVISORIO: horarios inventados hasta que Heber los confirme (14-dic).
-    { nombre: "Verano", desde: "12-15", hasta: "03-31", dias: [0, 1, 2, 3, 4, 5, 6].map((dia) => ({ dia, abre: "12:00", cierra: "23:30" })) },
-    {
-      nombre: "Resto del año",
-      desde: "04-01",
-      hasta: "12-14",
-      dias: [0, 1, 2, 3, 4, 5, 6].map((dia) => ({ dia, abre: "12:00", cierra: dia === 5 || dia === 6 ? "23:30" : "22:00" })),
-    },
+    { nombre: "Verano", desde: "12-01", hasta: "04-30", dias: [0, 1, 2, 3, 4, 5, 6].map((dia) => ({ dia, abre: "12:00", cierra: "24:00" })) },
+    { nombre: "Mayo y junio", desde: "05-01", hasta: "06-30", dias: [0, 1, 2, 3, 4, 5, 6].map((dia) => ({ dia, abre: "12:00", cierra: "22:00" })) },
+    { nombre: "Invierno", desde: "07-01", hasta: "09-30", dias: [0, 1, 2, 3, 4, 5, 6].map((dia) => ({ dia, abre: "12:00", cierra: "24:00" })) },
+    { nombre: "Octubre y noviembre", desde: "10-01", hasta: "11-30", dias: [0, 1, 2, 3, 4, 5, 6].map((dia) => ({ dia, abre: "12:00", cierra: "22:00" })) },
   ],
-  excepciones: [],
+  excepciones: [
+    { fecha: "2026-12-24", texto: "Cierre especial a las 19:00" },
+    { fecha: "2026-12-31", texto: "Cierre especial a las 19:00" },
+  ],
   redes: [
     { texto: "Instagram", href: "https://www.instagram.com/patagonia.bariloche" },
     { texto: "YouTube", href: "https://www.youtube.com/@cervezapatagonia1761" },
@@ -76,6 +79,7 @@ export const lugar: Lugar = {
 };
 
 export const avisos: Aviso[] = [
+  { texto: "El 24 y el 31 de diciembre cerramos a las 19:00.", publicado: true, desde: "2026-12-24", hasta: "2026-12-31" },
   // Ejemplo: { texto: "Hoy cerramos a las 18 por un evento privado.", publicado: true, desde: "2026-12-24", hasta: "2026-12-24" },
 ];
 
@@ -86,13 +90,13 @@ export const avisos: Aviso[] = [
 export const reservas = {
   mesa: { texto: "Mesa en el Salón", detalle: "Hasta 10 personas por mesa", href: "https://patagonia.wokiapp.com" },
   tour: {
-    texto: "Tour cervecero",
-    detalle: "Visita a la fábrica, maridaje o cata",
+    texto: "Fábrica",
+    detalle: "Visita a la fábrica con cata o maridaje",
     href: "https://www.wokiapp.com/reservas/patagonia/experiencias",
   },
   actividad: {
-    texto: "Actividad",
-    detalle: "E-bike, navegación o día completo",
+    texto: "24.7 Aventura",
+    detalle: "E-bike, navegación, palestra o día completo",
     href: "/actividades/",
   },
 };
@@ -123,7 +127,7 @@ export const paginas: Record<string, Pagina> = {
     menu: "Carta",
     titulo: "Carta y precios",
     descripcion:
-      "Carta de KM 24.7 Cervecería Patagonia en Bariloche, con precios y alérgenos: cervezas de la casa, entradas, principales, menú sin TACC, menú infantil y postres.",
+      "Carta de verano de KM 24.7 Cervecería Patagonia en Bariloche, con precios: cervezas de la casa, entradas, principales, sin gluten, menú infantil y postres.",
     h1: "Carta",
   },
   tour: {
@@ -137,9 +141,9 @@ export const paginas: Record<string, Pagina> = {
   actividades: {
     ruta: "/actividades/",
     menu: "Actividades",
-    titulo: "Actividades: e-bike y navegación",
+    titulo: "24.7 Aventura: e-bike y navegación",
     descripcion:
-      "Actividades de 24.7 Aventura en el Circuito Chico de Bariloche: e-bike con guía, navegación por el Lago Moreno y un día completo con almuerzo y cerveza.",
+      "Actividades de 24.7 Aventura en el Circuito Chico de Bariloche: e-bike con guía, navegación por el Lago Moreno, palestra de escalada y días combinados.",
     h1: "Actividades en el Circuito Chico",
   },
   eventos: {
@@ -171,7 +175,7 @@ export const paginas: Record<string, Pagina> = {
     menu: "Cómo llegar",
     titulo: "Cómo llegar",
     descripcion:
-      "Cómo llegar a KM 24.7 Cervecería Patagonia: Av. Ezequiel Bustillo km 24,7, Circuito Chico, a unos 25 km del centro de San Carlos de Bariloche. Mapa y dirección.",
+      "Cómo llegar a KM 24.7 Cervecería Patagonia: Ruta Provincial 77, km 24,7, Circuito Chico, San Carlos de Bariloche. Mapa, colectivos y estacionamiento.",
     h1: "Cómo llegar",
   },
   preguntas: {
@@ -179,7 +183,7 @@ export const paginas: Record<string, Pagina> = {
     menu: "Preguntas frecuentes",
     titulo: "Preguntas frecuentes",
     descripcion:
-      "Preguntas frecuentes sobre KM 24.7 Cervecería Patagonia en Bariloche: reservas, horarios, opciones sin TACC, chicos, actividades y cómo llegar al parador.",
+      "Preguntas frecuentes sobre KM 24.7 Cervecería Patagonia en Bariloche: reservas, horarios, opciones sin gluten, chicos, actividades y cómo llegar al parador.",
     h1: "Preguntas frecuentes",
   },
   recorrido: {
@@ -203,7 +207,7 @@ export const paginas: Record<string, Pagina> = {
     menu: "Trabajá con nosotros",
     titulo: "Trabajá con nosotros",
     descripcion:
-      "Trabajá en KM 24.7 Cervecería Patagonia, en el Circuito Chico de Bariloche. Buscamos personas para salón, cocina, cervecería y actividades. Escribinos.",
+      "Trabajá en KM 24.7 Cervecería Patagonia, en el Circuito Chico de Bariloche. Buscamos personas para salón, cocina, cervecería y actividades. Postulate acá.",
     h1: "Trabajá con nosotros",
   },
   tienda: {
@@ -228,29 +232,28 @@ export const inicio: Inicio = {
       id: "salon",
       titulo: "Salón principal",
       texto:
-        "Cocina regional con servicio a la mesa y las cervezas de la casa, tradicionales y especiales, tiradas en el momento. Mesas de hasta 10 personas, con reserva.",
+        "Cocina regional con servicio a la mesa y las cervezas de la casa, tradicionales y especiales. Conviene reservar: mesas de hasta 10 personas.",
       enlace: { texto: "Reservar mesa", href: "https://patagonia.wokiapp.com" },
       secundario: { texto: "Ver la carta", href: "/carta/" },
     },
     {
       id: "sin-reserva",
-      titulo: "Sectores sin reserva",
+      titulo: "Vení sin reserva",
       texto:
-        "El Jardín Cervecero, la Góndola y el Mercado Patagonia se usan sin reserva: pedís en los puntos de venta y te quedás en las áreas al aire libre.",
+        "En la Carpa y el Beer Garden retirás tu comida y la disfrutás en el predio, en un mirador o bajo un árbol. En el Mirador hay comida al paso, como panchos y hamburguesas.",
       enlace: null,
-      secundario: null,
-      revisar: "los nombres y horarios de cada sector.",
+      secundario: { texto: "Cómo llegar", href: "/como-llegar/" },
     },
   ],
   destacados: [
     {
       titulo: "Tour cervecero",
-      texto: "Recorré la fábrica del km 24,7 y conocé el proceso de elaboración, con cata o maridaje.",
+      texto: "Recorré el Centro de Innovación del km 24,7 y conocé cómo nacen las cervezas, con cata o maridaje.",
       href: "/tour-cervecero/",
     },
     {
-      titulo: "Actividades",
-      texto: "E-bike por el Circuito Chico y navegación por el Lago Moreno, con guía y salida desde el parador.",
+      titulo: "24.7 Aventura",
+      texto: "E-bike por el Circuito Chico, navegación por el Lago Moreno y palestra, con salida desde el parador.",
       href: "/actividades/",
     },
     {
@@ -260,16 +263,17 @@ export const inicio: Inicio = {
     },
     {
       titulo: "Eventos",
-      texto: "Cumpleaños, reuniones de empresa y celebraciones con propuestas a medida.",
+      texto: "Casamientos, reuniones de empresa y celebraciones con propuestas a medida.",
       href: "/eventos/",
     },
   ],
 };
 
 // ---------------------------------------------------------------------------
-// Carta (Carta verano 2026). Es de KM 24.7, precios incluidos: desde la etapa 2
+// Carta (Carta verano 2027). Es de KM 24.7, precios incluidos: desde la etapa 2
 // la carga el local en el backoffice (a mano o leyendo un PDF o una foto).
-// Alérgenos: lista oficial "Alérgenos - carta primavera" del local.
+// Alérgenos: la lista oficial que había era de la carta de primavera, con otras recetas. Hasta que
+// 24/7 mande la de esta carta no se publica ninguno (el filtro se esconde solo).
 // ---------------------------------------------------------------------------
 
 export const ALERGENOS = [
@@ -291,44 +295,39 @@ export const carta: SeccionCarta[] = [
   {
     id: "cervezas",
     nombre: "Cervezas de la casa",
-    intro: "Elaboradas en la cervecería del km 24,7, en Bariloche.",
+    intro: "Tradicionales y creaciones del Centro de Innovación del km 24,7. Media pinta $10.000.",
     publicado: true,
     items: [
       {
         nombre: "Variedades especiales",
         detalle:
-          "Ediciones limitadas que nacen de la exploración de nuestros cerveceros. Media pinta $10.000.",
+          "Ediciones limitadas elaboradas en el km 24,7. Van rotando: preguntá cuáles hay hoy.",
         precio: "Pinta $12.000",
-        alergenos: ["gluten"],
         publicado: true,
       },
       {
         nombre: "Lager del Sur",
         detalle:
           "Pilsen dorada, de espuma densa y amargor medio. Aroma fresco y floral por el lúpulo Gaucho, cultivado en la Patagonia.",
-        precio: "Pinta $9.000",
-        alergenos: ["gluten"],
+        precio: "Pinta $12.000",
         publicado: true,
       },
       {
         nombre: "Session IPA 24.7",
         detalle: "Muy tomable y refrescante, de amargor marcado por la combinación de lúpulos patagónicos.",
-        precio: "Pinta $9.500",
-        alergenos: ["gluten"],
+        precio: "Pinta $12.000",
         publicado: true,
       },
       {
         nombre: "Amber Lager",
         detalle: "Cuatro maltas le dan un sabor suave a caramelo y su color ámbar.",
-        precio: "Pinta $9.000",
-        alergenos: ["gluten"],
+        precio: "Pinta $12.000",
         publicado: true,
       },
       {
         nombre: "Vera IPA",
         detalle: "New England IPA: aroma intenso a lúpulo, bajo amargor, frutal y fácil de tomar.",
-        precio: "Pinta $10.500",
-        alergenos: ["gluten"],
+        precio: "Pinta $12.000",
         publicado: true,
       },
       {
@@ -336,20 +335,18 @@ export const carta: SeccionCarta[] = [
         detalle:
           "Inspirada en las Session IPA americanas, con lúpulos de Estados Unidos y Australia: frutal y cítrica. Media pinta $6.000.",
         precio: "Pinta $8.000",
-        alergenos: ["gluten"],
         publicado: true,
       },
       {
         nombre: "Degustación a la mesa",
         detalle: "Tres medias pintas de variedades especiales.",
         precio: "$27.500",
-        alergenos: ["gluten"],
         publicado: true,
       },
       {
-        nombre: "Cerveza sin TACC",
-        detalle: "Michelob.",
-        precio: "Lata $7.000",
+        nombre: "Michelob sin TACC",
+        detalle: "En lata, cuando haya.",
+        precio: "$10.000",
         sinTacc: true,
         publicado: true,
       },
@@ -360,13 +357,13 @@ export const carta: SeccionCarta[] = [
     nombre: "Entradas",
     publicado: true,
     items: [
-      { nombre: "Crocantes de pollo", detalle: "Bastones de pollo, salsa tártara, barbacoa y papas fritas.", precio: "$27.000", alergenos: ["huevo", "leche", "gluten", "sulfitos"], publicado: true },
-      { nombre: "Tabla Lago Moreno", detalle: "Queso Lincoln, queso Pimentino, lomo ahumado, salame bastón, trucha curada, escabeche de ciervo, aceitunas y frutos secos. Mediana para 2 personas.", precio: "$40.000", alergenos: ["pescado", "leche", "soja", "gluten", "maní", "frutos secos", "sulfitos"], publicado: true },
-      { nombre: "Tabla Lago Moreno grande", detalle: "La misma tabla, para 4 personas.", precio: "$75.000", alergenos: ["pescado", "leche", "soja", "gluten", "maní", "frutos secos", "sulfitos"], publicado: true },
-      { nombre: "Hummus de remolacha", detalle: "Vegetales baby, ricota, mix de semillas, oliva patagónico y pan de masa madre.", precio: "$24.000", alergenos: ["leche", "gluten"], publicado: true },
-      { nombre: "Papas Patagonia", detalle: "Alioli de ajos asados, panceta crocante y ciboulette.", precio: "$26.000", alergenos: ["leche", "huevo"], publicado: true },
-      { nombre: "Trío de mandioca", detalle: "Mandioca, remolacha, espinaca, jamón y queso muzzarella.", precio: "$20.000", alergenos: ["leche", "huevo"], publicado: true },
-      { nombre: "Empanadas", detalle: "Vacío braseado, cordero asado u hongos y queso. Precio por unidad.", precio: "$7.000", alergenos: ["leche", "gluten"], publicado: true },
+      { nombre: "Crocantes de pollo", detalle: "Bastones de pollo, salsa tártara, barbacoa y papas fritas.", precio: "$27.000", publicado: true },
+      { nombre: "Tabla Lago Moreno", detalle: "Queso Lincoln, queso Pimentino, lomo ahumado, salame bastón, trucha curada, escabeche de ciervo, aceitunas y frutos secos. Mediana para 2 personas.", precio: "$40.000", publicado: true },
+      { nombre: "Tabla Lago Moreno grande", detalle: "La misma tabla, para 4 personas.", precio: "$75.000", publicado: true },
+      { nombre: "Hummus de remolacha", detalle: "Vegetales baby asados, ricota, semillas, oliva rionegrino y pan de masa madre. Vegetariano.", precio: "$24.000", publicado: true },
+      { nombre: "Papas Patagonia", detalle: "Alioli de ajos asados, panceta crocante y ciboulette.", precio: "$26.000", publicado: true },
+      { nombre: "Buñuelos y langostinos", detalle: "Buñuelos de acelga, langostinos al ajillo y labneh.", precio: "$28.000", publicado: true },
+      { nombre: "Empanadas", detalle: "Vacío braseado, cordero asado u hongos y queso (vegetariana). Precio por unidad.", precio: "$7.000", publicado: true },
     ],
   },
   {
@@ -374,8 +371,8 @@ export const carta: SeccionCarta[] = [
     nombre: "Ensaladas",
     publicado: true,
     items: [
-      { nombre: "Trucha arcoíris curada 18 horas", detalle: "Arroz negro orgánico, mix de verdes, gajos de pomelo, encurtidos y lactonesa ácida.", precio: "$27.500", alergenos: ["pescado", "leche"], publicado: true },
-      { nombre: "Ensalada de la huerta", detalle: "Mix de verdes, huevo mollet, tomates asados, semillas, mousse de palta y cheddar añejado. Con pollo, $3.500 más.", precio: "$22.500", alergenos: ["huevo", "leche"], publicado: true },
+      { nombre: "Trucha arcoíris curada 18 horas", detalle: "Arroz negro orgánico, mix de verdes, gajos de pomelo, encurtidos y lactonesa ácida.", precio: "$27.500", publicado: true },
+      { nombre: "Ensalada de la huerta", detalle: "Mix de verdes, huevo mollet, tomates asados, semillas, mousse de palta y cheddar añejado. Vegetariana. Con pollo, $3.500 más.", precio: "$22.500", publicado: true },
     ],
   },
   {
@@ -383,15 +380,15 @@ export const carta: SeccionCarta[] = [
     nombre: "Principales",
     publicado: true,
     items: [
-      { nombre: "Bondiola braseada en Amber Lager", detalle: "Chutney de peras y manzanas del Valle Medio y boniato crocante.", precio: "$45.000", alergenos: ["gluten", "leche"], publicado: true },
-      { nombre: "Trucha a la plancha", detalle: "Hinojo, manzana verde, mix de verdes, nueces tostadas y vinagreta de IPA KM.0.", precio: "$58.000", alergenos: ["pescado", "frutos secos"], publicado: true },
-      { nombre: "Bife con hueso de 500 g", detalle: "Papas y calabazas rotas, ajos asados y perejil fresco.", precio: "$50.000", alergenos: ["leche", "gluten"], publicado: true },
-      { nombre: "Bife con hueso de 1 kg", detalle: "Para compartir, con las mismas guarniciones.", precio: "$80.000", alergenos: ["leche", "gluten"], publicado: true },
-      { nombre: "Lingote de cordero 12 horas", detalle: "Papa rösti, cebolla asada y relish de durazno.", precio: "$48.000", alergenos: ["leche", "huevo", "gluten"], publicado: true },
-      { nombre: "Milanesa 24.7", detalle: "Ternera, pasta de tomate, muzzarella, panceta crocante y papas fritas.", precio: "$60.000", alergenos: ["gluten", "huevo", "leche"], publicado: true },
-      { nombre: "Milanesa Circuito Chico", detalle: "Ternera, salsa de queso, cebolla caramelizada en Scottish y papas fritas.", precio: "$65.000", alergenos: ["gluten", "huevo", "leche"], publicado: true },
-      { nombre: "Risotto de calabaza asada", detalle: "Arroz orgánico, cabutia, parmesano y almendras.", precio: "$38.000", alergenos: ["leche", "frutos secos"], publicado: true },
-      { nombre: "Pasta rellena", detalle: "Variedad del día con manteca de salvia.", precio: "$40.000", alergenos: ["gluten", "leche", "huevo"], publicado: true },
+      { nombre: "Bondiola braseada en Amber Lager", detalle: "Chutney de peras y manzanas del Valle Medio, boniato crocante, miel y merkén.", precio: "$45.000", publicado: true },
+      { nombre: "Trucha a la plancha", detalle: "Hinojo, manzana verde, mix de verdes, nueces tostadas y vinagreta de IPA KM.0.", precio: "$58.000", publicado: true },
+      { nombre: "Bife con hueso de 500 g", detalle: "Papas rejilla, calabazas rotas y manteca especiada.", precio: "$40.000", publicado: true },
+      { nombre: "Bife con hueso de 1 kg", detalle: "Para compartir, con las mismas guarniciones.", precio: "$80.000", publicado: true },
+      { nombre: "Cordero braseado", detalle: "Papa aplastada, manteca de romero, puré de coliflor y morrón asado.", precio: "$48.000", publicado: true },
+      { nombre: "Milanesa 24.7", detalle: "Ternera, pasta de tomate, muzzarella, panceta crocante y papas fritas.", precio: "$60.000", publicado: true },
+      { nombre: "Milanesa Circuito Chico", detalle: "Ternera, salsa de queso, cebolla caramelizada en Scottish y papas fritas.", precio: "$65.000", publicado: true },
+      { nombre: "Risotto de calabaza asada", detalle: "Arroz orgánico, cabutia, parmesano y almendras tostadas. Vegetariano.", precio: "$38.000", publicado: true },
+      { nombre: "Pasta rellena", detalle: "Variedad del día con crema de hongos.", precio: "$40.000", publicado: true },
     ],
   },
   {
@@ -400,10 +397,10 @@ export const carta: SeccionCarta[] = [
     intro: "Todas vienen con papas fritas.",
     publicado: true,
     items: [
-      { nombre: "Hamburguesa Patagonia", detalle: "Doble medallón de cordero de 90 g, salsa de queso azul, mostaza antigua, mix de verdes y cebolla caramelizada.", precio: "$40.000", alergenos: ["gluten", "leche", "huevo"], publicado: true },
-      { nombre: "Hamburguesa de ternera", detalle: "Doble medallón de 90 g, provolone, panceta crocante, cebolla crispy, mix de verdes y mayonesa ahumada.", precio: "$35.000", alergenos: ["gluten", "leche", "huevo"], publicado: true },
-      { nombre: "Cheeseburger", detalle: "Doble medallón de ternera de 90 g, cheddar y barbacoa de rosa mosqueta.", precio: "$30.000", alergenos: ["gluten", "leche", "huevo"], publicado: true },
-      { nombre: "Sándwich de trucha", detalle: "Ciabatta, trucha crujiente, chucrut de Lager del Sur, mix de verdes y salsa tártara.", precio: "$45.000", alergenos: ["pescado", "huevo", "leche", "gluten"], publicado: true },
+      { nombre: "Hamburguesa Patagonia", detalle: "Doble medallón de cordero de 90 g, salsa de queso azul, mostaza antigua, mix de verdes y cebolla caramelizada.", precio: "$40.000", publicado: true },
+      { nombre: "Hamburguesa de ternera", detalle: "Doble medallón de 90 g, provolone, panceta crocante, cebolla crispy, mix de verdes y mayonesa ahumada.", precio: "$35.000", publicado: true },
+      { nombre: "Cheeseburger", detalle: "Doble medallón de ternera de 90 g, cheddar y barbacoa de rosa mosqueta.", precio: "$30.000", publicado: true },
+      { nombre: "Sándwich de trucha", detalle: "Ciabatta, trucha crujiente, chucrut de Lager del Sur, mix de verdes y salsa tártara.", precio: "$45.000", publicado: true },
     ],
   },
   {
@@ -413,8 +410,8 @@ export const carta: SeccionCarta[] = [
       "Las opciones sin gluten son productos de terceros certificados y se sirven en su envoltorio original cerrado. Consultá las variedades del día.",
     publicado: true,
     items: [
-      { nombre: "Empanadas de carne sin TACC", detalle: "Tres unidades.", precio: "$28.000", alergenos: ["huevo", "leche"], sinTacc: true, publicado: true },
-      { nombre: "Empanadas de verdura sin TACC", detalle: "Tres unidades.", precio: "$28.000", alergenos: ["huevo", "leche"], sinTacc: true, publicado: true },
+      { nombre: "Empanadas de carne sin TACC", detalle: "Tres unidades.", precio: "$28.000", sinTacc: true, publicado: true },
+      { nombre: "Empanadas de verdura sin TACC", detalle: "Tres unidades.", precio: "$28.000", sinTacc: true, publicado: true },
     ],
   },
   {
@@ -422,8 +419,8 @@ export const carta: SeccionCarta[] = [
     nombre: "Menú infantil",
     publicado: true,
     items: [
-      { nombre: "Mila del mini explorador", detalle: "Con papas fritas.", precio: "$30.000", alergenos: ["gluten", "huevo", "leche"], publicado: true },
-      { nombre: "Pasta", detalle: "Con salsa mixta y queso rallado.", precio: "$27.000", alergenos: ["gluten", "huevo", "leche"], publicado: true },
+      { nombre: "Mila del mini explorador", detalle: "Con papas fritas.", precio: "$30.000", publicado: true },
+      { nombre: "Pasta", detalle: "Salsa mixta y queso rallado. Vegetariana.", precio: "$27.000", publicado: true },
     ],
   },
   {
@@ -431,12 +428,12 @@ export const carta: SeccionCarta[] = [
     nombre: "Postres",
     publicado: true,
     items: [
-      { nombre: "El flan", detalle: "Con dulce de leche y crema batida.", precio: "$25.000", alergenos: ["huevo", "leche"], publicado: true },
-      { nombre: "Panqueque Patagonia", detalle: "Dulce de leche y helado de crema americana.", precio: "$25.000", alergenos: ["gluten", "leche", "huevo"], publicado: true },
-      { nombre: "Lingote de chocolate", detalle: "Cremoso de chocolate semiamargo, crema inglesa lupulada, coulis de maqui y moras, y frutos secos.", precio: "$25.000", alergenos: ["leche", "huevo", "frutos secos", "maní"], publicado: true },
-      { nombre: "Fresco y membrillo", detalle: "Queso raclette, dulce de membrillo Don Alfredo y miel Monte Austral, de Río Negro, con frutos secos garrapiñados.", precio: "$25.000", alergenos: ["leche", "frutos secos"], publicado: true },
-      { nombre: "Brûlée de dulce de leche", detalle: "Con salsa de frutos rojos.", precio: "$25.000", alergenos: ["leche", "huevo"], publicado: true },
-      { nombre: "Helado", detalle: "Dos bochas: crema americana o frambuesa.", precio: "$20.000", alergenos: ["leche", "huevo"], publicado: true },
+      { nombre: "El flan", detalle: "Con dulce de leche y crema batida.", precio: "$25.000", publicado: true },
+      { nombre: "Panqueque Patagonia", detalle: "Dulce de leche y helado de crema americana.", precio: "$25.000", publicado: true },
+      { nombre: "Lingote de chocolate", detalle: "Crema inglesa lupulada, coulis de maqui y moras, y frutos secos.", precio: "$25.000", publicado: true },
+      { nombre: "Cheesecake de membrillo", detalle: "Queso raclette, membrillo, sauco, miel y frutos secos garrapiñados.", precio: "$25.000", publicado: true },
+      { nombre: "Brûlée de dulce de leche", detalle: "Con salsa de frutos rojos.", precio: "$25.000", publicado: true },
+      { nombre: "Helado", detalle: "Dos bochas: crema americana o frambuesa.", precio: "$20.000", publicado: true },
     ],
   },
   {
@@ -444,11 +441,12 @@ export const carta: SeccionCarta[] = [
     nombre: "Bebidas",
     publicado: true,
     items: [
-      { nombre: "Bebidas sin alcohol", detalle: "Agua con o sin gas, 7UP, 7UP Free, Pepsi, Pepsi Black, Mirinda, Paso de los Toros (pomelo o tónica) y H2O (pomelo, manzana o limonada).", precio: "$8.000", publicado: true },
-      { nombre: "Limonada o naranjada", precio: "$6.500", publicado: true },
-      { nombre: "Tragos con Ginkgo", detalle: "Ginkgo con tónica (limón, pepino o frutos rojos) o Estepa Negroni (Ginkgo, vermouth rosso y Campari). Pedí sumarle tu botánico favorito.", precio: "$17.000", publicado: true },
-      { nombre: "Tragos", detalle: "Fernet, vodka con jugo de naranja o Red Bull, Campari, Cynar, whisky y Jägermeister con Red Bull.", precio: "$18.500", publicado: true },
-      { nombre: "Vinos Dante Robino", detalle: "Por copa o por botella. Consultá las variedades del día.", precio: "Copa $9.000 · Botella $38.000", publicado: true },
+      { nombre: "Aguas y gaseosas", detalle: "Agua, 7UP, Pepsi, Mirinda, Paso de los Toros y H2O.", precio: "$8.000", publicado: true },
+      { nombre: "Limonada o naranjada", precio: "$14.000", publicado: true },
+      { nombre: "Tragos con gin", detalle: "Gin con tónica o Estepa Negroni.", precio: "$18.500", publicado: true },
+      { nombre: "Tragos", detalle: "Fernet, vodka con jugo de naranja o Red Bull, Campari, Cynar o whisky.", precio: "$18.500", publicado: true },
+      { nombre: "Jägermeister con Red Bull", precio: "$30.000", publicado: true },
+      { nombre: "Vinos", detalle: "Consultá las variedades del día.", precio: null, publicado: true },
     ],
   },
   {
@@ -457,11 +455,11 @@ export const carta: SeccionCarta[] = [
     intro: "Chico de 200 cc o grande de 400 cc. Intensidad armoniosa, espresso o descafeinado.",
     publicado: true,
     items: [
-      { nombre: "Americano", detalle: "Grande $7.500.", precio: "$6.000", alergenos: [], publicado: true },
-      { nombre: "Espresso", precio: "$6.000", alergenos: [], publicado: true },
-      { nombre: "Espresso doble", precio: "$7.000", alergenos: [], publicado: true },
-      { nombre: "Cortado", detalle: "Grande $7.500.", precio: "$6.000", alergenos: ["leche"], publicado: true },
-      { nombre: "Café con leche", detalle: "Grande $7.500.", precio: "$6.000", alergenos: ["leche"], publicado: true },
+      { nombre: "Americano", detalle: "Grande $7.500.", precio: "$6.000", publicado: true },
+      { nombre: "Espresso", precio: "$6.000", publicado: true },
+      { nombre: "Espresso doble", precio: "$7.000", publicado: true },
+      { nombre: "Cortado", detalle: "Grande $7.500.", precio: "$6.000", publicado: true },
+      { nombre: "Café con leche", detalle: "Grande $7.500.", precio: "$6.000", publicado: true },
     ],
   },
 ];
@@ -472,179 +470,300 @@ export const carta: SeccionCarta[] = [
 
 export const tour = {
   intro:
-    "La cervecería está dentro del parador, en el km 24,7. En el tour recorrés la fábrica, conocés la historia de Cervecería Patagonia y el proceso de elaboración, y terminás probando lo que se hace ahí mismo.",
+    "KM 24.7 es el Centro de Innovación de Cervecería Patagonia. El recorrido empieza en la mesa de materias primas, sigue por las ollas y los fermentadores, y termina en un mapa de los estilos cerveceros del mundo. Para mayores de 18 años.",
   formatos: [
     {
-      id: "visita",
-      nombre: "Visita a la fábrica",
-      descripcion: "Recorrido guiado por la cervecería para conocer la historia y el proceso de elaboración.",
-      incluye: "Media pinta de una variedad especial.",
-      duracion: "45 minutos",
-      precio: "$30.000 por persona",
-      horarios: "Sujeto a disponibilidad horaria.",
-      publicado: true,
-    },
-    {
       id: "cata",
-      nombre: "Tour con cata",
-      descripcion: "El recorrido por la fábrica, con una cata guiada de cuatro variedades de la casa.",
-      incluye: "Cata de cuatro cervezas.",
-      duracion: "1 hora",
-      precio: "$45.000 por persona",
-      horarios: "Todos los días a las 13:00, 16:00 y 19:00.",
+      nombre: "Visita con cata",
+      descripcion: "Visita guiada al Centro de Innovación y cata de cuatro variedades, para descubrir estilos.",
+      incluye: "Cata de cuatro variedades y tapeo regional.",
+      duracion: "Alrededor de 1 hora",
+      precio: "$90.000 por persona",
+      horarios: "Habitualmente a las 15:00 y a las 18:00. Los turnos disponibles se ven al reservar.",
       publicado: true,
     },
     {
       id: "maridaje",
-      nombre: "Tour con maridaje",
-      descripcion: "El recorrido por la fábrica, seguido de un almuerzo o una cena de tres pasos maridados con cervezas de la casa.",
-      incluye: "Almuerzo o cena de tres pasos con cervezas.",
-      duracion: "1 hora 30 minutos",
-      precio: "$75.000 por persona",
-      horarios: "Todos los días a las 20:00, con reserva.",
+      nombre: "Visita con maridaje",
+      descripcion: "Visita guiada al Centro de Innovación y un almuerzo o una cena de tres pasos, cada uno con su cerveza.",
+      incluye: "Menú de tres pasos maridado con cervezas de la casa.",
+      duracion: "Alrededor de 2 horas",
+      precio: "$150.000 por persona",
+      horarios: "Habitualmente a las 12:30 y a las 20:00. Los turnos disponibles se ven al reservar.",
+      publicado: true,
+    },
+    {
+      id: "visita",
+      nombre: "Visita rápida a la fábrica",
+      descripcion: "Un recorrido corto y guiado, para sumar a tu comida en el Salón principal. No se vende por separado.",
+      incluye: "Media pinta durante el recorrido.",
+      duracion: "Alrededor de 20 minutos",
+      precio: "$30.000 por persona",
+      horarios: "Según cupo y turnos del día. Se pide en el Salón.",
+      publicado: true,
+    },
+    {
+      id: "full-access",
+      nombre: "Full Access",
+      descripcion: "La pinta, la visita a la fábrica y la palestra, si está operativa por clima, seguridad y cupo.",
+      incluye: "Una pinta, visita a la fábrica con media pinta y palestra.",
+      duracion: "Visita de unos 20 minutos y palestra de unos 30",
+      precio: "$40.000 por persona",
+      horarios: "Se compra en Informes, dentro del predio.",
       publicado: true,
     },
   ] as FormatoTour[],
-  idiomas: "Español e inglés" as string | null,
-  cupo: "Hasta 15 personas por salida" as string | null,
+  idiomas: null as string | null,
+  cupo: null as string | null,
 };
 
 // ---------------------------------------------------------------------------
-// Actividades (24.7 Aventura). En la etapa 2 salen del protocolo (Kicket o Taakit).
-// Fuente: catálogo de 24.7 Aventura, temporada 2026-27. A validar con 24/7.
+// Actividades (24.7 Aventura). Fuente: pestaña "Actividades" de la planilla, 24-dic-2026.
+// Sin horarios fijos cargados: las salidas se ven al reservar (Kicket o Woki).
 // ---------------------------------------------------------------------------
 
 export const actividadesComun = {
   prestador: "24.7 Aventura",
-  temporada: "Del 15 de diciembre de 2026 al 30 de abril de 2027, todos los días.",
-  encuentro:
-    "Recepción de 24.7 Aventura, dentro del parador. Presentate 15 minutos antes de la salida.",
-  cancelacion: "Cancelación gratis hasta 72 horas antes de la salida; después no hay devolución.",
-  idiomas: "Español e inglés.",
-  noIncluye: "Traslado hasta el parador, consumos extra y propinas.",
+  temporada: "Todos los días, con reserva anticipada y según disponibilidad.",
+  encuentro: "En Informes, dentro del predio, 15 minutos antes, con el QR o comprobante de la reserva.",
+  cancelacion:
+    "Si el parador suspende por clima o seguridad, se reprograma según disponibilidad o se devuelve la seña. Si no avisás y no venís, se cobra el 20 % del valor de la actividad.",
+  idiomas: "", // sin confirmar
+  noIncluye: "Otros platos y consumos. Se pagan aparte.",
 };
 
 export const experiencias: Experiencia[] = [
   {
-    id: "e-bike-full",
-    nombre: "E-Bike Full Experience",
-    resumen: "El Circuito Chico en bicicleta eléctrica, con guía, miradores y una cerveza al volver.",
-    descripcion:
-      "Salimos del parador en bicicletas eléctricas de montaña y recorremos Bahía López, el Punto Panorámico sobre el Nahuel Huapi, la Península Llao Llao y el Lago Escondido. La bici hace fácil cada subida, así que no hace falta estar entrenado. Al volver te espera una pinta de cerveza Patagonia, o una bebida sin alcohol, y una tabla para compartir frente a la vista.",
-    categoria: "bici",
-    destacada: true,
-    duracion: "3 horas, de 10:00 a 13:00",
-    duracionISO: "PT3H",
-    horarios: ["10:00"],
-    dias: "Todos los días",
-    cupo: 22,
-    precioAdulto: 95000,
-    precioMenor: { precio: 75000, edades: "de 12 a 15 años, con un adulto" },
-    infantes: "Edad mínima: 12 años.",
-    incluye: ["Bicicleta eléctrica de montaña y casco", "Guía bilingüe", "Seguro de accidentes personales", "Agua", "Pinta de cerveza Patagonia o bebida sin alcohol y tabla para compartir al regreso"],
-    noIncluye: ["Traslado hasta el parador", "Consumos extra", "Propinas"],
-    llevar: "Ropa cómoda en capas, campera rompeviento, calzado cerrado, protector solar y anteojos de sol.",
-    requisitos: "Saber andar en bicicleta. Altura mínima de 1,50 m y peso máximo de 110 kg. Menores de 18 con un adulto responsable. Alcohol solo para mayores de 18.",
-    clima: "Con lluvia fuerte o viento extremo se suspende y se reprograma o se devuelve el 100 %.",
-    linkCompra: null,
-    publicado: true,
+    "id": "e-bike-full",
+    "nombre": "E-Bike Full Experience",
+    "resumen": "El Circuito Chico completo en bicicleta eléctrica, con guía y paradas en los miradores.",
+    "descripcion": "Recorremos los 24,7 km del Circuito Chico en bicicleta eléctrica, con guía y paradas panorámicas. La duración depende del ritmo del grupo. Al volver te esperan un sándwich, una bebida y la visita a la fábrica.",
+    "categoria": "bici",
+    "destacada": true,
+    "duracion": "2 horas a 2 horas y media",
+    "duracionISO": "PT2H30M",
+    "horarios": [],
+    "dias": "Todos los días, según disponibilidad",
+    "cupo": 21,
+    "precioAdulto": 120000,
+    "precioMenor": null,
+    "infantes": "Desde 16 años, con la misma tarifa.",
+    "incluye": [
+      "E-bike, casco y equipo de seguridad",
+      "Guía",
+      "Acceso al predio",
+      "Bebida",
+      "Visita a la fábrica (mayores de 18)",
+      "Sándwich de ternera en pan de masa madre o alternativa vegetariana, para retirar en la Carpa / Beer Garden"
+    ],
+    "noIncluye": [
+      "Otros platos y consumos"
+    ],
+    "llevar": "Ropa cómoda en capas, campera rompeviento, calzado cerrado, protector solar y anteojos de sol.",
+    "requisitos": "Desde 16 años cumplidos. De 16 a 17, con firma de madre, padre o tutor y un adulto responsable. Hay que saber andar bien en bicicleta: el guía hace una prueba, ajusta el equipo y decide si es apto. Casco obligatorio.",
+    "clima": "Si suspendemos por clima o seguridad, reprogramamos según disponibilidad. Si no se puede, devolvemos lo pagado como seña.",
+    "linkCompra": "https://kicket.club/m/247-aventura",
+    "publicado": true
   },
   {
-    id: "e-bike-express",
-    nombre: "E-Bike Express",
-    resumen: "Un paseo corto en bici eléctrica, con guía y paradas en los mejores miradores.",
-    descripcion:
-      "La versión corta, para probar la bici eléctrica sin dedicarle toda la mañana. Con guía, recorremos el tramo de Bahía López y el Punto Panorámico, con paradas para fotos. Ideal para combinar con un almuerzo o una cerveza en el parador.",
-    categoria: "bici",
-    destacada: false,
-    duracion: "1 hora 30 minutos",
-    duracionISO: "PT1H30M",
-    horarios: ["14:30", "16:30"],
-    dias: "Todos los días",
-    cupo: 22,
-    precioAdulto: 55000,
-    precioMenor: { precio: 45000, edades: "de 12 a 15 años, con un adulto" },
-    infantes: "Edad mínima: 12 años.",
-    incluye: ["Bicicleta eléctrica de montaña y casco", "Guía bilingüe", "Seguro de accidentes personales", "Agua"],
-    noIncluye: ["Traslado hasta el parador", "Comidas y bebidas", "Propinas"],
-    llevar: "Ropa cómoda, campera rompeviento, calzado cerrado y protector solar.",
-    requisitos: "Saber andar en bicicleta. Altura mínima de 1,50 m y peso máximo de 110 kg. Menores de 18 con un adulto responsable.",
-    clima: "Con lluvia fuerte o viento extremo se suspende y se reprograma o se devuelve el 100 %.",
-    linkCompra: null,
-    publicado: true,
+    "id": "e-bike-express",
+    "nombre": "E-Bike Express",
+    "resumen": "Un circuito más corto en bici eléctrica, con guía.",
+    "descripcion": "La versión reducida del recorrido, para probar la bici eléctrica sin dedicarle medio día. Con guía, y con sándwich, bebida y visita a la fábrica incluidos.",
+    "categoria": "bici",
+    "destacada": false,
+    "duracion": "1 hora a 1 hora y cuarto",
+    "duracionISO": "PT1H15M",
+    "horarios": [],
+    "dias": "Todos los días, según disponibilidad",
+    "cupo": 21,
+    "precioAdulto": 80000,
+    "precioMenor": null,
+    "infantes": "Desde 16 años, con la misma tarifa.",
+    "incluye": [
+      "E-bike, casco y equipo de seguridad",
+      "Guía",
+      "Acceso al predio",
+      "Bebida",
+      "Visita a la fábrica (mayores de 18)",
+      "Sándwich de ternera en pan de masa madre o alternativa vegetariana, para retirar en la Carpa / Beer Garden"
+    ],
+    "noIncluye": [
+      "Otros platos y consumos"
+    ],
+    "llevar": "Ropa cómoda en capas, campera rompeviento, calzado cerrado, protector solar y anteojos de sol.",
+    "requisitos": "Desde 16 años cumplidos. De 16 a 17, con firma de madre, padre o tutor y un adulto responsable. Hay que saber andar bien en bicicleta: el guía hace una prueba, ajusta el equipo y decide si es apto. Casco obligatorio.",
+    "clima": "Si suspendemos por clima o seguridad, reprogramamos según disponibilidad. Si no se puede, devolvemos lo pagado como seña.",
+    "linkCompra": "https://kicket.club/m/247-aventura",
+    "publicado": true
   },
   {
-    id: "navegacion-full",
-    nombre: "Navegación Full Experience",
-    resumen: "El Lago Moreno de punta a punta, con parada en una playa escondida y cerveza al volver.",
-    descripcion:
-      "Salimos del muelle del parador en semirrígido y recorremos el Lago Moreno, con parada en una playa a la que solo se llega por agua para caminar y sacar fotos. El guía cuenta la historia de la zona y de sus primeros pobladores. Al volver, una pinta de cerveza Patagonia, o una bebida sin alcohol, con algo para picar frente al lago. La salida de las 18:00 es la del atardecer.",
-    categoria: "navegacion",
-    destacada: true,
-    duracion: "1 hora 30 minutos",
-    duracionISO: "PT1H30M",
-    horarios: ["14:00", "16:00", "18:00"],
-    dias: "Todos los días",
-    cupo: 18,
-    precioAdulto: 80000,
-    precioMenor: { precio: 55000, edades: "de 4 a 11 años" },
-    infantes: "De 0 a 3 años sin cargo, en brazos de un adulto (ocupan lugar).",
-    incluye: ["Navegación en semirrígido", "Chaleco salvavidas", "Guía bilingüe", "Seguro", "Pinta de cerveza Patagonia o bebida sin alcohol y algo para picar al regreso"],
-    noIncluye: ["Traslado hasta el parador", "Consumos extra", "Propinas"],
-    llevar: "Campera rompeviento, gorro, protector solar, anteojos de sol y calzado que se pueda mojar.",
-    requisitos: "Menores de 18 con un adulto responsable. Alcohol solo para mayores de 18. No se recomienda a embarazadas ni a personas con problemas de columna.",
-    clima: "Si Prefectura no autoriza la navegación por viento, se reprograma o se devuelve el 100 %.",
-    linkCompra: null,
-    publicado: true,
+    "id": "navegacion-full",
+    "nombre": "Navegación Full Experience",
+    "resumen": "El Lago Moreno con guía: Isla Conejos y vistas a los cerros López y Capilla.",
+    "descripcion": "Navegamos el Lago Moreno y la unión del Moreno Este con el Oeste, con Isla Conejos y vistas a los cerros López y Capilla y a la bahía Llao Llao. A la vuelta, un sándwich, una bebida y la visita a la fábrica.",
+    "categoria": "navegacion",
+    "destacada": true,
+    "duracion": "1 hora y cuarto a 1 hora y media",
+    "duracionISO": "PT1H30M",
+    "horarios": [],
+    "dias": "Todos los días, según disponibilidad",
+    "cupo": 16,
+    "precioAdulto": 85000,
+    "precioMenor": {
+      "precio": 42500,
+      "edades": "de 10 años"
+    },
+    "infantes": "Sin edad mínima.",
+    "incluye": [
+      "Navegación con capitán o guía habilitado",
+      "Chaleco salvavidas",
+      "Acceso al predio",
+      "Bebida",
+      "Visita a la fábrica (mayores de 18)",
+      "Sándwich de ternera en pan de masa madre o alternativa vegetariana, para retirar en la Carpa / Beer Garden"
+    ],
+    "noIncluye": [
+      "Otros platos y consumos"
+    ],
+    "llevar": "Abrigo, campera rompeviento, protector solar y anteojos de sol.",
+    "requisitos": "Apta para todo público, sujeta a la evaluación de seguridad del capitán. Chaleco salvavidas obligatorio para todos, también para chicos.",
+    "clima": "Si suspendemos por clima o seguridad, reprogramamos según disponibilidad. Si no se puede, devolvemos lo pagado como seña.",
+    "linkCompra": "https://kicket.club/m/247-aventura",
+    "publicado": true
   },
   {
-    id: "navega-express",
-    nombre: "Navega Express",
-    resumen: "Una navegación corta por el Lago Moreno, con vista a los cerros y al Llao Llao.",
-    descripcion:
-      "Salimos del muelle del parador en semirrígido y navegamos el Lago Moreno con vista a los cerros López y Capilla y a la Península Llao Llao, mientras el guía cuenta la historia del lago. Una salida corta, para hacer antes o después de comer en el parador.",
-    categoria: "navegacion",
-    destacada: false,
-    duracion: "50 minutos",
-    duracionISO: "PT50M",
-    horarios: ["13:30", "14:30", "15:30", "16:30", "17:30"],
-    dias: "Todos los días",
-    cupo: 18,
-    precioAdulto: 45000,
-    precioMenor: { precio: 32000, edades: "de 4 a 11 años" },
-    infantes: "De 0 a 3 años sin cargo, en brazos de un adulto (ocupan lugar).",
-    incluye: ["Navegación en semirrígido", "Chaleco salvavidas", "Guía bilingüe", "Seguro"],
-    noIncluye: ["Traslado hasta el parador", "Comidas y bebidas", "Propinas"],
-    llevar: "Campera rompeviento, gorro, protector solar y anteojos de sol.",
-    requisitos: "Menores de 18 con un adulto responsable. No se recomienda a embarazadas ni a personas con problemas de columna.",
-    clima: "Si Prefectura no autoriza la navegación por viento, se reprograma o se devuelve el 100 %.",
-    linkCompra: null,
-    publicado: true,
+    "id": "navega-express",
+    "nombre": "Navegación Express",
+    "resumen": "Una navegación corta por el Lago Moreno, para sumar si ya estás en el parador.",
+    "descripcion": "Un recorrido corto y guiado por el Lago Moreno. Se coordina en el predio, según clima, seguridad y cupo. Con reserva en el Salón principal cuesta $30.000 por persona ($15.000 los menores de 10 años). No incluye bebida ni visita a la fábrica.",
+    "categoria": "navegacion",
+    "destacada": false,
+    "duracion": "30 a 45 minutos",
+    "duracionISO": "PT45M",
+    "horarios": [],
+    "dias": "En el predio, según clima y cupo",
+    "cupo": 16,
+    "precioAdulto": 35000,
+    "precioMenor": {
+      "precio": 17500,
+      "edades": "de 10 años"
+    },
+    "infantes": "Sin edad mínima.",
+    "incluye": [
+      "Navegación con capitán o guía habilitado",
+      "Chaleco salvavidas"
+    ],
+    "noIncluye": [
+      "Otros platos y consumos"
+    ],
+    "llevar": "Abrigo, campera rompeviento, protector solar y anteojos de sol.",
+    "requisitos": "Apta para todo público, sujeta a la evaluación de seguridad del capitán. Chaleco salvavidas obligatorio para todos, también para chicos.",
+    "clima": "Si suspendemos por clima o seguridad, reprogramamos según disponibilidad. Si no se puede, devolvemos lo pagado como seña.",
+    "linkCompra": null,
+    "publicado": true
   },
   {
-    id: "full-day",
-    nombre: "Full Day Patagonia",
-    resumen: "Un día entero: e-bike a la mañana, almuerzo, navegación a la tarde y cata de cervezas.",
-    descripcion:
-      "La experiencia más completa. A la mañana recorremos el Circuito Chico en bici eléctrica con guía, al mediodía almorzamos en el parador con vista al lago y a la tarde navegamos el Lago Moreno hasta rincones a los que solo se llega por agua. Cerramos con una degustación de cuatro cervezas Patagonia y la historia de cada estilo.",
-    categoria: "combinada",
-    destacada: false,
-    duracion: "7 horas, de 10:00 a 17:00",
-    duracionISO: "PT7H",
-    horarios: ["10:00"],
-    dias: "Todos los días",
-    cupo: 18,
-    precioAdulto: 230000,
-    precioMenor: { precio: 185000, edades: "de 12 a 15 años, con un adulto" },
-    infantes: "Edad mínima: 12 años.",
-    incluye: ["Bicicleta eléctrica y casco", "Navegación con chaleco salvavidas", "Guía bilingüe todo el día", "Almuerzo con principal, bebida y postre", "Degustación de cuatro cervezas Patagonia (menores: bebidas sin alcohol)", "Seguro de accidentes personales"],
-    noIncluye: ["Traslado hasta el parador", "Consumos extra", "Propinas"],
-    llevar: "Ropa en capas, campera impermeable, calzado cerrado, protector solar, anteojos de sol y una muda de abrigo.",
-    requisitos: "Saber andar en bicicleta. Altura mínima de 1,50 m y peso máximo de 110 kg. Menores de 18 con un adulto responsable. Alcohol solo para mayores de 18.",
-    clima: "Si el clima no permite la bici o la navegación, se reemplaza por otra actividad del parador o se devuelve la parte proporcional.",
-    linkCompra: null,
-    publicado: true,
+    "id": "full-day",
+    "nombre": "Full Day Patagonia",
+    "resumen": "Un día entero: e-bike a la mañana, visita a la fábrica, sándwich y navegación a la tarde.",
+    "descripcion": "A las 10:00 salimos en e-bike por el Circuito Chico. A las 12:30 visitamos la fábrica, con media pinta para mayores de 18. A las 13:00 hay una pausa con el sándwich incluido; si preferís almorzar en el Salón, se paga aparte. A las 15:30 navegamos el Lago Moreno unos 75 minutos y a las 17:00 cerramos con un brindis. Los horarios son orientativos.",
+    "categoria": "combinada",
+    "destacada": true,
+    "duracion": "De 10:00 a 17:00",
+    "duracionISO": "PT7H",
+    "horarios": [
+      "10:00"
+    ],
+    "dias": "Todos los días, según disponibilidad",
+    "cupo": 16,
+    "precioAdulto": 165000,
+    "precioMenor": null,
+    "infantes": "Desde 16 años, con la misma tarifa.",
+    "incluye": [
+      "E-bike, casco y equipo de seguridad",
+      "Navegación con chaleco salvavidas",
+      "Guía",
+      "Acceso al predio",
+      "Visita a la fábrica (mayores de 18)",
+      "Sándwich de ternera en pan de masa madre o alternativa vegetariana, para retirar en la Carpa / Beer Garden",
+      "Brindis de cierre"
+    ],
+    "noIncluye": [
+      "Otros platos y consumos"
+    ],
+    "llevar": "Ropa cómoda en capas, campera rompeviento, calzado cerrado, protector solar y anteojos de sol.",
+    "requisitos": "Desde 16 años cumplidos. De 16 a 17, con firma de madre, padre o tutor y un adulto responsable. Hay que saber andar bien en bicicleta: el guía hace una prueba, ajusta el equipo y decide si es apto. Casco obligatorio. En la navegación, chaleco obligatorio.",
+    "clima": "Si suspendemos por clima o seguridad, reprogramamos según disponibilidad. Si no se puede, devolvemos lo pagado como seña.",
+    "linkCompra": "https://kicket.club/m/247-aventura",
+    "publicado": true
   },
+  {
+    "id": "half-day",
+    "nombre": "Half Day Patagonia",
+    "resumen": "Medio día: elegís e-bike o navegación, con visita a la fábrica, sándwich y brindis.",
+    "descripcion": "Elegís e-bike por el Circuito Chico o navegación por el Lago Moreno. A las 12:30 visitamos la fábrica, con media pinta para mayores de 18, y después hay sándwich y brindis. Los horarios son orientativos.",
+    "categoria": "combinada",
+    "destacada": false,
+    "duracion": "De 10:00 a 15:00",
+    "duracionISO": "PT5H",
+    "horarios": [
+      "10:00"
+    ],
+    "dias": "Todos los días, según disponibilidad",
+    "cupo": 16,
+    "precioAdulto": 110000,
+    "precioMenor": {
+      "precio": 77000,
+      "edades": "de 10 años, con navegación"
+    },
+    "infantes": "Con e-bike, desde 16 años.",
+    "incluye": [
+      "E-bike con casco o navegación con chaleco, a elección",
+      "Guía",
+      "Acceso al predio",
+      "Visita a la fábrica (mayores de 18)",
+      "Sándwich de ternera en pan de masa madre o alternativa vegetariana, para retirar en la Carpa / Beer Garden",
+      "Brindis"
+    ],
+    "noIncluye": [
+      "Otros platos y consumos"
+    ],
+    "llevar": "Ropa cómoda en capas, campera rompeviento, calzado cerrado, protector solar y anteojos de sol.",
+    "requisitos": "Con e-bike: desde 16 años cumplidos. De 16 a 17, con firma de madre, padre o tutor y un adulto responsable. Hay que saber andar bien en bicicleta: el guía hace una prueba, ajusta el equipo y decide si es apto. Casco obligatorio. Con navegación: sin edad mínima, chaleco obligatorio.",
+    "clima": "Si suspendemos por clima o seguridad, reprogramamos según disponibilidad. Si no se puede, devolvemos lo pagado como seña.",
+    "linkCompra": "https://www.wokiapp.com/reservas/patagonia/experiencias",
+    "publicado": true
+  },
+  {
+    "id": "palestra",
+    "nombre": "Palestra",
+    "resumen": "Escalada en muro, con asistencia y equipo de seguridad.",
+    "descripcion": "Un turno individual en la palestra del parador, con instructor, arnés y equipo de seguridad. Suelen ser dos o tres ascensos, según la energía de cada uno.",
+    "categoria": "escalada",
+    "destacada": false,
+    "duracion": "Unos 30 minutos",
+    "duracionISO": "PT30M",
+    "horarios": [],
+    "dias": "Todos los días, según disponibilidad",
+    "cupo": 3,
+    "precioAdulto": 15000,
+    "precioMenor": null,
+    "infantes": "Sin edad mínima fija: el instructor evalúa si el equipo ajusta bien. Misma tarifa para todos.",
+    "incluye": [
+      "Instructor",
+      "Arnés y equipo de seguridad",
+      "Acceso al predio con compra anticipada"
+    ],
+    "noIncluye": [
+      "Otros platos y consumos"
+    ],
+    "llevar": "Ropa cómoda y calzado cerrado.",
+    "requisitos": "El instructor evalúa aptitud y ajuste del arnés antes de autorizar la actividad.",
+    "clima": "Si suspendemos por clima o seguridad, reprogramamos según disponibilidad. Si no se puede, devolvemos lo pagado como seña.",
+    "linkCompra": "https://kicket.club/m/247-aventura",
+    "publicado": true
+  }
 ];
 
 // ---------------------------------------------------------------------------
@@ -653,10 +772,10 @@ export const experiencias: Experiencia[] = [
 
 export const eventos = {
   intro:
-    "Armamos propuestas a medida para eventos privados y sociales en el parador: cumpleaños, reuniones de empresa, despedidas y celebraciones, con la cocina y la cerveza de la casa.",
-  tipos: ["Cumpleaños y celebraciones", "Reuniones y eventos de empresa", "Grupos y contingentes"],
-  capacidad: "Hasta 120 personas sentadas en el Salón principal y 250 de pie sumando el Jardín Cervecero." as string | null,
-  incluye: "Espacio exclusivo, menú a elección, cervezas de la casa y una persona que coordina el evento." as string | null,
+    "Armamos propuestas a medida para eventos privados y sociales en el parador: casamientos, cumpleaños, reuniones de empresa y celebraciones, con la cocina y la cerveza de la casa.",
+  tipos: ["Casamientos", "Cumpleaños y celebraciones", "Reuniones y eventos de empresa"],
+  capacidad: null as string | null,
+  incluye: null as string | null,
   pasos: [
     "Escribinos por WhatsApp con la fecha, la cantidad de personas y el tipo de evento.",
     "Te mandamos una propuesta con espacios, menú y opciones de cerveza.",
@@ -674,7 +793,7 @@ export const jardin = {
   mision:
     "Recrear el bosque andinopatagónico con plantas nativas para darlas a conocer: su valor cultural, medicinal, alimenticio y ornamental, y su papel en la biodiversidad de la zona.",
   video: "https://youtu.be/-kb1cuOsjQY",
-  email: "jardinbotanico@patagoniabariloche.com",
+  email: "mkt@patagoniabariloche.com",
   plantas: [
     { comun: "Tekel tekel", cientifico: "Libertia chilensis", descripcion: "Herbácea de hojas largas y finas, de hasta 70 cm, con flores blancas de tres pétalos." },
     { comun: "Chilko", cientifico: "Fuchsia magellanica", descripcion: "Arbusto que pierde las hojas en invierno, con flores fucsia y violetas que atraen a los picaflores. Sus bayas son comestibles." },
@@ -741,7 +860,7 @@ export const pasaporte = {
   funciones: [
     "Usar tu saldo en todos los puntos de venta del parador.",
     "Ver tus beneficios activos y los reintegros disponibles.",
-    "Sumar puntos con pintas y productos seleccionados, y canjearlos por regalos o experiencias en la cervecería.",
+    "Sumar puntos mostrando tu QR y canjearlos en el Mercado Patagonia.",
   ],
   explorador: {
     texto: "Al crear tu pasaporte entrás como Explorador, la categoría inicial para todos los visitantes.",
@@ -750,24 +869,24 @@ export const pasaporte = {
         titulo: "Menús especiales",
         texto: "Menús exclusivos para el programa en la Góndola y el Jardín Cervecero. Mostrá tu tarjeta digital y preguntá en caja cuál es el del día.",
         vigencia: "Todo el año",
-        publicado: true,
+        publicado: false,
       },
       {
         titulo: "Descuento en el Mercado Patagonia",
         texto: "En productos seleccionados del Mercado Patagonia, con compras de más de $20.000.",
         vigencia: "Invierno",
         revisar: "La web vieja dice 20 % en el título y 25 % en el texto, y suma una etiqueta \"40 % latas\". Confirmar el beneficio vigente.",
-        publicado: true,
+        publicado: false,
       },
     ] satisfies Beneficio[],
   },
   residente: {
     texto:
-      "Para quienes viven en Bariloche o en la zona. Pedí la acreditación desde tu pasaporte y validá tu DNI.",
+      "Para quienes viven en Bariloche o Dina Huapi. Pedí la acreditación con una foto de tu DNI: puede demorar hasta 48 horas hábiles.",
     beneficios: [
-      { titulo: "10 % de reintegro", texto: "El 10 % de todas tus compras vuelve a tu billetera para tu próxima visita.", vigencia: "Todo el año", publicado: true },
-      { titulo: "Acceso preferencial", texto: "Entrás al predio sin recarga mínima, mostrando tu DNI validado.", vigencia: "Todo el año", publicado: true },
-      { titulo: "Menús especiales", texto: "Menús exclusivos en la Góndola y el Jardín Cervecero. Mostrá tu tarjeta digital en caja.", vigencia: "Todo el año", publicado: true },
+      { titulo: "10 % de reintegro", texto: "El 10 % de lo que consumís vuelve a tu billetera para tu próxima visita. No es un descuento en el momento.", vigencia: "Todo el año", publicado: true },
+      { titulo: "Ingreso gratuito", texto: "Para residentes de Bariloche y Dina Huapi.", vigencia: "Todo el año", publicado: true },
+      { titulo: "Menús especiales", texto: "Menús exclusivos en la Góndola y el Jardín Cervecero. Mostrá tu tarjeta digital en caja.", vigencia: "Todo el año", publicado: false },
       { titulo: "30 % en pintas", texto: "En todas las variedades, en el Salón Principal, el Jardín Cervecero y la Góndola.", vigencia: "Otoño", revisar: "Beneficio de otoño: confirmar si se publica en verano.", publicado: false },
     ] satisfies Beneficio[],
   },
@@ -780,10 +899,10 @@ export const pasaporte = {
 
 export const comoLlegar = {
   intro:
-    "El parador está sobre la Avenida Ezequiel Bustillo, en el kilómetro 24,7 del Circuito Chico, a unos 25 km del centro de San Carlos de Bariloche.",
-  auto: "En auto, tomá la Avenida Bustillo hacia el oeste desde el centro y seguí hasta el km 24,7.",
-  estacionamiento: "Estacionamiento propio y gratuito dentro del predio." as string | null,
-  transporte: "Transporte Patagonia: combi de ida y vuelta entre la rotonda del km 18 (primera garita, Ruta 77) y la cervecería, de martes a domingo. Sale del km 18 cada hora de 17:30 a 22:30 y vuelve de 18:00 a 22:00. $3.000 por tramo, cupos limitados." as string | null,
+    "El parador está en el km 24,7 de la Ruta Provincial 77, sobre el Circuito Chico, en San Carlos de Bariloche.",
+  auto: "En auto, taxi, remís o aplicación, por el Circuito Chico hasta el km 24,7. Los pasajeros pueden bajar en el ingreso.",
+  estacionamiento: "Gratis, con lugar limitado según el día. Tienen prioridad las personas con discapacidad o movilidad reducida. No entran motorhomes." as string | null,
+  transporte: "Líneas 10 y 13. Verificá horarios y recorridos antes de salir." as string | null,
   bici: "Si recorrés el Circuito Chico en bici, el parador es una parada natural del recorrido.",
 };
 
@@ -792,55 +911,22 @@ export const comoLlegar = {
 // ---------------------------------------------------------------------------
 
 export const preguntas: Pregunta[] = [
-  {
-    pregunta: "¿Hay que reservar?",
-    respuesta:
-      "Para comer en el Salón principal conviene reservar: las mesas son de hasta 10 personas. El Jardín Cervecero, la Góndola y el Mercado Patagonia se usan sin reserva.",
-    publicado: true,
-  },
-  {
-    pregunta: "¿Dónde queda KM 24.7?",
-    respuesta:
-      "En la Avenida Ezequiel Bustillo, km 24,7, sobre el Circuito Chico de San Carlos de Bariloche, Río Negro, a unos 25 km del centro.",
-    publicado: true,
-  },
-  { pregunta: "¿Qué horarios tienen?", respuesta: "En verano (del 15 de diciembre al 31 de marzo) abrimos todos los días de 12:00 a 23:30. El resto del año, de 12:00 a 22:00, y los viernes y sábados hasta las 23:30.", publicado: true },
-  {
-    pregunta: "¿Tienen opciones sin TACC?",
-    respuesta:
-      "Sí. Hay un menú sin TACC con productos de terceros certificados que se sirven en su envoltorio original, y cerveza sin TACC (Michelob).",
-    publicado: true,
-  },
-  {
-    pregunta: "¿Tienen opciones vegetarianas?",
-    respuesta:
-      "Sí, por ejemplo el hummus de remolacha, el risotto de calabaza asada, la ensalada de la huerta y las empanadas de hongos y queso.",
-    publicado: true,
-  },
-  {
-    pregunta: "¿Se puede ir con chicos?",
-    respuesta:
-      "Sí. Hay menú infantil y la navegación admite chicos desde bebés, en brazos de un adulto. Las actividades en bici son desde los 12 años.",
-    publicado: true,
-  },
-  { pregunta: "¿Se puede ir con mascotas?", respuesta: "Sí, en los sectores al aire libre y con correa. En el Salón principal solo pueden entrar perros de asistencia.", publicado: true },
-  { pregunta: "¿Hay estacionamiento?", respuesta: "Sí, el parador tiene estacionamiento propio y gratuito dentro del predio.", publicado: true },
-  {
-    pregunta: "¿Cuánto cuesta el tour cervecero?",
-    respuesta: "La visita a la fábrica cuesta $30.000 por persona e incluye media pinta de una variedad especial, sujeta a disponibilidad horaria.",
-    publicado: true,
-  },
-  {
-    pregunta: "¿Qué actividades hay?",
-    respuesta:
-      "E-bike por el Circuito Chico (desde $55.000 por persona), navegación por el Lago Moreno (desde $45.000) y un día completo con bici, almuerzo, navegación y cata (desde $230.000), todos los días de diciembre a abril.",
-    publicado: true,
-  },
-  {
-    pregunta: "¿Hacen eventos privados?",
-    respuesta: "Sí. Armamos propuestas a medida para cumpleaños, empresas y grupos. Escribinos por WhatsApp con la fecha y la cantidad de personas.",
-    publicado: true,
-  },
+  // La del ingreso queda apagada hasta que 24/7 confirme desde cuándo rige.
+  { pregunta: "¿Hay que reservar?", respuesta: "Para comer en el Salón principal conviene reservar: las mesas son de hasta 10 personas y los grupos de 11 a 20 se piden y los confirma Recepción. La Carpa, el Beer Garden y el Mirador se usan sin reserva, por orden de llegada.", publicado: true },
+  { pregunta: "¿Qué horarios tienen?", respuesta: "En verano e invierno el Salón abre de 12:00 a 00:00, con cocina hasta las 23:00. En mayo, junio, octubre y noviembre, de 12:00 a 22:00. El 24 y el 31 de diciembre cerramos a las 19:00.", publicado: true },
+  { pregunta: "¿Dónde queda KM 24.7?", respuesta: "En la Ruta Provincial 77, km 24,7, sobre el Circuito Chico de San Carlos de Bariloche, Río Negro. En colectivo llegan las líneas 10 y 13.", publicado: true },
+  { pregunta: "¿Cómo funciona el ingreso al predio?", respuesta: "Se ingresa con una pinta de ingreso ($12.000), que se canjea por la consumición. No la pagan los menores de 18, los residentes de Bariloche y Dina Huapi, los mayores de 65, ni quienes tienen reserva en el Salón principal o una actividad comprada por anticipado.", publicado: false },
+  { pregunta: "¿Tienen opciones sin gluten?", respuesta: "Hay empanadas de terceros certificadas, que se sirven en su envoltorio cerrado, y cerveza Michelob sin TACC, cuando haya. Si tenés una alergia o intolerancia, consultá a Cocina antes de pedir.", publicado: true },
+  { pregunta: "¿Tienen opciones vegetarianas?", respuesta: "Sí, por ejemplo el hummus de remolacha, el risotto de calabaza asada, la ensalada de la huerta y la empanada de hongos y queso.", publicado: true },
+  { pregunta: "¿Se puede ir con chicos?", respuesta: "Sí. Hay menú infantil y la navegación no tiene edad mínima. Las salidas en e-bike son desde los 16 años y las visitas a la fábrica, desde los 18.", publicado: true },
+  { pregunta: "¿Se puede ir con mascotas?", respuesta: "Sí, en los espacios abiertos y siempre con correa. No entran al Salón principal.", publicado: true },
+  { pregunta: "¿Hay estacionamiento?", respuesta: "Sí, gratis y con lugar limitado según el día. Tienen prioridad las personas con discapacidad o movilidad reducida. No entran motorhomes.", publicado: true },
+  { pregunta: "¿Es accesible con silla de ruedas?", respuesta: "Por el camino de lajas se llega al Salón principal, que tiene rampa al deck y baño adaptado en planta baja. La Carpa y el Jardín Cervecero también son accesibles. No todos los senderos y actividades lo son: consultanos tu caso.", publicado: true },
+  { pregunta: "¿Qué medios de pago aceptan?", respuesta: "Tarjetas de crédito y débito, QR, Mercado Pago y efectivo.", publicado: true },
+  { pregunta: "¿Cuánto cuesta visitar la fábrica?", respuesta: "La visita con cata cuesta $90.000 por persona y la visita con maridaje, $150.000. Si comés en el Salón principal podés sumar una visita rápida por $30.000. Son para mayores de 18 años.", publicado: true },
+  { pregunta: "¿Qué actividades hay?", respuesta: "E-bike por el Circuito Chico (desde $80.000 por persona), navegación por el Lago Moreno (desde $35.000), palestra ($15.000) y programas de medio día y de día completo (desde $110.000).", publicado: true },
+  { pregunta: "¿Qué pasa si suspenden una actividad por el clima?", respuesta: "Se reprograma según disponibilidad. Si no se puede, se devuelve lo pagado como seña.", publicado: true },
+  { pregunta: "¿Hacen eventos privados?", respuesta: "Sí. Armamos propuestas a medida para casamientos, empresas y celebraciones. Escribinos con la fecha, la cantidad de personas y el tipo de evento.", publicado: true },
 ];
 
 // ---------------------------------------------------------------------------
@@ -859,9 +945,10 @@ export const recorrido = {
 
 export const trabajo = {
   intro:
-    "Si te gusta la gastronomía, la cerveza o la montaña, y querés trabajar en el Circuito Chico, escribinos. Mandanos tu CV y contanos en qué área te gustaría estar.",
+    "Si te gusta la gastronomía, la cerveza o la montaña, y querés trabajar en el Circuito Chico, postulate y contanos en qué área te gustaría estar.",
   areas: ["Salón y atención al público", "Cocina", "Cervecería y barra", "Actividades y guías"],
-  // Hoy el botón "Postulate acá" no lleva a ningún lado. En la etapa 2 va al CRM de 24/7.
+  // El formulario de 24/7 (Bitrix). El mail queda de respaldo si algún día lo apagan.
+  formulario: "https://patagonia.bitrix24.site/trabajaconnosotros/" as string | null,
   email: "rrhh@patagoniabariloche.com",
   busquedasAbiertas: [] as { puesto: string; detalle: string }[],
 };
@@ -872,6 +959,7 @@ export const trabajo = {
 
 export const redirecciones: { desde: string; hacia: string }[] = [
   { desde: "/merchandising/", hacia: "/tienda/" },
+  { desde: "/aventura/", hacia: "/actividades/" },
   { desde: "/pasaporte/info/", hacia: "/pasaporte/" },
   { desde: "/pasaporte/PASAPORTE_kupt/", hacia: "/pasaporte/" },
   { desde: "/pasaporte/beneficiosRESIDENTES/", hacia: "/pasaporte/" },
@@ -969,13 +1057,14 @@ export const tienda: Tienda = {
   intro:
     "Llevate un recuerdo del km 24,7. Los productos se compran en el Mercado Patagonia, dentro del parador.",
   aviso: "Stock y precios pueden variar. Consultá en el Mercado Patagonia.",
+  // Apagados: son de muestra, falta la lista de 24/7. Sin productos, la tienda no aparece en el menú.
   productos: [
-    { nombre: "Taza enlozada Ida Estelar", categoria: "Tazas", detalle: "Taza enlozada con la ilustración de la Ida Estelar.", precio: "$18.000", publicado: true },
-    { nombre: "Cuaderno Patagonia", categoria: "Papelería", detalle: "Cuaderno liso A5 con tapa del Fitz Roy, de Monoblock.", precio: "$22.000", publicado: true },
-    { nombre: "Llavero Patagonia", categoria: "Llaveros", detalle: "Llavero largo con el logo de Patagonia.", precio: "$6.500", publicado: true },
-    { nombre: "Vaso pinta KM 24.7", categoria: "Vasos", detalle: "Vaso pinta de vidrio con el logo del parador.", precio: "$12.000", publicado: true },
-    { nombre: "Gorra Patagonia", categoria: "Indumentaria", detalle: "Gorra trucker con el logo bordado.", precio: "$28.000", publicado: true },
-    { nombre: "Remera KM 24.7", categoria: "Indumentaria", detalle: "Remera de algodón con la ilustración del Circuito Chico.", precio: "$32.000", publicado: true },
+    { nombre: "Taza enlozada Ida Estelar", categoria: "Tazas", detalle: "Taza enlozada con la ilustración de la Ida Estelar.", precio: "$18.000", publicado: false },
+    { nombre: "Cuaderno Patagonia", categoria: "Papelería", detalle: "Cuaderno liso A5 con tapa del Fitz Roy, de Monoblock.", precio: "$22.000", publicado: false },
+    { nombre: "Llavero Patagonia", categoria: "Llaveros", detalle: "Llavero largo con el logo de Patagonia.", precio: "$6.500", publicado: false },
+    { nombre: "Vaso pinta KM 24.7", categoria: "Vasos", detalle: "Vaso pinta de vidrio con el logo del parador.", precio: "$12.000", publicado: false },
+    { nombre: "Gorra Patagonia", categoria: "Indumentaria", detalle: "Gorra trucker con el logo bordado.", precio: "$28.000", publicado: false },
+    { nombre: "Remera KM 24.7", categoria: "Indumentaria", detalle: "Remera de algodón con la ilustración del Circuito Chico.", precio: "$32.000", publicado: false },
   ],
 };
 
@@ -984,11 +1073,63 @@ export const MAXIMO_PESTANAS_PROPIAS = 2;
 /** Direcciones que usa el sitio: una página propia no puede usarlas. */
 export const SLUGS_RESERVADOS = [
   "carta", "tour-cervecero", "actividades", "eventos", "jardin-botanico", "pasaporte",
-  "como-llegar", "preguntas-frecuentes", "recorrido-virtual", "trabajo", "novedades", "tienda", "merchandising", "fotos", "qr",
+  "como-llegar", "preguntas-frecuentes", "recorrido-virtual", "trabajo", "novedades", "tienda", "merchandising", "aventura", "fotos", "qr",
   "api", "admin", "backoffice", "reservar", "sitemap.xml", "robots.txt",
 ];
 
 export const paginasPropias: PaginaPropia[] = [
+  {
+    slug: "shows",
+    tipo: "pagina",
+    enMenu: true,
+    menu: "Shows",
+    titulo: "Shows: agenda y entradas",
+    descripcion:
+      "Shows en KM 24.7 Cervecería Patagonia, en Bariloche: Bándalos Chinos y Zoe Gotusso en el ciclo Rock & Fire de enero de 2027, con entradas por Boletera.",
+    h1: "Shows en el km 24,7",
+    bajada: "Música al aire libre y de pie, en el Circuito Chico. Pueden suspenderse por mal clima.",
+    bloques: [
+      {
+        titulo: "Bándalos Chinos · Rock & Fire",
+        parrafos: ["Domingo 10 de enero de 2027, 19:00. Entradas desde $50.000."],
+        boton: { texto: "Comprar entradas", href: "https://www.boletera.com.ar/patagoniabariloche/bandalos-chino-rock-fire" },
+      },
+      {
+        titulo: "Zoe Gotusso · Rock & Fire",
+        parrafos: ["Sábado 23 de enero de 2027, 19:00. Entradas desde $50.000."],
+        boton: { texto: "Comprar entradas", href: "https://www.boletera.com.ar/patagoniabariloche/zoe-gotusso-presenta-rock-fire" },
+      },
+      {
+        titulo: "Toda la agenda",
+        parrafos: ["Las próximas fechas y las entradas disponibles están en Boletera."],
+        boton: { texto: "Ver la agenda", href: "https://www.boletera.com.ar/u/patagoniabariloche" },
+      },
+    ],
+    publicado: true,
+    hasta: "2027-01-23",
+  },
+  {
+    slug: "regala-patagonia",
+    tipo: "pagina",
+    enMenu: false,
+    menu: "Gift card",
+    titulo: "Gift card Regalá Patagonia",
+    descripcion:
+      "Gift card de KM 24.7 Cervecería Patagonia, en Bariloche: elegís el monto, el diseño y la dedicatoria, y llega por mail. Sirve para comer, visitas y Aventura.",
+    h1: "Regalá Patagonia",
+    bajada: "Una gift card para usar en gastronomía, visitas a la fábrica y 24.7 Aventura.",
+    bloques: [
+      {
+        titulo: "Cómo funciona",
+        parrafos: [
+          "Elegís el monto, el diseño y la dedicatoria, y se manda por mail.",
+          "Vale 365 días desde la compra, se usa una sola vez y no tiene devolución.",
+        ],
+        boton: { texto: "Regalar", href: "https://www.wokiapp.com/reservas/patagonia/giftcards/tarjeta-de-regalo" },
+      },
+    ],
+    publicado: true,
+  },
   {
     // Ejemplo para mostrarle a 24/7 cómo se ve una promoción. Nunca se publica.
     slug: "ejemplo-promocion",

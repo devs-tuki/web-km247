@@ -1,7 +1,7 @@
 import { contenido } from "@/lib/contenido";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
-import { DIAS } from "@/lib/formato";
+import { resumenHorarios } from "@/lib/formato";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterior } from "@/components/Hero";
 import { Pendiente } from "@/components/Pendiente";
@@ -58,13 +58,7 @@ export default async function PaginaComoLlegar() {
               lugar.horarios.map((t) => (
                 <div key={t.nombre}>
                   <h3>{t.nombre}</h3>
-                  <ul>
-                    {t.dias.map((d) => (
-                      <li key={d.dia}>
-                        {DIAS[d.dia]}: {d.abre} a {d.cierra}
-                      </li>
-                    ))}
-                  </ul>
+                  <p style={{ textTransform: "none" }}>{resumenHorarios(t.dias).replace(/^./, (x) => x.toUpperCase())}</p>
                 </div>
               ))
             ) : (

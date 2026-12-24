@@ -21,6 +21,8 @@ export function Carta({ secciones, pendiente }: { secciones: SeccionCarta[]; pen
     return !sin.some((a) => alergenos.includes(a) || (a === "frutos secos" && alergenos.includes("maní")));
   };
 
+  const hayAlergenos = secciones.some((s) => s.items.some((i) => i.publicado && i.alergenos && i.alergenos.length > 0));
+
   return (
     <>
       <div className="carta-filtros">
@@ -32,6 +34,7 @@ export function Carta({ secciones, pendiente }: { secciones: SeccionCarta[]; pen
               </a>
             ))}
           </div>
+          {hayAlergenos && (
           <div className="carta-filtros__fila" role="group" aria-label="Filtrar por alérgenos" style={{ marginTop: "0.5rem" }}>
             {FILTROS.map((f) => (
               <button key={f.id} type="button" className="chip" aria-pressed={sin.includes(f.id)} onClick={() => alternar(f.id)}>
@@ -39,6 +42,7 @@ export function Carta({ secciones, pendiente }: { secciones: SeccionCarta[]; pen
               </button>
             ))}
           </div>
+          )}
         </div>
       </div>
       <div className="contenedor">

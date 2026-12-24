@@ -1596,6 +1596,9 @@ a.tarjeta-foto:hover > .boton {
   grid-template-columns: 1.1fr 1fr 1.25fr;
   gap: 0.4rem;
 }
+.barra-movil--dos {
+  grid-template-columns: 1fr 1fr;
+}
 .barra-movil--con-chat {
   padding-right: 5.5rem;
 }
@@ -1735,4 +1738,15 @@ a {
 }
 .qr-carta {
   margin: 1.25rem 0 0;
+}
+
+/* Un botón que se lee como un enlace del pie */
+.enlace-boton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }

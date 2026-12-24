@@ -60,9 +60,11 @@ export default async function PaginaPasaporte() {
             <p>{pasaporte.explorador.texto}</p>
           </div>
         </div>
-        <div className="contenedor" style={{ marginTop: "1.5rem" }}>
-          <Beneficios lista={pasaporte.explorador.beneficios} />
-        </div>
+        {pasaporte.explorador.beneficios.some((b) => vigente(b)) && (
+          <div className="contenedor" style={{ marginTop: "1.5rem" }}>
+            <Beneficios lista={pasaporte.explorador.beneficios} />
+          </div>
+        )}
       </section>
 
       <section className="seccion seccion--crema" id="residentes">
@@ -76,10 +78,6 @@ export default async function PaginaPasaporte() {
               Activá tu pasaporte de residente
             </a>
           </div>
-          <Revisar>
-            el alta de residentes hoy es un formulario de Bitrix24. En la etapa 2 pasa a un formulario del sitio que carga
-            el pedido en el CRM de 24/7. El beneficio de otoño (30 % en pintas) está apagado hasta que confirmen si va.
-          </Revisar>
         </div>
       </section>
       <Acciones />

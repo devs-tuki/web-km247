@@ -6,7 +6,7 @@ export function waLink(numero: string, mensaje: string) {
 
 export function telVisible(numeroE164SinMas: string) {
   // 5492944687582 -> +54 9 294 468-7582
-  const m = numeroE164SinMas.match(/^549(\d{3,4})(\d{2,3})(\d{4})$/);
+  const m = numeroE164SinMas.match(/^549(\d{3})(\d{3})(\d{4})$/);
   if (!m) return "+" + numeroE164SinMas;
   return `+54 9 ${m[1]} ${m[2]}-${m[3]}`;
 }
@@ -18,6 +18,9 @@ export function vigente(item: { publicado: boolean; desde?: string; hasta?: stri
   if (item.hasta && d > item.hasta) return false;
   return true;
 }
+
+/** La medianoche se guarda como 24:00 y se muestra 00:00. */
+export const horaVisible = (h: string) => (h === "24:00" ? "00:00" : h);
 
 export const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
@@ -33,7 +36,7 @@ export function srcFoto(src: string): string {
  */
 export function resumenHorarios(dias: { dia: number; abre: string; cierra: string }[]): string {
   const porDia = new Map<number, string[]>();
-  for (const d of dias) porDia.set(d.dia, [...(porDia.get(d.dia) ?? []), `${d.abre} a ${d.cierra}`]);
+  for (const d of dias) porDia.set(d.dia, [...(porDia.get(d.dia) ?? []), `${d.abre} a ${horaVisible(d.cierra)}`]);
   const horario = (dia: number) => (porDia.get(dia) ?? []).join(" y ");
   const orden = [0, 1, 2, 3, 4, 5, 6];
   if (orden.every((d) => horario(d) && horario(d) === horario(0))) return `todos los días de ${horario(0)}`;
