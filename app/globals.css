@@ -1394,6 +1394,14 @@ a.tarjeta-foto:hover > .boton {
   aspect-ratio: 1;
   object-fit: cover;
 }
+.bloque__formulario {
+  margin-top: 1.25rem;
+  max-width: 44rem;
+  min-height: 12rem; /* el formulario tarda un momento: que la página no salte */
+  background: #fff;
+  color: #1d2b28;
+  padding: 1rem;
+}
 .bloque--destacado {
   background: var(--panel);
   border-left: 4px solid var(--dorado);
