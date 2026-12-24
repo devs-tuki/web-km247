@@ -58,9 +58,9 @@ export default async function PaginaNota({ params }: Props) {
           ],
         }}
       />
-      <HeroInterior miga="Novedades" antetitulo={n.fechaTexto} titulo={n.titulo} />
+      <HeroInterior miga="Novedades" antetitulo={n.fechaTexto} titulo={n.titulo} foto={n.foto} />
       <article className="seccion">
-        <div className="contenedor prosa">
+        <div className="contenedor pagina-propia">
           <Bloques bloques={n.bloques} />
           <p style={{ marginTop: "2rem" }}>
             <Link href="/novedades/">← Todas las novedades</Link>
