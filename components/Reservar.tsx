@@ -8,7 +8,7 @@ export async function Reservar({ arriba = false, clase = "" }: { arriba?: boolea
     { tipo: "mesa", ...reservas.mesa },
     { tipo: "tour", ...reservas.tour },
     { tipo: "actividad", ...reservas.actividad },
-    { tipo: "sin_reserva", texto: "Vení sin reserva", detalle: "Carpa, Beer Garden y Mirador", href: "/#sin-reserva" },
+    { tipo: "sin_reserva", texto: "Vení sin reserva", detalle: "Accesos, Carpa y aire libre", href: "/sin-reserva/" },
   ];
   return (
     <details className={`reservar ${arriba ? "reservar--arriba" : ""} ${clase}`}>

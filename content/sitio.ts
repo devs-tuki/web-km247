@@ -88,11 +88,11 @@ export const avisos: Aviso[] = [
 // ---------------------------------------------------------------------------
 
 export const reservas = {
-  mesa: { texto: "Mesa en el Salón", detalle: "Hasta 10 personas por mesa", href: "https://patagonia.wokiapp.com" },
+  mesa: { texto: "Una mesa", detalle: "En el Salón principal", href: "/restaurante/" },
   tour: {
-    texto: "Fábrica",
-    detalle: "Visita a la fábrica con cata o maridaje",
-    href: "https://www.wokiapp.com/reservas/patagonia/experiencias",
+    texto: "Centro de Innovación",
+    detalle: "Visitas a la fábrica, cata y maridaje",
+    href: "/tour-cervecero/",
   },
   actividad: {
     texto: "24.7 Aventura",
@@ -120,7 +120,7 @@ export const paginas: Record<string, Pagina> = {
     titulo: "KM 24.7 Cervecería Patagonia · Circuito Chico, Bariloche",
     descripcion:
       "Parador de Cervecería Patagonia en el km 24,7 del Circuito Chico de Bariloche: restaurante, cervezas de la casa, tour cervecero, actividades y jardín botánico.",
-    h1: "Cervecería, restaurante y aventura en el km 24,7 del Circuito Chico",
+    h1: "¿Cómo querés vivir Patagonia?",
   },
   carta: {
     ruta: "/carta/",
@@ -132,11 +132,11 @@ export const paginas: Record<string, Pagina> = {
   },
   tour: {
     ruta: "/tour-cervecero/",
-    menu: "Tour cervecero",
-    titulo: "Tour cervecero",
+    menu: "Centro de Innovación",
+    titulo: "Tour cervecero: visitas y catas",
     descripcion:
       "Tour cervecero en la fábrica de Cervecería Patagonia del km 24,7, en Bariloche: visita guiada al proceso de elaboración, cata de cervezas y maridaje con comida.",
-    h1: "Tour cervecero",
+    h1: "Conocé el Centro de Innovación",
   },
   actividades: {
     ruta: "/actividades/",
@@ -144,7 +144,7 @@ export const paginas: Record<string, Pagina> = {
     titulo: "24.7 Aventura: e-bike y navegación",
     descripcion:
       "Actividades de 24.7 Aventura en el Circuito Chico de Bariloche: e-bike con guía, navegación por el Lago Moreno, palestra de escalada y días combinados.",
-    h1: "Actividades en el Circuito Chico",
+    h1: "Viví la aventura",
   },
   eventos: {
     ruta: "/eventos/",
@@ -224,49 +224,37 @@ export const paginas: Record<string, Pagina> = {
 // Portada
 // ---------------------------------------------------------------------------
 
+// La portada que pidió 24/7 (24-dic): cuatro entradas, la franja de grupos y eventos, y abajo
+// ubicación, horarios y contacto. "espacios" son las cuatro entradas; "destacados", la franja.
 export const inicio: Inicio = {
-  bajada:
-    "Almorzá o cená con vista al lago, conocé cómo se hace la cerveza que tomás y salí a pedalear o a navegar desde el mismo lugar.",
+  bajada: "Una experiencia para cada plan, con o sin reserva.",
   espacios: [
     {
-      id: "salon",
-      titulo: "Salón principal",
-      texto:
-        "Cocina regional con servicio a la mesa y las cervezas de la casa, tradicionales y especiales. Conviene reservar: mesas de hasta 10 personas.",
-      enlace: { texto: "Reservar mesa", href: "https://patagonia.wokiapp.com" },
-      secundario: { texto: "Ver la carta", href: "/carta/" },
+      id: "mesa",
+      titulo: "Reservá una mesa",
+      texto: "Elegí fecha y horario, y confirmá tu lugar en el Salón principal.",
+      enlace: { texto: "Ver disponibilidad", href: "/restaurante/" },
+    },
+    {
+      id: "fabrica",
+      titulo: "Conocé el Centro de Innovación",
+      texto: "Visita corta, cata con tapeo, maridaje de tres pasos y Full Day.",
+      enlace: { texto: "Explorar visitas", href: "/tour-cervecero/" },
+    },
+    {
+      id: "aventura",
+      titulo: "Viví la aventura",
+      texto: "E-bikes, navegación, palestra y programas combinados como el Full Day.",
+      enlace: { texto: "Ver experiencias", href: "/actividades/" },
     },
     {
       id: "sin-reserva",
       titulo: "Vení sin reserva",
-      texto:
-        "En la Carpa y el Beer Garden retirás tu comida y la disfrutás en el predio, en un mirador o bajo un árbol. En el Mirador hay comida al paso, como panchos y hamburguesas.",
-      enlace: null,
-      secundario: { texto: "Cómo llegar", href: "/como-llegar/" },
+      texto: "Comida para llevar, carpa cubierta y espacios al aire libre. Disfrutá el predio a tu ritmo.",
+      enlace: { texto: "Planificá tu visita", href: "/sin-reserva/" },
     },
   ],
-  destacados: [
-    {
-      titulo: "Tour cervecero",
-      texto: "Recorré el Centro de Innovación del km 24,7 y conocé cómo nacen las cervezas, con cata o maridaje.",
-      href: "/tour-cervecero/",
-    },
-    {
-      titulo: "24.7 Aventura",
-      texto: "E-bike por el Circuito Chico, navegación por el Lago Moreno y palestra, con salida desde el parador.",
-      href: "/actividades/",
-    },
-    {
-      titulo: "Jardín Botánico",
-      texto: "Plantas nativas del bosque andinopatagónico, en un jardín de la Red Argentina de Jardines Botánicos.",
-      href: "/jardin-botanico/",
-    },
-    {
-      titulo: "Eventos",
-      texto: "Casamientos, reuniones de empresa y celebraciones con propuestas a medida.",
-      href: "/eventos/",
-    },
-  ],
+  destacados: [{ titulo: "¿Venís en grupo o querés organizar un evento?", texto: "Consultanos", href: "/eventos/" }],
 };
 
 // ---------------------------------------------------------------------------
@@ -470,7 +458,7 @@ export const carta: SeccionCarta[] = [
 
 export const tour = {
   intro:
-    "KM 24.7 es el Centro de Innovación de Cervecería Patagonia. El recorrido empieza en la mesa de materias primas, sigue por las ollas y los fermentadores, y termina en un mapa de los estilos cerveceros del mundo. Para mayores de 18 años.",
+    "KM 24.7 es el Centro de Innovación de Cervecería Patagonia. El recorrido empieza en la mesa de materias primas, sigue por las ollas y los fermentadores, y termina en un mapa de los estilos cerveceros del mundo. Las visitas a la fábrica son para mayores de 18 años.",
   formatos: [
     {
       id: "cata",
@@ -506,10 +494,20 @@ export const tour = {
       id: "full-access",
       nombre: "Full Access",
       descripcion: "La pinta, la visita a la fábrica y la palestra, si está operativa por clima, seguridad y cupo.",
-      incluye: "Una pinta, visita a la fábrica con media pinta y palestra.",
+      incluye: "Una pinta, visita a la fábrica con media pinta y palestra, según disponibilidad.",
       duracion: "Visita de unos 20 minutos y palestra de unos 30",
       precio: "$40.000 por persona",
       horarios: "Se compra en Informes, dentro del predio.",
+      publicado: true,
+    },
+    {
+      id: "full-day",
+      nombre: "Full Day Patagonia",
+      descripcion: "Un día completo con 24.7 Aventura: e-bike por el Circuito Chico, visita a la fábrica y navegación por el Lago Moreno. Desde 16 años; la visita a la fábrica, desde los 18.",
+      incluye: "Visita a la fábrica con media pinta, e-bike, navegación, sándwich y brindis.",
+      duracion: "De 10:00 a 17:00",
+      precio: "$165.000 por persona",
+      horarios: "Todos los días, con reserva anticipada. El detalle está en 24.7 Aventura.",
       publicado: true,
     },
   ] as FormatoTour[],
@@ -911,11 +909,10 @@ export const comoLlegar = {
 // ---------------------------------------------------------------------------
 
 export const preguntas: Pregunta[] = [
-  // La del ingreso queda apagada hasta que 24/7 confirme desde cuándo rige.
   { pregunta: "¿Hay que reservar?", respuesta: "Para comer en el Salón principal conviene reservar: las mesas son de hasta 10 personas y los grupos de 11 a 20 se piden y los confirma Recepción. La Carpa, el Beer Garden y el Mirador se usan sin reserva, por orden de llegada.", publicado: true },
   { pregunta: "¿Qué horarios tienen?", respuesta: "En verano e invierno el Salón abre de 12:00 a 00:00, con cocina hasta las 23:00. En mayo, junio, octubre y noviembre, de 12:00 a 22:00. El 24 y el 31 de diciembre cerramos a las 19:00.", publicado: true },
   { pregunta: "¿Dónde queda KM 24.7?", respuesta: "En la Ruta Provincial 77, km 24,7, sobre el Circuito Chico de San Carlos de Bariloche, Río Negro. En colectivo llegan las líneas 10 y 13.", publicado: true },
-  { pregunta: "¿Cómo funciona el ingreso al predio?", respuesta: "Se ingresa con una pinta de ingreso ($12.000), que se canjea por la consumición. No la pagan los menores de 18, los residentes de Bariloche y Dina Huapi, los mayores de 65, ni quienes tienen reserva en el Salón principal o una actividad comprada por anticipado.", publicado: false },
+  { pregunta: "¿Cómo funciona el ingreso al predio?", respuesta: "Se ingresa con una pinta de ingreso ($12.000), que se canjea por la consumición. No la pagan los menores de 18, los residentes de Bariloche y Dina Huapi, los mayores de 65, ni quienes tienen reserva en el Salón principal o una actividad comprada por anticipado.", publicado: true },
   { pregunta: "¿Tienen opciones sin gluten?", respuesta: "Hay empanadas de terceros certificadas, que se sirven en su envoltorio cerrado, y cerveza Michelob sin TACC, cuando haya. Si tenés una alergia o intolerancia, consultá a Cocina antes de pedir.", publicado: true },
   { pregunta: "¿Tienen opciones vegetarianas?", respuesta: "Sí, por ejemplo el hummus de remolacha, el risotto de calabaza asada, la ensalada de la huerta y la empanada de hongos y queso.", publicado: true },
   { pregunta: "¿Se puede ir con chicos?", respuesta: "Sí. Hay menú infantil y la navegación no tiene edad mínima. Las salidas en e-bike son desde los 16 años y las visitas a la fábrica, desde los 18.", publicado: true },
@@ -1078,6 +1075,98 @@ export const SLUGS_RESERVADOS = [
 ];
 
 export const paginasPropias: PaginaPropia[] = [
+  {
+    slug: "restaurante",
+    tipo: "pagina",
+    enMenu: false,
+    menu: "Restaurante",
+    titulo: "Restaurante: reservá una mesa",
+    descripcion:
+      "Reservá una mesa en el restaurante de KM 24.7 Cervecería Patagonia, en el Circuito Chico de Bariloche: cocina regional, servicio a la mesa y cerveza propia.",
+    h1: "Reservá una mesa",
+    bajada: "El Salón principal es nuestro restaurante: servicio a la mesa, la cocina más completa y las cervezas de la casa.",
+    bloques: [
+      {
+        titulo: "Hasta 10 personas: reserva online",
+        parrafos: [
+          "Elegís día, horario y cantidad de personas, y ves los lugares disponibles en el momento.",
+          "Reservar no tiene costo y con tu reserva confirmada no pagás el ingreso al predio.",
+        ],
+        boton: { texto: "Ver disponibilidad", href: "https://patagonia.wokiapp.com" },
+      },
+      {
+        titulo: "De 11 a 20 personas: a pedido",
+        parrafos: [
+          "Los grupos se piden y los confirma Recepción. Hasta esa confirmación, la mesa no está reservada.",
+          "Si son más de 20 o quieren organizar un evento, armamos una propuesta a medida.",
+        ],
+        boton: { texto: "Grupos y eventos", href: "/eventos/" },
+      },
+      {
+        titulo: "Si ya estás en el predio y no hay mesa",
+        parrafos: ["Anotate en la lista de espera de hoy. Es solo para quienes ya están en el parador y no asegura una mesa."],
+        boton: { texto: "Anotarme en la lista de hoy", href: "https://patagonia.wokiapp.com/walkins" },
+      },
+      {
+        titulo: "Cancelaciones",
+        parrafos: [
+          "Se cancela sin cargo por el mismo medio por el que reservaste. Si no avisás y no venís, corresponde el valor de una pinta por persona (hoy $12.000).",
+        ],
+        boton: { texto: "Ver la carta", href: "/carta/" },
+      },
+    ],
+    publicado: true,
+  },
+  {
+    slug: "sin-reserva",
+    tipo: "pagina",
+    enMenu: false,
+    menu: "Vení sin reserva",
+    titulo: "Vení sin reserva: accesos",
+    descripcion:
+      "Visitá KM 24.7 Cervecería Patagonia sin reserva: Carpa, Beer Garden, miradores y comida para llevar en Bariloche. Precios de Acceso General y de Full Access.",
+    h1: "Vení sin reserva",
+    bajada: "Elegí cómo disfrutar Patagonia. Si venís sin reserva, podés adquirir tu acceso y disfrutarlo a tu ritmo.",
+    bloques: [
+      {
+        titulo: "Acceso General · $12.000",
+        parrafos: ["Incluye una bebida: tu ingreso se canjea por una pinta."],
+      },
+      {
+        titulo: "Full Access · $40.000",
+        parrafos: [
+          "Incluye una bebida, la visita a la fábrica con media pinta (unos 20 minutos) y la palestra, si está operativa por clima, seguridad y cupo. Para mayores de 18 años.",
+        ],
+      },
+      {
+        titulo: "Condiciones",
+        parrafos: [
+          "No pagan el ingreso: menores de 18 años, residentes de Bariloche y Dina Huapi, mayores de 65, y quienes tienen una reserva confirmada en el Salón principal o una actividad de 24.7 Aventura comprada por anticipado.",
+          "Los accesos se compran en Informes, al llegar. Las experiencias dependen de la disponibilidad del día.",
+          "Comprar un acceso no reserva una mesa en el Salón principal.",
+        ],
+        boton: { texto: "Reservar una mesa", href: "/restaurante/" },
+      },
+      {
+        titulo: "Carpa y Beer Garden",
+        parrafos: [
+          "Retirás tu comida y la disfrutás donde quieras: en la Carpa, que es cubierta, en un mirador o bajo un árbol. Es por orden de llegada.",
+        ],
+      },
+      {
+        titulo: "Mirador",
+        parrafos: ["Comida al paso, como panchos y hamburguesas, para seguir recorriendo."],
+      },
+      {
+        titulo: "Para recorrer",
+        parrafos: [
+          "El Jardín Botánico de plantas nativas, los senderos, el lupular y el muelle sobre el Lago Moreno. Tu mascota es bienvenida al aire libre, con correa.",
+        ],
+        boton: { texto: "Conocer el Jardín Botánico", href: "/jardin-botanico/" },
+      },
+    ],
+    publicado: true,
+  },
   {
     slug: "shows",
     tipo: "pagina",

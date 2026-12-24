@@ -19,7 +19,7 @@ const FOTOS = {
   parador: f("aerea-parador", "Vista aérea del parador entre los árboles, con la cordillera nevada"),
 };
 
-const ESPACIOS: Record<string, Foto> = { salon: FOTOS.salon, "sin-reserva": FOTOS.sectores };
+const ESPACIOS: Record<string, Foto> = { salon: FOTOS.salon, mesa: FOTOS.salon, fabrica: FOTOS.tour, aventura: FOTOS.lago, "sin-reserva": FOTOS.sectores };
 const DESTACADOS: Record<string, Foto> = {
   "/tour-cervecero/": FOTOS.tour,
   "/actividades/": FOTOS.lago,

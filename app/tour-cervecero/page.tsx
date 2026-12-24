@@ -15,7 +15,7 @@ export async function generateMetadata() {
 
 export default async function PaginaTour() {
   const c = await contenido();
-  const { paginas, reservas, tour } = c;
+  const { paginas, tour } = c;
   const p = paginas.tour;
   const formatos = tour.formatos.filter((f) => vigente(f));
   return (
@@ -24,7 +24,7 @@ export default async function PaginaTour() {
       <JsonLd datos={schemaMigas(c, "tour")} />
       <HeroInterior miga={p.menu} antetitulo="La cervecería del km 24,7" titulo={p.h1} foto={p.foto} bajada={tour.intro}>
         <div className="acciones">
-          <a className="boton boton--ambar" href={reservas.tour.href} target="_blank" rel="noopener" data-evento="reservar" data-tipo="tour">
+          <a className="boton boton--ambar" href="https://www.wokiapp.com/reservas/patagonia/experiencias" target="_blank" rel="noopener" data-evento="reservar" data-tipo="tour">
             Reservar la visita
           </a>
         </div>
