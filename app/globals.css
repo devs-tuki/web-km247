@@ -1351,6 +1351,75 @@ a.tarjeta-foto:hover > .boton {
 }
 .bloque .boton {
   margin-top: 0.5rem;
+  align-self: flex-start;
+}
+/* Las formas que la cuenta elige para cada bloque. En el celular, siempre una columna. */
+.bloque .grilla,
+.bloque__galeria {
+  margin-top: 1.25rem;
+}
+.bloque .tarjeta .boton {
+  margin-top: auto;
+}
+.bloque .tarjeta p {
+  margin-bottom: 1rem;
+}
+.bloque__ancha {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+}
+.bloque__lado {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.bloque--foto-derecha,
+.bloque--foto-izquierda {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+.bloque__galeria {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+.bloque__foto-galeria {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.bloque--destacado {
+  background: var(--panel);
+  border-left: 4px solid var(--dorado);
+  padding: 1.75rem;
+}
+.bloque--destacado > :last-child {
+  margin-bottom: 0;
+}
+@media (min-width: 760px) {
+  .bloque {
+    margin-bottom: 3.25rem;
+  }
+  .bloque__ancha {
+    aspect-ratio: 21 / 9;
+  }
+  .bloque--foto-derecha,
+  .bloque--foto-izquierda {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .bloque--foto-izquierda .bloque__lado {
+    order: -1;
+  }
+  .bloque__galeria {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* Carta: la abre el QR de la mesa, arranca directo en las secciones */

@@ -173,11 +173,21 @@ export type Beneficio = Publicable & {
 };
 
 /** Bloque de una página propia o de una nota. */
+export type FormaDeBloque = "texto" | "foto-derecha" | "foto-izquierda" | "foto-ancha" | "tarjetas" | "galeria" | "destacado";
+
+export type TarjetaDeBloque = { titulo: string; texto?: string | null; foto?: Foto | null; boton?: Enlace | null };
+
 export type Bloque = {
+  /** Cómo se ve: una de las formas del sitio (sin dato, texto). */
+  forma?: FormaDeBloque;
   titulo?: string;
   parrafos: string[];
   foto?: Foto | null;
   boton?: Enlace | null;
+  /** Solo las dibuja la forma "tarjetas". */
+  tarjetas?: TarjetaDeBloque[];
+  /** Solo las dibuja la forma "galeria". */
+  fotos?: Foto[];
 };
 
 /**
@@ -193,6 +203,8 @@ export type PaginaPropia = Publicable & {
   descripcion: string; // 140 a 160 caracteres
   h1: string;
   bajada?: string;
+  /** Foto de arriba; sin foto queda el dibujo. */
+  foto?: Foto | null;
   bloques: Bloque[];
   /** Solo para mostrar en la versión de prueba (no se publica nunca). */
   ejemplo?: boolean;
@@ -206,5 +218,7 @@ export type Nota = Publicable & {
   titulo: string;
   descripcion: string; // 140 a 160 caracteres
   resumen: string;
+  /** Foto de arriba; sin foto queda el dibujo. */
+  foto?: Foto | null;
   bloques: Bloque[];
 };

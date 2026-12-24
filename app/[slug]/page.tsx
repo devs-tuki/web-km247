@@ -56,9 +56,10 @@ export default async function PaginaPropia({ params }: Props) {
         antetitulo={p.tipo === "promocion" ? (p.hasta ? `Promoción hasta el ${p.hasta.split("-").reverse().join("/")}` : "Promoción") : undefined}
         titulo={p.h1}
         bajada={p.bajada}
+        foto={p.foto}
       />
       <div className="seccion">
-        <div className="contenedor prosa">
+        <div className="contenedor pagina-propia">
           <Bloques bloques={p.bloques} />
         </div>
       </div>

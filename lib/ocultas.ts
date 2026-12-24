@@ -31,8 +31,9 @@ export function rutaOculta(c: Contenido, href: string): boolean {
 /** El contenido sin los enlaces a páginas ocultas: tarjetas de la portada, franja y botones. */
 export function sinEnlacesOcultos(c: Contenido): Contenido {
   const va = (href?: string | null) => !href || !rutaOculta(c, href);
-  const bloques = <T extends { boton?: { href: string } | null }>(lista: T[]) =>
-    lista.map((b) => (va(b.boton?.href) ? b : { ...b, boton: undefined }));
+  const sinBoton = <T extends { boton?: { href: string } | null }>(b: T): T => (va(b.boton?.href) ? b : { ...b, boton: undefined });
+  const bloques = <T extends { boton?: { href: string } | null; tarjetas?: { boton?: { href: string } | null }[] }>(lista: T[]): T[] =>
+    lista.map((b) => ({ ...sinBoton(b), ...(b.tarjetas ? { tarjetas: b.tarjetas.map(sinBoton) } : {}) }));
   return {
     ...c,
     inicio: {
