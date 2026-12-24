@@ -26,7 +26,7 @@ function horarios(lugar: Contenido["lugar"]) {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: dias[d.dia],
       opens: d.abre,
-      closes: d.cierra,
+      closes: d.cierra === "24:00" ? "00:00" : d.cierra,
     })),
   );
 }
@@ -141,7 +141,7 @@ export function schemaActividades(c: Contenido) {
         "@id": `${SITIO_URL}/actividades/#${e.id}`,
         name: e.nombre,
         description: e.descripcion,
-        touristType: e.categoria === "navegacion" ? "Navegación" : e.categoria === "bici" ? "Bicicleta" : "Día completo",
+        touristType: e.categoria === "navegacion" ? "Navegación" : e.categoria === "bici" ? "Bicicleta" : e.categoria === "escalada" ? "Escalada" : "Programa combinado",
         provider: { "@type": "Organization", name: "24.7 Aventura", parentOrganization: { "@id": ID_LUGAR } },
         itinerary: { "@id": ID_LUGAR },
         offers: [
@@ -150,11 +150,9 @@ export function schemaActividades(c: Contenido) {
             name: "Adulto",
             price: String(e.precioAdulto),
             priceCurrency: "ARS",
-            availabilityStarts: "2026-12-15",
-            availabilityEnds: "2027-04-30",
           },
           ...(e.precioMenor
-            ? [{ "@type": "Offer", name: `Menor (${e.precioMenor.edades})`, price: String(e.precioMenor.precio), priceCurrency: "ARS" }]
+            ? [{ "@type": "Offer", name: `Menores ${e.precioMenor.edades}`, price: String(e.precioMenor.precio), priceCurrency: "ARS" }]
             : []),
         ],
       })),

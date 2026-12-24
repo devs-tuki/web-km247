@@ -4,7 +4,6 @@ import { schemaMigas } from "@/lib/schema";
 import { waLink } from "@/lib/formato";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterior } from "@/components/Hero";
-import { Pendiente } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 
 export async function generateMetadata() {
@@ -35,12 +34,22 @@ export default async function PaginaEventos() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <dl className="datos" style={{ marginTop: "1.5rem" }}>
-              <dt>Capacidad</dt>
-              <dd>{eventos.capacidad ?? <Pendiente />}</dd>
-              <dt>Qué incluye</dt>
-              <dd>{eventos.incluye ?? <Pendiente />}</dd>
-            </dl>
+            {(eventos.capacidad || eventos.incluye) && (
+              <dl className="datos" style={{ marginTop: "1.5rem" }}>
+                {eventos.capacidad && (
+                  <>
+                    <dt>Capacidad</dt>
+                    <dd>{eventos.capacidad}</dd>
+                  </>
+                )}
+                {eventos.incluye && (
+                  <>
+                    <dt>Qué incluye</dt>
+                    <dd>{eventos.incluye}</dd>
+                  </>
+                )}
+              </dl>
+            )}
           </div>
           <div>
             <h2>Cómo pedirla</h2>

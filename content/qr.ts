@@ -39,7 +39,7 @@ export const puntosQr: PuntoQr[] = [
     lugar: "Mesas",
     frase: "¿No sabés qué cerveza pedir?",
     bajada: "Soy Malta. Contame qué te gusta y te recomiendo una.",
-    preguntas: ["Recomendame una cerveza", "¿Con qué plato acompaño la cerveza?", "¿Qué opciones sin TACC tienen?"],
+    preguntas: ["Recomendame una cerveza", "¿Con qué plato acompaño la cerveza?", "¿Qué opciones sin gluten hay?"],
     foto: f("barra", "La barra de cobre con las canillas de cerveza, llena de gente"),
   },
   {

@@ -63,9 +63,9 @@ export default async function Inicio() {
           <ul className="hero__datos">
             <li>
               <span className="punto" aria-hidden="true" />
-              <AbiertoHoy horarios={lugar.horarios} sinDato={<Pendiente que="Horario de hoy" />} />
+              <AbiertoHoy horarios={lugar.horarios} excepciones={lugar.excepciones} sinDato={<Pendiente que="Horario de hoy" />} />
             </li>
-            <li>Av. Bustillo km 24,7 · Circuito Chico · Bariloche</li>
+            <li>{lugar.direccion.calle} · Bariloche</li>
           </ul>
           <p className="antetitulo">{lugar.nombre}</p>
           <h1>{p.h1}</h1>
@@ -140,7 +140,7 @@ export default async function Inicio() {
           <h2 id="t-aventura" className="titulo-seccion">
             Pedaleá o navegá y volvé por una pinta
           </h2>
-          <p className="titulo-seccion__bajada">24.7 Aventura · De diciembre a abril</p>
+          <p className="titulo-seccion__bajada">24.7 Aventura · Con reserva anticipada</p>
           {filas(destacadas).map((fila, n) => (
             <div key={n} className="mosaico__fila" style={{ "--columnas": fila.length } as React.CSSProperties}>
               {fila.map((e) => (
@@ -152,7 +152,7 @@ export default async function Inicio() {
                     {pesos(e.precioAdulto)} <small>por persona · {e.duracion}</small>
                   </p>
                   <Link className="boton boton--borde" href={`/actividades/#${e.id}`}>
-                    Ver horarios y detalles
+                    Ver detalles y reservar
                   </Link>
                 </article>
               ))}

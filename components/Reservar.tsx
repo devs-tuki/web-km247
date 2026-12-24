@@ -1,6 +1,6 @@
 import { contenido } from "@/lib/contenido";
 
-/** Botón Reservar con tres opciones. Funciona sin JavaScript (details/summary). */
+/** Botón Reservar con las cuatro entradas. Funciona sin JavaScript (details/summary). */
 export async function Reservar({ arriba = false, clase = "" }: { arriba?: boolean; clase?: string }) {
   const c = await contenido();
   const { reservas } = c;
@@ -8,6 +8,7 @@ export async function Reservar({ arriba = false, clase = "" }: { arriba?: boolea
     { tipo: "mesa", ...reservas.mesa },
     { tipo: "tour", ...reservas.tour },
     { tipo: "actividad", ...reservas.actividad },
+    { tipo: "sin_reserva", texto: "Vení sin reserva", detalle: "Carpa, Beer Garden y Mirador", href: "/#sin-reserva" },
   ];
   return (
     <details className={`reservar ${arriba ? "reservar--arriba" : ""} ${clase}`}>

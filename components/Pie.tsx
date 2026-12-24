@@ -3,7 +3,9 @@ import { contenido } from "@/lib/contenido";
 import { telVisible, waLink, resumenHorarios } from "@/lib/formato";
 import { Logo } from "./Logo";
 import { Pendiente } from "./Pendiente";
-import { propiasVisibles } from "@/lib/propias";
+import { MALTA_ACTIVA } from "./Malta";
+import { AbrirMalta } from "./AbrirMalta";
+import { propiasVisibles, tiendaVisible } from "@/lib/propias";
 
 /** Íconos redondos de redes, como en el pie del sitio actual. Una red sin ícono muestra su inicial. */
 function IconoRed({ href, texto }: { href: string; texto: string }) {
@@ -68,27 +70,34 @@ export async function Pie() {
         <div className="pie__contacto">
           <h2>Contacto</h2>
           <ul>
+            {MALTA_ACTIVA && (
+              <li>
+                Consultas y reservas: <AbrirMalta clase="enlace-boton">escribile a Malta</AbrirMalta>
+              </li>
+            )}
             <li>
-              WhatsApp:{" "}
-              <a href={waLink(lugar.whatsapp.numero, mensajesWhatsapp.general)} data-evento="whatsapp" data-tipo="pie">
+              Eventos, por WhatsApp:{" "}
+              <a href={waLink(lugar.whatsapp.numero, mensajesWhatsapp.eventos)} data-evento="whatsapp" data-tipo="pie">
                 {telVisible(lugar.whatsapp.numero)}
-              </a>{" "}
-              {!lugar.whatsapp.confirmado && <Pendiente que="Número único" />}
+              </a>
             </li>
-            <li>
-              Teléfono:{" "}
-              {lugar.telefono ? <a href={`tel:${lugar.telefono}`}>{lugar.telefono}</a> : <Pendiente />}
-            </li>
-            <li>
-              Email: {lugar.email ? <a href={`mailto:${lugar.email}`}>{lugar.email}</a> : <Pendiente />}
-            </li>
+            {lugar.telefono && (
+              <li>
+                Teléfono: <a href={`tel:${lugar.telefono}`}>{lugar.telefono}</a>
+              </li>
+            )}
+            {lugar.email && (
+              <li>
+                Email: <a href={`mailto:${lugar.email}`}>{lugar.email}</a>
+              </li>
+            )}
           </ul>
         </div>
         <nav className="pie__nav" aria-label="Secciones">
           <h2>Secciones</h2>
           <ul>
             {Object.values(paginas)
-              .filter((p) => p.ruta !== "/")
+              .filter((p) => p.ruta !== "/" && (p.ruta !== "/tienda/" || tiendaVisible(c)))
               .map((p) => (
                 <li key={p.ruta}>
                   <Link href={p.ruta}>{p.menu}</Link>

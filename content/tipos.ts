@@ -115,7 +115,7 @@ export type Experiencia = Publicable & {
   nombre: string;
   resumen: string;
   descripcion: string;
-  categoria: "bici" | "navegacion" | "combinada";
+  categoria: "bici" | "navegacion" | "escalada" | "combinada";
   destacada: boolean;
   duracion: string;
   duracionISO: string;

@@ -6,7 +6,7 @@ import { schemaMigas, schemaTour } from "@/lib/schema";
 import { vigente } from "@/lib/formato";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterior } from "@/components/Hero";
-import { Pendiente, Revisar } from "@/components/Pendiente";
+import { Pendiente } from "@/components/Pendiente";
 import { Acciones } from "@/components/Acciones";
 
 export async function generateMetadata() {
@@ -25,7 +25,7 @@ export default async function PaginaTour() {
       <HeroInterior miga={p.menu} antetitulo="La cervecería del km 24,7" titulo={p.h1} foto={p.foto} bajada={tour.intro}>
         <div className="acciones">
           <a className="boton boton--ambar" href={reservas.tour.href} target="_blank" rel="noopener" data-evento="reservar" data-tipo="tour">
-            Reservar el tour
+            Reservar la visita
           </a>
         </div>
       </HeroInterior>
@@ -33,7 +33,7 @@ export default async function PaginaTour() {
       <section className="seccion">
         <div className="contenedor">
           <h2>Elegí cómo hacerlo</h2>
-          <div className="grilla grilla--3">
+          <div className="grilla grilla--2">
             {formatos.map((f) => (
               <article key={f.id} className="tarjeta">
                 <Foto foto={f.foto} />
@@ -53,16 +53,22 @@ export default async function PaginaTour() {
               </article>
             ))}
           </div>
-          <Revisar>
-            la carta nombra la &quot;Visita a fábrica&quot; con precio; la web vieja nombra dos formatos, maridaje y cata, sin
-            precio. Confirmar formatos, precios, duración, horarios, cupo e idiomas.
-          </Revisar>
-          <dl className="datos" style={{ marginTop: "2rem" }}>
-            <dt>Idiomas</dt>
-            <dd>{tour.idiomas ?? <Pendiente />}</dd>
-            <dt>Cupo</dt>
-            <dd>{tour.cupo ?? <Pendiente />}</dd>
-          </dl>
+          {(tour.idiomas || tour.cupo) && (
+            <dl className="datos" style={{ marginTop: "2rem" }}>
+              {tour.idiomas && (
+                <>
+                  <dt>Idiomas</dt>
+                  <dd>{tour.idiomas}</dd>
+                </>
+              )}
+              {tour.cupo && (
+                <>
+                  <dt>Cupo</dt>
+                  <dd>{tour.cupo}</dd>
+                </>
+              )}
+            </dl>
+          )}
         </div>
       </section>
 
@@ -71,7 +77,7 @@ export default async function PaginaTour() {
           <div>
             <h2>Después del tour</h2>
             <p>
-              Quedate a comer en el Salón principal o pedí en el Jardín Cervecero. Si querés seguir probando, la degustación a
+              Quedate a comer en el Salón principal o retirá algo en la Carpa o el Beer Garden. Si querés seguir probando, la degustación a
               la mesa trae tres medias pintas de variedades especiales.
             </p>
             <div className="acciones">

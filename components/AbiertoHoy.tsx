@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { Temporada } from "@/content/tipos";
+import { horaVisible } from "@/lib/formato";
 
 const ZONA = "America/Argentina/Buenos_Aires";
 
@@ -17,7 +18,7 @@ function ahoraEnBariloche() {
   }).formatToParts(new Date());
   const v = (t: string) => partes.find((p) => p.type === t)?.value ?? "";
   const dias = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  return { mmdd: `${v("month")}-${v("day")}`, hhmm: `${v("hour")}:${v("minute")}`, dia: dias.indexOf(v("weekday")) };
+  return { fecha: `${v("year")}-${v("month")}-${v("day")}`, mmdd: `${v("month")}-${v("day")}`, hhmm: `${v("hour")}:${v("minute")}`, dia: dias.indexOf(v("weekday")) };
 }
 
 function temporadaDe(temporadas: Temporada[], mmdd: string) {
@@ -27,17 +28,27 @@ function temporadaDe(temporadas: Temporada[], mmdd: string) {
 }
 
 /** "Abierto hoy de X a Y". Se calcula en el navegador con la hora de Bariloche. */
-export function AbiertoHoy({ horarios, sinDato }: { horarios: Temporada[] | null; sinDato: React.ReactNode }) {
+export function AbiertoHoy({
+  horarios,
+  excepciones = [],
+  sinDato,
+}: {
+  horarios: Temporada[] | null;
+  excepciones?: { fecha: string; texto: string }[];
+  sinDato: React.ReactNode;
+}) {
   const [texto, setTexto] = useState<string | null>(null);
   useEffect(() => {
     if (!horarios) return;
     const a = ahoraEnBariloche();
+    const especial = excepciones.find((e) => e.fecha === a.fecha);
+    if (especial) return setTexto(especial.texto);
     const t = temporadaDe(horarios, a.mmdd);
     const hoy = t?.dias.find((d) => d.dia === a.dia);
     if (!hoy) return setTexto("Hoy cerrado");
     const abierto = a.hhmm >= hoy.abre && a.hhmm < hoy.cierra;
-    setTexto(`${abierto ? "Abierto ahora" : "Hoy"} de ${hoy.abre} a ${hoy.cierra}`);
-  }, [horarios]);
+    setTexto(`${abierto ? "Abierto ahora" : "Hoy"} de ${hoy.abre} a ${horaVisible(hoy.cierra)}`);
+  }, [horarios, excepciones]);
   if (!horarios) return <>{sinDato}</>;
   return <span>{texto ?? "Horarios del día"}</span>;
 }
