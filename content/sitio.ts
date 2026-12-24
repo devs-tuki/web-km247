@@ -633,8 +633,8 @@ export const experiencias: Experiencia[] = [
   {
     "id": "navega-express",
     "nombre": "Navegación Express",
-    "resumen": "Una navegación corta por el Lago Moreno, para sumar si ya estás en el parador.",
-    "descripcion": "Un recorrido corto y guiado por el Lago Moreno. Se coordina en el predio, según clima, seguridad y cupo. Con reserva en el Salón principal cuesta $30.000 por persona ($15.000 los menores de 10 años). No incluye bebida ni visita a la fábrica.",
+    "resumen": "Una navegación corta por el Lago Moreno, para sumar a tu reserva de mesa.",
+    "descripcion": "Un recorrido corto y guiado por el Lago Moreno. Es solo para quienes reservaron mesa en el Salón principal, y se coordina en el predio según clima, seguridad y cupo. No incluye bebida ni visita a la fábrica.",
     "categoria": "navegacion",
     "destacada": false,
     "duracion": "30 a 45 minutos",
@@ -642,9 +642,9 @@ export const experiencias: Experiencia[] = [
     "horarios": [],
     "dias": "En el predio, según clima y cupo",
     "cupo": 16,
-    "precioAdulto": 35000,
+    "precioAdulto": 30000,
     "precioMenor": {
-      "precio": 17500,
+      "precio": 15000,
       "edades": "de 10 años"
     },
     "infantes": "Sin edad mínima.",
