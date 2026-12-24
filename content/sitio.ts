@@ -909,7 +909,7 @@ export const comoLlegar = {
 // ---------------------------------------------------------------------------
 
 export const preguntas: Pregunta[] = [
-  { pregunta: "¿Hay que reservar?", respuesta: "Para comer en el Salón principal conviene reservar: las mesas son de hasta 10 personas y los grupos de 11 a 20 se piden y los confirma Recepción. La Carpa, el Beer Garden y el Mirador se usan sin reserva, por orden de llegada.", publicado: true },
+  { pregunta: "¿Hay que reservar?", respuesta: "Para comer en el Salón principal conviene reservar: las reservas online son para hasta 10 personas; si son más, escribinos y lo coordina el equipo. La Carpa, el Beer Garden y el Mirador se usan sin reserva, por orden de llegada.", publicado: true },
   { pregunta: "¿Qué horarios tienen?", respuesta: "En verano e invierno el Salón abre de 12:00 a 00:00, con cocina hasta las 23:00. En mayo, junio, octubre y noviembre, de 12:00 a 22:00. El 24 y el 31 de diciembre cerramos a las 19:00.", publicado: true },
   { pregunta: "¿Dónde queda KM 24.7?", respuesta: "En la Ruta Provincial 77, km 24,7, sobre el Circuito Chico de San Carlos de Bariloche, Río Negro. En colectivo llegan las líneas 10 y 13.", publicado: true },
   { pregunta: "¿Cómo funciona el ingreso al predio?", respuesta: "Se ingresa con una pinta de ingreso ($12.000), que se canjea por la consumición. No la pagan los menores de 18, los residentes de Bariloche y Dina Huapi, los mayores de 65, ni quienes tienen reserva en el Salón principal o una actividad comprada por anticipado.", publicado: true },
@@ -1095,10 +1095,10 @@ export const paginasPropias: PaginaPropia[] = [
         boton: { texto: "Ver disponibilidad", href: "https://patagonia.wokiapp.com" },
       },
       {
-        titulo: "De 11 a 20 personas: a pedido",
+        titulo: "Más de 10 personas: con el equipo",
         parrafos: [
-          "Los grupos se piden y los confirma Recepción. Hasta esa confirmación, la mesa no está reservada.",
-          "Si son más de 20 o quieren organizar un evento, armamos una propuesta a medida.",
+          "Contanos día, horario y cantidad de personas, y el equipo te confirma. Hasta esa confirmación, la mesa no está reservada.",
+          "Si quieren organizar un evento, armamos una propuesta a medida.",
         ],
         boton: { texto: "Grupos y eventos", href: "/eventos/" },
       },
