@@ -3,9 +3,9 @@ import type { Contenido } from "./contenido";
 import { VERSION_PRUEBA } from "./config";
 import { vigente } from "./formato";
 
-/** Páginas propias que existen hoy. El ejemplo solo existe en la versión de prueba. */
+/** Páginas propias que existen hoy. El ejemplo, además, solo existe en la versión de prueba. */
 export function propiasVisibles(c: Contenido) {
-  return c.paginasPropias.filter((p) => (p.ejemplo ? VERSION_PRUEBA : vigente(p)));
+  return c.paginasPropias.filter((p) => vigente(p) && (!p.ejemplo || VERSION_PRUEBA));
 }
 
 /** Pestañas propias del menú: como máximo MAXIMO_PESTANAS_PROPIAS, en el orden del archivo. */

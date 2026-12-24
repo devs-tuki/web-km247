@@ -659,7 +659,7 @@ export const experiencias: Experiencia[] = [
     "requisitos": "Apta para todo público, sujeta a la evaluación de seguridad del capitán. Chaleco salvavidas obligatorio para todos, también para chicos.",
     "clima": "Si suspendemos por clima o seguridad, reprogramamos según disponibilidad. Si no se puede, devolvemos lo pagado como seña.",
     "linkCompra": null,
-    "publicado": true
+    "publicado": false
   },
   {
     "id": "full-day",
