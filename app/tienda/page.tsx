@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { vigente } from "@/lib/formato";
@@ -17,6 +18,7 @@ export default async function PaginaTienda() {
   const c = await contenido();
   const { paginas, tienda } = c;
   const p = paginas.tienda;
+  exigirPublicada(p);
   const productos = tienda.productos.filter((x) => vigente(x));
   const categorias = [...new Set(productos.map((x) => x.categoria).filter(Boolean))] as string[];
   return (

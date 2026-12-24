@@ -8,6 +8,7 @@
 import { cache } from "react";
 import { contenidoLocal, type Contenido } from "@/content/local";
 import { conFotosProvisorias } from "./fotos-provisorias";
+import { sinEnlacesOcultos } from "./ocultas";
 
 const API = (process.env.TUKI_SITE_API || "").replace(/\/$/, "");
 const CLAVE = process.env.TUKI_SITE_KEY || "";
@@ -40,7 +41,7 @@ function completar(c: Contenido): Contenido {
 }
 
 export const contenido = cache(async (): Promise<Contenido> => {
-  if (!CONECTADO) return conFotosProvisorias(contenidoLocal);
+  if (!CONECTADO) return conFotosProvisorias(sinEnlacesOcultos(contenidoLocal));
   const res = await fetch(`${API}/v1/content`, {
     headers: { "X-Site-Key": CLAVE },
     next: { revalidate: REVALIDAR, tags: ["contenido"] },
@@ -50,7 +51,7 @@ export const contenido = cache(async (): Promise<Contenido> => {
   const cuerpo = (await res.json()) as { content?: Contenido };
   const c = cuerpo.content;
   if (!c || typeof c !== "object" || !c.lugar || !c.paginas) throw new Error("contenido: llegó vacío");
-  return conFotosProvisorias(completar(sinNulos(c)));
+  return conFotosProvisorias(sinEnlacesOcultos(completar(sinNulos(c))));
 });
 
 /** La dirección de una foto de la cuenta en el protocolo (solo la usa el servidor del sitio). */

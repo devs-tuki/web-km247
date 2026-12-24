@@ -64,6 +64,8 @@ export type Pagina = {
   h1: string;
   /** Foto de arriba de la página (sin foto, queda el dibujo). */
   foto?: Foto | null;
+  /** false = oculta: la página no existe y nada la enlaza. Sin el dato, publicada. */
+  publicado?: boolean;
 };
 
 export type Espacio = {

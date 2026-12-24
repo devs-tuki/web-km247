@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { waLink } from "@/lib/formato";
@@ -14,6 +15,7 @@ export default async function PaginaEventos() {
   const c = await contenido();
   const { eventos, lugar, mensajesWhatsapp, paginas } = c;
   const p = paginas.eventos;
+  exigirPublicada(p);
   const wa = waLink(lugar.whatsapp.numero, mensajesWhatsapp.eventos);
   return (
     <>

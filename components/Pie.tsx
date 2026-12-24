@@ -5,7 +5,8 @@ import { Logo } from "./Logo";
 import { Pendiente } from "./Pendiente";
 import { MALTA_ACTIVA } from "./Malta";
 import { AbrirMalta } from "./AbrirMalta";
-import { propiasVisibles, tiendaVisible } from "@/lib/propias";
+import { propiasVisibles } from "@/lib/propias";
+import { rutaOculta } from "@/lib/ocultas";
 
 /** Íconos redondos de redes, como en el pie del sitio actual. Una red sin ícono muestra su inicial. */
 function IconoRed({ href, texto }: { href: string; texto: string }) {
@@ -97,7 +98,7 @@ export async function Pie() {
           <h2>Secciones</h2>
           <ul>
             {Object.values(paginas)
-              .filter((p) => p.ruta !== "/" && (p.ruta !== "/tienda/" || tiendaVisible(c)))
+              .filter((p) => p.ruta !== "/" && !rutaOculta(c, p.ruta))
               .map((p) => (
                 <li key={p.ruta}>
                   <Link href={p.ruta}>{p.menu}</Link>

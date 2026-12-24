@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada, rutaOculta } from "@/lib/ocultas";
 import { Foto } from "@/components/Foto";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas, schemaTour } from "@/lib/schema";
@@ -17,6 +18,7 @@ export default async function PaginaTour() {
   const c = await contenido();
   const { paginas, tour } = c;
   const p = paginas.tour;
+  exigirPublicada(p);
   const formatos = tour.formatos.filter((f) => vigente(f));
   return (
     <>
@@ -81,12 +83,16 @@ export default async function PaginaTour() {
               la mesa trae tres medias pintas de variedades especiales.
             </p>
             <div className="acciones">
-              <Link className="boton boton--bosque" href="/carta/">
-                Ver la carta
-              </Link>
-              <Link className="boton boton--borde" href="/actividades/">
-                Sumar una actividad
-              </Link>
+              {!rutaOculta(c, "/carta/") && (
+                <Link className="boton boton--bosque" href="/carta/">
+                  Ver la carta
+                </Link>
+              )}
+              {!rutaOculta(c, "/actividades/") && (
+                <Link className="boton boton--borde" href="/actividades/">
+                  Sumar una actividad
+                </Link>
+              )}
             </div>
           </div>
         </div>

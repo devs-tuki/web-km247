@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { Foto } from "@/components/Foto";
 import { metadatos } from "@/lib/seo";
 import { schemaActividades, schemaMigas } from "@/lib/schema";
@@ -17,6 +18,7 @@ export default async function PaginaActividades() {
   const c = await contenido();
   const { actividadesComun, experiencias, paginas } = c;
   const p = paginas.actividades;
+  exigirPublicada(p);
   const lista = experiencias.filter((e) => vigente(e));
   return (
     <>

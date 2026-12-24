@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { vigente } from "@/lib/formato";
@@ -33,6 +34,7 @@ export default async function PaginaPasaporte() {
   const c = await contenido();
   const { pasaporte, paginas } = c;
   const p = paginas.pasaporte;
+  exigirPublicada(p);
   return (
     <>
       <JsonLd datos={schemaMigas(c, "pasaporte")} />

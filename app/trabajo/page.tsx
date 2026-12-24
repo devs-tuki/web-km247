@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,6 +14,7 @@ export default async function PaginaTrabajo() {
   const c = await contenido();
   const { paginas, trabajo } = c;
   const p = paginas.trabajo;
+  exigirPublicada(p);
   const correo = `mailto:${trabajo.email}?subject=${encodeURIComponent("Postulación KM 24.7")}`;
   const postular = trabajo.formulario ? { href: trabajo.formulario, target: "_blank", rel: "noopener" } : { href: correo };
   return (

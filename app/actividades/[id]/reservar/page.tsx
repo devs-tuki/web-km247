@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatosDe } from "@/lib/seo";
 import { vigente } from "@/lib/formato";
 import { VERSION_PRUEBA } from "@/lib/config";
@@ -35,7 +36,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function PaginaReservar({ params }: Props) {
   const e = await buscar((await params).id);
   if (!e || !VERSION_PRUEBA) notFound();
-  const { actividadesComun } = await contenido();
+  const { actividadesComun, paginas } = await contenido();
+  exigirPublicada(paginas.actividades);
   return (
     <section className="seccion compra">
       <div className="contenedor">

@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas, schemaPreguntas } from "@/lib/schema";
 import { VERSION_PRUEBA } from "@/lib/config";
@@ -16,6 +17,7 @@ export default async function PaginaPreguntas() {
   const c = await contenido();
   const { paginas, preguntas } = c;
   const p = paginas.preguntas;
+  exigirPublicada(p);
   // Sin respuesta, la pregunta solo se ve en la versión de prueba.
   const lista = preguntas.filter((q) => vigente(q) && (q.respuesta || VERSION_PRUEBA));
   return (

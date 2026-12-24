@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { rutaOculta } from "@/lib/ocultas";
 
 /** Botón Reservar con las cuatro entradas. Funciona sin JavaScript (details/summary). */
 export async function Reservar({ arriba = false, clase = "" }: { arriba?: boolean; clase?: string }) {
@@ -9,7 +10,7 @@ export async function Reservar({ arriba = false, clase = "" }: { arriba?: boolea
     { tipo: "tour", ...reservas.tour },
     { tipo: "actividad", ...reservas.actividad },
     { tipo: "sin_reserva", texto: "Vení sin reserva", detalle: "Accesos, Carpa y aire libre", href: "/sin-reserva/" },
-  ];
+  ].filter((o) => !rutaOculta(c, o.href));
   return (
     <details className={`reservar ${arriba ? "reservar--arriba" : ""} ${clase}`}>
       <summary className="boton boton--ambar">Reservar</summary>

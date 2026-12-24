@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { puntosQr } from "@/content/qr";
 import { contenido } from "@/lib/contenido";
+import { rutaOculta } from "@/lib/ocultas";
 import { waLink } from "@/lib/formato";
 import { metadatosDe } from "@/lib/seo";
 import { FotoHero } from "@/components/Hero";
@@ -29,7 +30,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function PaginaQr({ params }: Props) {
   const p = await buscar(params);
   if (!p) notFound();
-  const { lugar } = await contenido();
+  const c = await contenido();
+  const { lugar } = c;
   return (
     <section className="hero hero--con-foto hero--qr">
       <FotoHero foto={p.foto} />
@@ -40,9 +42,11 @@ export default async function PaginaQr({ params }: Props) {
           punto={p.punto}
           preguntas={p.preguntas.map((texto) => ({ texto, whatsapp: waLink(lugar.whatsapp.numero, texto) }))}
         />
-        <p className="qr-carta">
-          <Link href="/carta/">Ver la carta</Link>
-        </p>
+        {!rutaOculta(c, "/carta/") && (
+          <p className="qr-carta">
+            <Link href="/carta/">Ver la carta</Link>
+          </p>
+        )}
       </div>
     </section>
   );

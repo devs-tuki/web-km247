@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { Reservar } from "./Reservar";
-import { pestanasPropias, tiendaVisible } from "@/lib/propias";
+import { pestanasPropias } from "@/lib/propias";
+import { rutaOculta } from "@/lib/ocultas";
 import { contenido } from "@/lib/contenido";
 
 const todas = [
@@ -19,11 +20,16 @@ const principales = [
   { texto: "Pasaporte", href: "/pasaporte/" },
 ];
 
+const soloCelular = [
+  { texto: "Novedades", href: "/novedades/" },
+  { texto: "Preguntas frecuentes", href: "/preguntas-frecuentes/" },
+];
+
 export async function Encabezado() {
   const c = await contenido();
-  const experiencias = todas.filter((e) => e.href !== "/tienda/" || tiendaVisible(c));
+  const experiencias = todas.filter((e) => !rutaOculta(c, e.href));
   const propias = pestanasPropias(c).map((p) => ({ texto: p.menu, href: `/${p.slug}/` }));
-  const menu = [...principales, ...propias];
+  const menu = [...principales.filter((e) => !rutaOculta(c, e.href)), ...propias];
   return (
     <header className="encabezado">
       <a className="saltar" href="#contenido">
@@ -79,12 +85,13 @@ export async function Encabezado() {
                   <Link href={e.href}>{e.texto}</Link>
                 </li>
               ))}
-              <li>
-                <Link href="/novedades/">Novedades</Link>
-              </li>
-              <li>
-                <Link href="/preguntas-frecuentes/">Preguntas frecuentes</Link>
-              </li>
+              {soloCelular
+                .filter((e) => !rutaOculta(c, e.href))
+                .map((e) => (
+                  <li key={e.href}>
+                    <Link href={e.href}>{e.texto}</Link>
+                  </li>
+                ))}
             </ul>
           </nav>
         </details>

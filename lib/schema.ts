@@ -51,7 +51,7 @@ export function schemaLugar(c: Contenido) {
         ...(horarios(lugar) ? { openingHoursSpecification: horarios(lugar) } : {}),
         servesCuisine: lugar.cocina,
         priceRange: lugar.rangoPrecios,
-        hasMenu: `${SITIO_URL}/carta/`,
+        ...(c.paginas.carta.publicado === false ? {} : { hasMenu: `${SITIO_URL}/carta/` }),
         acceptsReservations: true,
         brand: { "@type": "Brand", name: lugar.marca.nombre, sameAs: lugar.marca.wikidata },
         sameAs: lugar.redes.map((r) => r.href),

@@ -19,5 +19,6 @@ export function pestanasPropias(c: Contenido) {
 export const tiendaVisible = (c: Contenido) => c.tienda.productos.some((x) => vigente(x));
 
 export function notasVisibles(c: Contenido) {
+  if (c.paginas.novedades?.publicado === false) return [];
   return c.notas.filter((n) => vigente(n)).sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 }
