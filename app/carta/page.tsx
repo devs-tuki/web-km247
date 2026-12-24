@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaCarta, schemaMigas } from "@/lib/schema";
 import { VERSION_PRUEBA } from "@/lib/config";
@@ -18,6 +19,7 @@ export default async function PaginaCarta() {
   const c = await contenido();
   const { carta, paginas } = c;
   const p = paginas.carta;
+  exigirPublicada(p);
   const secciones = carta.secciones.filter((s) => s.publicado);
   const sinPrecio = secciones.flatMap((s) => s.items.filter((i) => i.publicado && !i.precio)).length;
   return (

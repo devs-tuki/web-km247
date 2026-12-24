@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { resumenHorarios } from "@/lib/formato";
@@ -15,6 +16,7 @@ export default async function PaginaComoLlegar() {
   const c = await contenido();
   const { comoLlegar, lugar, paginas } = c;
   const p = paginas.comoLlegar;
+  exigirPublicada(p);
   const { lat, lng } = lugar.geo;
   const navegar = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
   const embebido = `https://www.google.com/maps?q=${lat},${lng}&z=13&hl=es&output=embed`;

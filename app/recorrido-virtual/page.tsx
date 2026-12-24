@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaMigas } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,6 +14,7 @@ export default async function PaginaRecorrido() {
   const c = await contenido();
   const { paginas, recorrido } = c;
   const p = paginas.recorrido;
+  exigirPublicada(p);
   return (
     <>
       <JsonLd datos={schemaMigas(c, "recorrido")} />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contenido } from "@/lib/contenido";
+import { rutaOculta } from "@/lib/ocultas";
 import { metadatos } from "@/lib/seo";
 import { schemaLugar } from "@/lib/schema";
 import { resumenHorarios, vigente, waLink } from "@/lib/formato";
@@ -21,6 +22,7 @@ export default async function Inicio() {
   const c = await contenido();
   const { avisos, inicio, lugar, mensajesWhatsapp, paginas } = c;
   const p = paginas.inicio;
+  const va = (ruta: string) => !rutaOculta(c, ruta);
   const avisosVigentes = avisos.filter((a) => vigente(a));
 
   return (
@@ -101,14 +103,18 @@ export default async function Inicio() {
                   <Pendiente />
                 )}
               </dd>
-              <dt>Consultas</dt>
-              <dd>
-                {MALTA_ACTIVA ? (
-                  <AbrirMalta clase="enlace-boton">Escribile a Malta, nuestra asistente</AbrirMalta>
-                ) : (
-                  <Link href="/preguntas-frecuentes/">Preguntas frecuentes</Link>
-                )}
-              </dd>
+              {(MALTA_ACTIVA || va("/preguntas-frecuentes/")) && (
+                <>
+                  <dt>Consultas</dt>
+                  <dd>
+                    {MALTA_ACTIVA ? (
+                      <AbrirMalta clase="enlace-boton">Escribile a Malta, nuestra asistente</AbrirMalta>
+                    ) : (
+                      <Link href="/preguntas-frecuentes/">Preguntas frecuentes</Link>
+                    )}
+                  </dd>
+                </>
+              )}
               <dt>Eventos</dt>
               <dd>
                 <a href={waLink(lugar.whatsapp.numero, mensajesWhatsapp.eventos)} data-evento="whatsapp" data-tipo="portada">
@@ -117,25 +123,37 @@ export default async function Inicio() {
               </dd>
             </dl>
             <div className="acciones">
-              <Link className="boton boton--bosque" href="/como-llegar/">
-                Cómo llegar
-              </Link>
-              <Link className="boton boton--borde" href="/preguntas-frecuentes/">
-                Preguntas frecuentes
-              </Link>
+              {va("/como-llegar/") && (
+                <Link className="boton boton--bosque" href="/como-llegar/">
+                  Cómo llegar
+                </Link>
+              )}
+              {va("/preguntas-frecuentes/") && (
+                <Link className="boton boton--borde" href="/preguntas-frecuentes/">
+                  Preguntas frecuentes
+                </Link>
+              )}
             </div>
           </div>
           <div>
-            <h3>Pasaporte Patagonia</h3>
-            <p>Sumá puntos y beneficios en cada visita, y pagá con tu saldo en todos los puntos de venta del parador.</p>
-            <p>
-              <Link href="/pasaporte/">Cómo funciona el Pasaporte →</Link>
-            </p>
-            <h3>Recorrido virtual</h3>
-            <p>Mirá el salón, la terraza, la fábrica y el jardín cervecero en 3D antes de venir.</p>
-            <p>
-              <Link href="/recorrido-virtual/">Hacer el recorrido →</Link>
-            </p>
+            {va("/pasaporte/") && (
+              <>
+                <h3>Pasaporte Patagonia</h3>
+                <p>Sumá puntos y beneficios en cada visita, y pagá con tu saldo en todos los puntos de venta del parador.</p>
+                <p>
+                  <Link href="/pasaporte/">Cómo funciona el Pasaporte →</Link>
+                </p>
+              </>
+            )}
+            {va("/recorrido-virtual/") && (
+              <>
+                <h3>Recorrido virtual</h3>
+                <p>Mirá el salón, la terraza, la fábrica y el jardín cervecero en 3D antes de venir.</p>
+                <p>
+                  <Link href="/recorrido-virtual/">Hacer el recorrido →</Link>
+                </p>
+              </>
+            )}
           </div>
         </div>
       </section>

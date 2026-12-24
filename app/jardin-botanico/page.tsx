@@ -1,4 +1,5 @@
 import { contenido } from "@/lib/contenido";
+import { exigirPublicada } from "@/lib/ocultas";
 import { Foto } from "@/components/Foto";
 import { metadatos } from "@/lib/seo";
 import { schemaJardin, schemaMigas } from "@/lib/schema";
@@ -18,6 +19,7 @@ export default async function PaginaJardin() {
   const c = await contenido();
   const { jardin, paginas } = c;
   const p = paginas.jardin;
+  exigirPublicada(p);
   return (
     <>
       <JsonLd datos={schemaJardin(c)} />
