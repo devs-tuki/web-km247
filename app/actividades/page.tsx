@@ -105,7 +105,7 @@ export default async function PaginaActividades() {
                       </a>
                     ) : (
                       <p>
-                        <strong>Se coordina en el predio,</strong> en Informes o en la zona Aventura.
+                        <strong>Se suma al reservar una mesa o se compra en el predio,</strong> en Informes o en la zona Aventura.
                       </p>
                     )}
                   </div>
