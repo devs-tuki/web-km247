@@ -921,7 +921,7 @@ export const preguntas: Pregunta[] = [
   { pregunta: "¿Es accesible con silla de ruedas?", respuesta: "Por el camino de lajas se llega al Salón principal, que tiene rampa al deck y baño adaptado en planta baja. La Carpa y el Jardín Cervecero también son accesibles. No todos los senderos y actividades lo son: consultanos tu caso.", publicado: true },
   { pregunta: "¿Qué medios de pago aceptan?", respuesta: "Tarjetas de crédito y débito, QR, Mercado Pago y efectivo.", publicado: true },
   { pregunta: "¿Cuánto cuesta visitar la fábrica?", respuesta: "La visita con cata cuesta $90.000 por persona y la visita con maridaje, $150.000. Si comés en el Salón principal podés sumar una visita rápida por $30.000. Son para mayores de 18 años.", publicado: true },
-  { pregunta: "¿Qué actividades hay?", respuesta: "E-bike por el Circuito Chico (desde $80.000 por persona), navegación por el Lago Moreno (desde $35.000), palestra ($15.000) y programas de medio día y de día completo (desde $110.000).", publicado: true },
+  { pregunta: "¿Qué actividades hay?", respuesta: "E-bike por el Circuito Chico (desde $80.000 por persona), navegación por el Lago Moreno ($85.000), palestra ($15.000) y programas de medio día y de día completo (desde $110.000).", publicado: true },
   { pregunta: "¿Qué pasa si suspenden una actividad por el clima?", respuesta: "Se reprograma según disponibilidad. Si no se puede, se devuelve lo pagado como seña.", publicado: true },
   { pregunta: "¿Hacen eventos privados?", respuesta: "Sí. Armamos propuestas a medida para casamientos, empresas y celebraciones. Escribinos con la fecha, la cantidad de personas y el tipo de evento.", publicado: true },
 ];
