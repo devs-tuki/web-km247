@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Bloque, Enlace, Foto as DatosFoto } from "@/content/tipos";
 import { Foto } from "./Foto";
+import { FormularioBitrix } from "./FormularioBitrix";
 
 /** Los bloques de una página propia o una nota: cada uno con la forma que eligió la cuenta. */
 export function Bloques({ bloques }: { bloques: Bloque[] }) {
@@ -59,6 +60,14 @@ function UnBloque({ b }: { b: Bloque }) {
             <Foto key={n} foto={f} clase="bloque__foto-galeria" />
           ))}
         </div>
+        <Boton enlace={b.boton} />
+      </section>
+    );
+  if (forma === "formulario")
+    return (
+      <section className="bloque">
+        <div className="prosa">{texto}</div>
+        {b.formulario && <FormularioBitrix {...b.formulario} />}
         <Boton enlace={b.boton} />
       </section>
     );

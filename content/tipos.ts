@@ -173,7 +173,10 @@ export type Beneficio = Publicable & {
 };
 
 /** Bloque de una página propia o de una nota. */
-export type FormaDeBloque = "texto" | "foto-derecha" | "foto-izquierda" | "foto-ancha" | "tarjetas" | "galeria" | "destacado";
+export type FormaDeBloque = "texto" | "foto-derecha" | "foto-izquierda" | "foto-ancha" | "tarjetas" | "galeria" | "destacado" | "formulario";
+
+/** Un formulario de Bitrix24: solo cuál es. El script lo escribe el sitio (components/FormularioBitrix). */
+export type FormularioDeBitrix = { loader: string; id: number; sec: string };
 
 export type TarjetaDeBloque = { titulo: string; texto?: string | null; foto?: Foto | null; boton?: Enlace | null };
 
@@ -188,6 +191,8 @@ export type Bloque = {
   tarjetas?: TarjetaDeBloque[];
   /** Solo las dibuja la forma "galeria". */
   fotos?: Foto[];
+  /** Solo lo dibuja la forma "formulario". */
+  formulario?: FormularioDeBitrix | null;
 };
 
 /**
