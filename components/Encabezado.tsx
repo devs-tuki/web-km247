@@ -5,9 +5,10 @@ import { pestanasPropias, tiendaVisible } from "@/lib/propias";
 import { contenido } from "@/lib/contenido";
 
 const todas = [
-  { texto: "Salón principal", href: "/#salon" },
-  { texto: "Tour cervecero", href: "/tour-cervecero/" },
+  { texto: "Restaurante", href: "/restaurante/" },
+  { texto: "Centro de Innovación", href: "/tour-cervecero/" },
   { texto: "24.7 Aventura", href: "/actividades/" },
+  { texto: "Vení sin reserva", href: "/sin-reserva/" },
   { texto: "Eventos", href: "/eventos/" },
   { texto: "Jardín Botánico", href: "/jardin-botanico/" },
   { texto: "Tienda", href: "/tienda/" },
