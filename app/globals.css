@@ -315,7 +315,7 @@ html[data-barra="abajo"] .encabezado {
   display: block;
   position: relative;
   height: calc(var(--alto-barra) - 1.5rem);
-  aspect-ratio: 320 / 124;
+  aspect-ratio: 760 / 297;
 }
 .logo__img {
   position: absolute;
